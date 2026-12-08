@@ -9,8 +9,10 @@
             <p class="hk">Best Fashion &amp; Interior Design Institute in Mumbai – NIF Global Ghatkopar</p>
             <h1 class="hh">Turn Your Creativity into a Powerful Career Path</h1>
             <p>Experience NIF Global Ghatkopar, where Interior &amp; Fashion Design, Beauty, and Business Excellence meet.</p>
-            <a class="btn" href="#contact">Admission Open 2027 →</a> &nbsp;
-            <a class="btn ghost" href="#programmes">Explore Programs</a>
+            <div class="hero-cta">
+                <a class="btn" href="#contact">Admission Open 2027 →</a>
+                <a class="btn ghost" href="#programmes">Explore Programs</a>
+            </div>
             <div class="hstats">
                 <div>🎓<b>970+</b><small>Students</small></div>
                 <div>💼<b>94%</b><small>Placement</small></div>
