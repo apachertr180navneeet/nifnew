@@ -1,0 +1,20 @@
+const P={f:[["1 Year – Foundation Certificate","Class 10th or equivalent"],["1 Year – Advanced Certificate","Foundation Certificate in Fashion Design"],["1 Year – Specialization Certificate","Advanced Certificate in Fashion Design"],["1 Year – Super Specialization Certificate","Specialization Certificate in Fashion Design"],["1 Year – Post Graduate Certificate","Graduate"],["1 Year – Post Graduate Specialization Certificate","Post Graduation Certificate in Fashion Design"],["4 Years – B. Des","Class 12th or equivalent"],["3 Years – B. Voc","Class 12th or equivalent"],["2 Years – M. Voc","Graduate or equivalent"]]};
+P.i=P.f.map(([a,b])=>[a,b.replace("Fashion","Interior")]);
+const tb=document.getElementById("tb");const show=k=>tb.innerHTML=P[k].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");show("f");
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));show(t.dataset.t)});
+const M=[["Ananya Panday","Actor & Style Influencer","1531746020798-e6953c6e8e04"],["Gauri Khan","Interior Designer & Creative Entrepreneur","1573496359142-b8d87734a5a2"],["Manish Malhotra","Fashion Designer & Couturier","1507003211169-0a1dd7228f2d"],["Twinkle Khanna","Author, Designer & Creative Entrepreneur","1544005313-94ddf0286df2"],["Ashley Rebello","Renowned Costume Designer","1500648767791-00dcc994a43e"],["Bharat & Dorris","Fashion Designer & Creative Director","1552058544-f2b08422138a"]];
+const H=M.slice(0,4).map(m=>[m[0],m[1],m[2]]);H[1][1]="Celebrity Interior Designer";let hi=0;
+const hd=document.getElementById("hDots");hd.innerHTML=H.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join("");
+const hs=i=>{hi=i;hImg.src=`https://images.unsplash.com/photo-${H[i][2]}?w=700&q=80`;hName.textContent=H[i][0];hRole.textContent=H[i][1];[...hd.children].forEach((d,j)=>d.classList.toggle("on",j==i))};
+[...hd.children].forEach((d,i)=>d.onclick=()=>hs(i));hs(1);setInterval(()=>hs((hi+1)%H.length),4000);
+
+(function(){var s=document.getElementById('gallery');if(!s)return;var t=s.querySelector('.gal-track'),d=s.querySelector('.gal-dots'),e=s.querySelector('.gal-empty'),i=0,timer;
+function vis(){return[].filter.call(t.children,function(x){return x.style.display!='none'})}
+function per(){return innerWidth<=760?1:3}
+function pages(){return Math.max(1,vis().length-per()+1)}
+function draw(){var n=pages();if(i>=n)i=0;if(i<0)i=n-1;d.innerHTML='';for(var k=0;k<Math.min(n,4);k++){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));if(k==i%4)b.className='on';(function(k){b.onclick=function(){i=k;draw()}})(k);d.appendChild(b)}var f=t.children[0];t.style.transform='translateX(-'+(i*(f.offsetWidth+10))+'px)'}
+s.querySelector('.l').onclick=function(){i--;draw()};s.querySelector('.r').onclick=function(){i++;draw()};
+s.querySelectorAll('.gal-filters button').forEach(function(b){b.onclick=function(){s.querySelectorAll('.gal-filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f,c=0;[].forEach.call(t.children,function(x){var ok=f=='all'||x.dataset.cat.split(' ').indexOf(f)>-1;x.style.display=ok?'':'none';if(ok)c++});e.style.display=c?'none':'block';i=0;draw()}});
+addEventListener('resize',draw);draw();setInterval(function(){i++;draw()},4000)})();
+
+document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.fq').forEach(function(o){if(o!==d)o.open=false})})})
