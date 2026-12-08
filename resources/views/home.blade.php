@@ -1,0 +1,442 @@
+@extends('layouts.app')
+
+@section('title', 'NIF Global Ghatkopar – Fashion & Interior Design Institute in Mumbai')
+
+@section('content')
+<section class="hero">
+    <div class="wrap grid">
+        <div>
+            <p class="hk">Best Fashion &amp; Interior Design Institute in Mumbai – NIF Global Ghatkopar</p>
+            <h1 class="hh">Turn Your Creativity into a Powerful Career Path</h1>
+            <p>Experience NIF Global Ghatkopar, where Interior &amp; Fashion Design, Beauty, and Business Excellence meet.</p>
+            <a class="btn" href="#contact">Admission Open 2027 →</a> &nbsp;
+            <a class="btn ghost" href="#programmes">Explore Programs</a>
+            <div class="hstats">
+                <div>🎓<b>970+</b><small>Students</small></div>
+                <div>💼<b>94%</b><small>Placement</small></div>
+                <div>☆<b>97%</b><small>Satisfaction</small></div>
+            </div>
+        </div>
+        <div class="slider">
+            <div class="pyr" id="pyr"></div>
+            <div class="hdots" id="hDots"></div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about about-reference">
+    <div class="wrap">
+        <div class="about-copy">
+            <div class="eyebrow">About NIF Global, <strong>Mumbai Ghatkopar</strong></div>
+            <h2>Best Fashion &amp;<br>Interior Design Institute<br><em>in Mumbai</em></h2>
+            <p class="about-intro">A premier design institute in Mumbai, Ghatkopar, empowering creative minds with industry-driven learning, expert mentorship and global exposure in Fashion and Interior Design.</p>
+            <div class="about-features">
+                <div class="about-feature">
+                    <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Zm4 3v6c3 3 7 3 10 0v-6M21 9v8"/></svg></span>
+                    <p><b>Industry-Driven Curriculum</b><span>Learn by doing with real-world projects</span></p>
+                </div>
+                <div class="about-feature">
+                    <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M7 21v-4a5 5 0 0 1 10 0v4M4 9a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M2 21v-3m20 3v-3"/></svg></span>
+                    <p><b>Expert Mentorship</b><span>Guidance from renowned industry leaders</span></p>
+                </div>
+                <div class="about-feature">
+                    <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/></svg></span>
+                    <p><b>Global Exposure</b><span>Showcases, workshops &amp; international platforms</span></p>
+                </div>
+                <div class="about-feature">
+                    <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9h6v12m0-18h8v18M8 12v2m0 3v2m6-13v2m3-2v2m-3 2v2m3-2v2m-3 2v2m3-2v2m-3 2v2m3-2v2"/></svg></span>
+                    <p><b>Modern Design Infrastructure</b><span>Well-equipped studios and creative spaces</span></p>
+                </div>
+            </div>
+            <a class="btn about-button" href="#contact">Know More About Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
+    </div>
+    <picture class="about-art">
+        <source media="(max-width: 760px)" srcset="{{ asset('images/nif-img-01.jpg') }}">
+        <img src="{{ asset('images/nif-img-02.jpg') }}" alt="NIF award ceremony, Governor of Maharashtra, fashion mannequin and interior design setting">
+    </picture>
+</section>
+
+<section id="programmes" class="programmes-reference">
+    <img class="programme-silk-left" src="{{ asset('images/nif-img-03.png') }}" alt="" aria-hidden="true">
+    <img class="programme-silk-right" src="{{ asset('images/nif-img-04.png') }}" alt="" aria-hidden="true">
+    <img class="programme-silk-bottom" src="{{ asset('images/nif-img-05.png') }}" alt="" aria-hidden="true">
+    <div class="wrap">
+        <div class="programme-top">
+            <div class="programme-intro">
+                <div class="eyebrow">Explore Our</div>
+                <h2>Programmes</h2>
+                <p>Industry-relevant programmes in Fashion, Interior Design and Design Management.</p>
+                <a href="#programme-details" class="btn">Explore All Programmes ↗</a>
+            </div>
+            <div class="programme-cards">
+                <article class="programme-card">
+                    <img class="programme-photo" src="{{ asset('images/nif-img-06.jpg') }}" alt="Fashion Design">
+                    <div class="programme-card-copy">
+                        <h3>
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Zm0 0L8 5m6-2 2 2"/></svg></span>
+                            Fashion<br>Design
+                        </h3>
+                        <div class="programme-card-bottom">
+                            <p>From concept to collection — learn fashion with a global perspective.</p>
+                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Fashion Design">→</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="programme-card">
+                    <img class="programme-photo" src="{{ asset('images/nif-img-07.jpg') }}" alt="Interior Design">
+                    <div class="programme-card-copy">
+                        <h3>
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M5 11H3v8h18v-8h-2M5 15h14M6 19v3m12-3v3"/></svg></span>
+                            Interior<br>Design
+                        </h3>
+                        <div class="programme-card-bottom">
+                            <p>Design functional, aesthetic and modern spaces for real-world needs.</p>
+                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Interior Design">→</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="programme-card">
+                    <img class="programme-photo" src="{{ asset('images/nif-img-08.jpg') }}" alt="Design and Retail Management">
+                    <div class="programme-card-copy">
+                        <h3>
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg></span>
+                            Design &amp; Retail<br>Management
+                        </h3>
+                        <div class="programme-card-bottom">
+                            <p>Blend creativity with business and build a career in the design industry.</p>
+                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Design and Retail Management">→</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div id="programme-details" class="programme-details">
+            <aside class="programme-sidebar">
+                <h3>Our<br>Programmes<br>In Detail</h3>
+                <img src="{{ asset('images/nif-img-09.png') }}" alt="Fashion illustration of a flowing red gown">
+            </aside>
+            <div class="programme-table-area">
+                <div class="tabs" role="tablist" aria-label="Programme category">
+                    <button class="tab on" data-t="f" role="tab" aria-selected="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Zm0 0L8 5m6-2 2 2"/></svg>
+                        Fashion Design
+                    </button>
+                    <button class="tab" data-t="i" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M5 11H3v8h18v-8h-2M5 15h14M6 19v3m12-3v3"/></svg>
+                        Interior Design
+                    </button>
+                </div>
+                <div class="programme-table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Programme</th>
+                                <th>Eligibility</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tb"></tbody>
+                    </table>
+                </div>
+                <div class="programme-note">
+                    <span class="programme-seal">♙</span>
+                    <b>All courses are approved by NSDC / Skill India.</b>
+                    <span>In addition to the above, the student will continue to get NIF Global / LST Certificates.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="why-choose" class="why-reference">
+    <div class="wrap why-layout">
+        <div class="why-copy">
+            <div class="eyebrow">Why Choose</div>
+            <h2>Why Choose<br>NIF Global,<br><em>Ghatkopar?</em></h2>
+            <p class="why-intro">A premier design institute shaping the future of Fashion, Interior, and Beauty Design with industry exposure, expert mentorship and career-focused learning.</p>
+            <div class="reason-grid">
+                <article class="reason-card">
+                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm5 3v7c3 2 7 2 10 0v-7M22 8v9"/></svg>
+                    <h3>Hands-on<br>Learning</h3>
+                    <p>Real-world projects, live assignments and expert mentorship.</p>
+                </article>
+                <article class="reason-card">
+                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8h6v13m0-16h7v16M7 11h1m-1 4h1m6-6h1m-1 4h1m-1 4h1M8 8V3h7v2"/></svg>
+                    <h3>State-of-the-Art<br>Infrastructure</h3>
+                    <p>Modern design labs with latest tools and software for fashion, interior and beauty design.</p>
+                </article>
+                <article class="reason-card">
+                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12c5 4 13 4 18 0M10 13h4v3h-4z"/></svg>
+                    <h3>Career-Oriented<br>Focus</h3>
+                    <p>Resume-building, placement support and guidance for a successful career.</p>
+                </article>
+                <article class="reason-card">
+                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg>
+                    <h3>Global<br>Exposure</h3>
+                    <p>International industry visits, internships and networking opportunities.</p>
+                </article>
+                <article class="reason-card">
+                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="15" cy="5" rx="6" ry="3"/><path d="M9 5v10c0 4 12 4 12 0V5M9 9c0 4 12 4 12 0M9 13c0 4 12 4 12 0"/><ellipse cx="7" cy="17" rx="5" ry="3"/><path d="M2 17v4c0 4 10 4 10 0v-4"/></svg>
+                    <h3>Flexible<br>Payment Options</h3>
+                    <p>Easy EMI and 0% interest plans for hassle-free learning.</p>
+                </article>
+                <article class="reason-card">
+                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="7"/><path d="m12 5 1 3 3 .3-2.3 2 .7 3-2.4-1.7L9.5 13l.7-2.7L8 8.3 3-.3 1-3ZM7 15l-2 8 7-3 7 3-2-8"/></svg>
+                    <h3>Proven<br>Success Record</h3>
+                    <p>Our alumni work with top design houses, leading architecture firms and renowned beauty brands.</p>
+                </article>
+            </div>
+            <a class="btn why-more" href="#contact">Explore More Reasons <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+    <img class="why-art" src="{{ asset('images/nif-img-10.png') }}" alt="Fashion student draping a red gown, a fashion illustration, and a designer sketching">
+</section>
+
+<div id="exposure" class="fwk">
+    <div class="wrap">
+        <div class="fbar">
+            <p>Be a part of the world of<br>design, fashion &amp; creativity</p>
+            <span>NEW YORK<br>FASHION<br>WEEK</span>
+            <span>LONDON<br>FASHION<br>WEEK</span>
+            <span class="th">DUBAI<br>FASHION<br>WEEK</span>
+            <span class="th">LAKMÉ<br>FASHION<br>WEEK</span>
+        </div>
+    </div>
+</div>
+
+<section id="mentors" class="mentors-reference">
+    <img class="mentor-backdrop" src="{{ asset('images/nif-img-11.jpg') }}" alt="" aria-hidden="true">
+    <div class="wrap mentor-layout">
+        <div class="mentor-intro">
+            <div class="eyebrow">Our Mentors</div>
+            <h2>Mentors At<br>NIF Global<br><em>Ghatkopar</em></h2>
+            <p>Learn from a distinguished panel of industry leaders, designers and creative experts who bring real-world insights, global exposure and hands-on guidance to your journey in Fashion and Interior Design.</p>
+            <div class="mentor-highlights">
+                <div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm5 3v7c3 2 7 2 10 0v-7M22 8v9"/></svg>
+                    <span>Industry<br>Experts</span>
+                </div>
+                <div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M7 21v-6a5 5 0 0 1 10 0v6M4 7a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M2 21v-5m20 5v-5"/></svg>
+                    <span>Creative<br>Leadership</span>
+                </div>
+                <div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/></svg>
+                    <span>Global<br>Exposure</span>
+                </div>
+            </div>
+            <a class="btn mentor-meet" href="#mentor-portraits">Meet Our Mentors ↗</a>
+        </div>
+        <div class="mentor-portraits" id="mentor-portraits">
+            <figure class="mentor-portrait">
+                <img src="{{ asset('images/nif-img-12.jpg') }}" alt="Ananya Panday — Actor &amp; Style Influencer" loading="eager">
+                <figcaption class="mentor-caption">Ananya Panday — Actor &amp; Style Influencer</figcaption>
+            </figure>
+            <figure class="mentor-portrait">
+                <img src="{{ asset('images/nif-img-13.jpg') }}" alt="Gauri Khan — Interior Designer &amp; Creative Entrepreneur" loading="eager">
+                <figcaption class="mentor-caption">Gauri Khan — Interior Designer &amp; Creative Entrepreneur</figcaption>
+            </figure>
+            <figure class="mentor-portrait">
+                <img src="{{ asset('images/nif-img-14.jpg') }}" alt="Manish Malhotra — Fashion Designer &amp; Couturier" loading="eager">
+                <figcaption class="mentor-caption">Manish Malhotra — Fashion Designer &amp; Couturier</figcaption>
+            </figure>
+            <figure class="mentor-portrait">
+                <img src="{{ asset('images/nif-img-15.jpg') }}" alt="Twinkle Khanna — Author, Designer &amp; Creative Entrepreneur" loading="eager">
+                <figcaption class="mentor-caption">Twinkle Khanna — Author, Designer &amp; Creative Entrepreneur</figcaption>
+            </figure>
+            <figure class="mentor-portrait">
+                <img src="{{ asset('images/nif-img-16.jpg') }}" alt="Ashley Rebello — Renowned Costume Designer" loading="eager">
+                <figcaption class="mentor-caption">Ashley Rebello — Renowned Costume Designer</figcaption>
+            </figure>
+            <figure class="mentor-portrait">
+                <img src="{{ asset('images/nif-img-17.jpg') }}" alt="Bharat Dorris — Fashion Designer &amp; Creative Director" loading="eager">
+                <figcaption class="mentor-caption">Bharat Dorris — Fashion Designer &amp; Creative Director</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section id="gallery" class="gal-ref">
+    <img class="gal-tr" src="{{ asset('images/nif-img-18.jpg') }}" alt="" aria-hidden="true">
+    <img class="gal-bl" src="{{ asset('images/nif-img-19.jpg') }}" alt="" aria-hidden="true">
+    <div class="wrap" style="position:relative;z-index:1;text-align:center">
+        <div class="gal-eyebrow"><span></span>GALLERY<span></span></div>
+        <h2 class="gal-title">A Glimpse Into <em>Campus Life</em></h2>
+        <p class="gal-sub">Experiential learning, creative exploration and vibrant student life—<br>see what makes NIF Global, Ghatkopar a hub for design talent.</p>
+        <div class="gal-filters">
+            <button class="on" data-f="all">All</button>
+            <button data-f="fashion">👗 Fashion Design</button>
+            <button data-f="interior">🛋 Interior Design</button>
+            <button data-f="beauty">🖌 Beauty Design</button>
+            <button data-f="campus">👥 Campus Life</button>
+            <button data-f="events">☆ Events &amp; Workshops</button>
+        </div>
+        <div class="gal-view">
+            <button class="gal-arr l" aria-label="Previous">‹</button>
+            <div class="gal-clip">
+                <div class="gal-track">
+                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/nif-img-20.jpg') }}" alt="Student stitching at a sewing machine"></figure>
+                    <figure class="gal-item" data-cat="fashion events"><img src="{{ asset('images/nif-img-21.jpg') }}" alt="Student hand-finishing a garment"></figure>
+                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/nif-img-22.jpg') }}" alt="Student working on fabric in the studio"></figure>
+                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/nif-img-23.jpg') }}" alt="Student stitching at a sewing machine"></figure>
+                    <figure class="gal-item" data-cat="fashion events"><img src="{{ asset('images/nif-img-24.jpg') }}" alt="Student hand-finishing a garment"></figure>
+                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/nif-img-25.jpg') }}" alt="Student working on fabric in the studio"></figure>
+                </div>
+                <p class="gal-empty">Photos coming soon.</p>
+            </div>
+            <button class="gal-arr r" aria-label="Next">›</button>
+        </div>
+        <div class="gal-dots"></div>
+        <a href="#gallery" class="gal-btn">View Full Gallery ↗</a>
+    </div>
+</section>
+
+<section id="blog" class="bl-ref">
+    <div class="bl-in">
+        <div class="bl-head">
+            <div>
+                <div class="bl-eb">OUR BLOGS<span></span></div>
+                <h2>Latest Articles &amp; <em>Insights</em></h2>
+                <p>Explore design trends, career tips, admission guides and more from the world of Fashion, Interior and Design Management.</p>
+            </div>
+            <a class="bl-all" href="#blog">View All Blogs ↗</a>
+        </div>
+        <div class="bl-grid">
+            <article class="bl-card">
+                <div class="bl-ph">
+                    <img src="{{ asset('images/nif-img-26.jpg') }}" alt="Fashion Design">
+                    <span class="bl-tag">FASHION DESIGN</span>
+                </div>
+                <div class="bl-body">
+                    <h3>Top Fashion Design Colleges in Mumbai: Courses, Fees &amp; Admissions</h3>
+                    <i></i>
+                    <p>A complete guide to the top fashion design colleges in Mumbai, including NIF Global, courses offered, fees, placements and more.</p>
+                    <a href="#blog">Read More →</a>
+                </div>
+            </article>
+            <article class="bl-card">
+                <div class="bl-ph">
+                    <img src="{{ asset('images/nif-img-27.jpg') }}" alt="Interior Design">
+                    <span class="bl-tag">INTERIOR DESIGN</span>
+                </div>
+                <div class="bl-body">
+                    <h3>Best Interior Design Course in Ghatkopar: Diploma vs Degree</h3>
+                    <i></i>
+                    <p>Diploma or degree — which interior design course is right for you? Compare, explore and pick the best path for your career goals.</p>
+                    <a href="#blog">Read More →</a>
+                </div>
+            </article>
+            <article class="bl-card">
+                <div class="bl-ph">
+                    <img src="{{ asset('images/nif-img-28.jpg') }}" alt="Design Management">
+                    <span class="bl-tag">DESIGN MANAGEMENT</span>
+                </div>
+                <div class="bl-body">
+                    <h3>What is Design Management? Career Scope, Courses and Opportunities</h3>
+                    <i></i>
+                    <p>Discover how design management blends creativity with business, and explore the career opportunities it opens up in today’s design industry.</p>
+                    <a href="#blog">Read More →</a>
+                </div>
+            </article>
+        </div>
+        <div class="bl-dots"><b class="on"></b><b></b><b></b></div>
+    </div>
+    <img class="bl-silk" src="{{ asset('images/nif-img-29.jpg') }}" alt="" aria-hidden="true">
+</section>
+
+<section id="faqs" class="faq-ref">
+    <img class="faq-tr" src="{{ asset('images/nif-img-30.jpg') }}" alt="" aria-hidden="true">
+    <div class="faq-in">
+        <div class="faq-left">
+            <div class="faq-eb">FAQS<span></span></div>
+            <h2>Frequently<br><em>Asked Questions</em></h2>
+            <p>Find quick answers to the most common questions about NIF Global, Ghatkopar.</p>
+            <img class="faq-art" src="{{ asset('images/nif-img-31.jpg') }}" alt="NIF Global students at work">
+        </div>
+        <div class="faq-list">
+            <details class="fq" open>
+                <summary><span class="fq-ic"></span>Is NIF Global Ghatkopar a recognised design institute in Mumbai?</summary>
+                <p>Yes. NIF Global Ghatkopar is part of the NIF Global network. The institute offers structured design education in Fashion and Interior Design. Our courses are designed to match industry requirements and prepare students for real-world careers.</p>
+            </details>
+            <details class="fq">
+                <summary><span class="fq-ic"></span>What design courses are offered at NIF Global, Ghatkopar?</summary>
+                <p>We offer Fashion Design, Interior Design and Design &amp; Retail Management programmes — from 1-year foundation and diploma courses to B.Des, B.Voc and M.Voc degrees.</p>
+            </details>
+            <details class="fq">
+                <summary><span class="fq-ic"></span>Is NIF Global among the top design colleges in Mumbai?</summary>
+                <p>NIF Global is known for industry-focused learning, celebrity mentors, fashion week exposure and strong placement support, making it a preferred choice for design students in Mumbai.</p>
+            </details>
+            <details class="fq">
+                <summary><span class="fq-ic"></span>What is the difference between NIF Global and NIFD?</summary>
+                <p>NIF Global is the evolved brand of the institute, offering updated curriculum, global exposure and industry mentorship across its centres.</p>
+            </details>
+            <details class="fq">
+                <summary><span class="fq-ic"></span>Where is NIF Global, Ghatkopar located?</summary>
+                <p>We are at Sanghvi Square, Ghatkopar West, Mumbai — easily reachable by train and metro.</p>
+            </details>
+            <details class="fq">
+                <summary><span class="fq-ic"></span>Who can apply for design courses in Mumbai at NIF Global?</summary>
+                <p>Students who have completed 10th or 12th (depending on the programme), graduates and working professionals with a passion for design can apply.</p>
+            </details>
+            <details class="fq">
+                <summary><span class="fq-ic"></span>Why choose NIF Global for design education in Mumbai?</summary>
+                <p>Hands-on learning, modern studios, industry mentors, fashion week exposure, flexible payment options and placement assistance.</p>
+            </details>
+            <details class="fq">
+                <summary><span class="fq-ic"></span>Is this the official website of NIF Global, Ghatkopar?</summary>
+                <p>Yes, this is the official website of NIF Global, Ghatkopar centre.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-ref">
+    <img class="cr-bg" src="{{ asset('images/nif-img-32.jpg') }}" alt="" aria-hidden="true">
+    <div class="cr-wrap">
+        <div class="cr-copy">
+            <div class="cr-eye">GET IN TOUCH <span></span></div>
+            <h2>Start Your<br><em>Design Journey</em><br>With Us</h2>
+            <p>Have a question about our programmes, admissions or campus? Fill in the form and our team will get back to you shortly.</p>
+            <ul>
+                <li><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i>Course Guidance</li>
+                <li><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Admission Support</li>
+                <li><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg></i>Personalised Counselling</li>
+            </ul>
+        </div>
+        <form class="cr-form" onsubmit="event.preventDefault();alert('Thank you! We will contact you shortly.');this.reset()">
+            @csrf
+            <label>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+                <input name="name" required placeholder="Name *">
+            </label>
+            <label>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input name="email" required type="email" placeholder="Email *">
+            </label>
+            <label class="ph">
+                <span class="flag"></span><b>+91 ⌄</b>
+                <input name="phone" required type="tel" placeholder="Phone *">
+            </label>
+            <label>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>
+                <input name="subject" placeholder="Subject">
+            </label>
+            <label class="full">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+                <select name="course" required>
+                    <option value="">Course Interested In *</option>
+                    <option value="Fashion Design">Fashion Design</option>
+                    <option value="Interior Design">Interior Design</option>
+                    <option value="Design & Retail Management">Design &amp; Retail Management</option>
+                </select>
+            </label>
+            <label class="full ta">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+                <textarea name="message" rows="5" placeholder="Message"></textarea>
+            </label>
+            <button type="submit" class="full">SUBMIT ENQUIRY <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+        </form>
+    </div>
+</section>
+@endsection

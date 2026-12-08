@@ -5,7 +5,9 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelect
 const M=[["Ananya Panday","Actor & Style Influencer","1531746020798-e6953c6e8e04"],["Gauri Khan","Interior Designer & Creative Entrepreneur","1573496359142-b8d87734a5a2"],["Manish Malhotra","Fashion Designer & Couturier","1507003211169-0a1dd7228f2d"],["Twinkle Khanna","Author, Designer & Creative Entrepreneur","1544005313-94ddf0286df2"],["Ashley Rebello","Renowned Costume Designer","1500648767791-00dcc994a43e"],["Bharat & Dorris","Fashion Designer & Creative Director","1552058544-f2b08422138a"]];
 const H=M.slice(0,4).map(m=>[m[0],m[1],m[2]]);H[1][1]="Celebrity Interior Designer";let hi=0;
 const hd=document.getElementById("hDots");hd.innerHTML=H.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join("");
-const hs=i=>{hi=i;hImg.src=`https://images.unsplash.com/photo-${H[i][2]}?w=700&q=80`;hName.textContent=H[i][0];hRole.textContent=H[i][1];[...hd.children].forEach((d,j)=>d.classList.toggle("on",j==i))};
+const py=document.getElementById("pyr");py.innerHTML=H.map(h=>`<div class="pc"><img alt="${h[0]}" src="https://images.unsplash.com/photo-${h[2]}?w=700&q=80"><div class="cap"><b>${h[0]}</b><small>${h[1]}</small></div></div>`).join("");
+const hs=i=>{hi=i;const n=H.length;[...py.children].forEach((c,j)=>{const o=(j-i+n)%n;c.className="pc "+(o==0?"p0":o==1?"pr":o==n-1?"pl":"pb")});[...hd.children].forEach((d,j)=>d.classList.toggle("on",j==i))};
+[...py.children].forEach((c,j)=>c.onclick=()=>hs(j));
 [...hd.children].forEach((d,i)=>d.onclick=()=>hs(i));hs(1);setInterval(()=>hs((hi+1)%H.length),4000);
 
 (function(){var s=document.getElementById('gallery');if(!s)return;var t=s.querySelector('.gal-track'),d=s.querySelector('.gal-dots'),e=s.querySelector('.gal-empty'),i=0,timer;
