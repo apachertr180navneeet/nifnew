@@ -260,7 +260,7 @@
 <section id="gallery" class="gal-ref">
     <img class="gal-tr" src="{{ asset('images/nif-img-18.jpg') }}" alt="" aria-hidden="true">
     <img class="gal-bl" src="{{ asset('images/nif-img-19.jpg') }}" alt="" aria-hidden="true">
-    <div class="wrap" style="position:relative;z-index:1;text-align:center">
+    <div class="wrap">
         <div class="gal-eyebrow"><span></span>GALLERY<span></span></div>
         <h2 class="gal-title">A Glimpse Into <em>Campus Life</em></h2>
         <p class="gal-sub">Experiential learning, creative exploration and vibrant student life—<br>see what makes NIF Global, Ghatkopar a hub for design talent.</p>
