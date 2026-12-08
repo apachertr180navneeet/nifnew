@@ -1,14 +1,20 @@
 const P={f:[["1 Year – Foundation Certificate","Class 10th or equivalent"],["1 Year – Advanced Certificate","Foundation Certificate in Fashion Design"],["1 Year – Specialization Certificate","Advanced Certificate in Fashion Design"],["1 Year – Super Specialization Certificate","Specialization Certificate in Fashion Design"],["1 Year – Post Graduate Certificate","Graduate"],["1 Year – Post Graduate Specialization Certificate","Post Graduation Certificate in Fashion Design"],["4 Years – B. Des","Class 12th or equivalent"],["3 Years – B. Voc","Class 12th or equivalent"],["2 Years – M. Voc","Graduate or equivalent"]]};
 P.i=P.f.map(([a,b])=>[a,b.replace("Fashion","Interior")]);
-const tb=document.getElementById("tb");const show=k=>tb.innerHTML=P[k].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");show("f");
+const tb=document.getElementById("tb");
+if(tb){
+const show=k=>tb.innerHTML=P[k].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");show("f");
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));show(t.dataset.t)});
+}
 const M=[["Ananya Panday","Actor & Style Influencer","/images/mentors/ananya-panday.jpg"],["Gauri Khan","Interior Designer & Creative Entrepreneur","/images/mentors/gauri-khan.jpg"],["Manish Malhotra","Fashion Designer & Couturier","/images/mentors/manish-malhotra.jpg"],["Twinkle Khanna","Author, Designer & Creative Entrepreneur","/images/mentors/twinkle-khanna.jpg"],["Ashley Rebello","Renowned Costume Designer","1500648767791-00dcc994a43e"],["Bharat & Dorris","Fashion Designer & Creative Director","1552058544-f2b08422138a"]];
 const H=M.slice(0,4).map(m=>[m[0],m[1],m[2]]);H[1][1]="Celebrity Interior Designer";let hi=0;
-const hd=document.getElementById("hDots");hd.innerHTML=H.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join("");
-const py=document.getElementById("pyr");py.innerHTML=H.map(h=>`<div class="pc"><img alt="${h[0]}" src="${h[2]}"><div class="cap"><b>${h[0]}</b><small>${h[1]}</small></div></div>`).join("");
+const hd=document.getElementById("hDots");const py=document.getElementById("pyr");
+if(hd&&py){
+hd.innerHTML=H.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join("");
+py.innerHTML=H.map(h=>`<div class="pc"><img alt="${h[0]}" src="${h[2]}"><div class="cap"><b>${h[0]}</b><small>${h[1]}</small></div></div>`).join("");
 const hs=i=>{hi=i;const n=H.length;[...py.children].forEach((c,j)=>{const o=(j-i+n)%n;c.className="pc "+(o==0?"p0":o==1?"pr":o==n-1?"pl":"pb")});[...hd.children].forEach((d,j)=>d.classList.toggle("on",j==i))};
 [...py.children].forEach((c,j)=>c.onclick=()=>hs(j));
 [...hd.children].forEach((d,i)=>d.onclick=()=>hs(i));hs(1);setInterval(()=>hs((hi+1)%H.length),4000);
+}
 
 (function(){var s=document.getElementById('gallery');if(!s)return;var t=s.querySelector('.gal-track'),d=s.querySelector('.gal-dots'),e=s.querySelector('.gal-empty'),i=0,timer;
 function vis(){return[].filter.call(t.children,function(x){return x.style.display!='none'})}

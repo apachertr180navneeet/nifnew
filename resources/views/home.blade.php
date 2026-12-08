@@ -50,7 +50,7 @@
                     <p><b>Modern Design Infrastructure</b><span>Well-equipped studios and creative spaces</span></p>
                 </div>
             </div>
-            <a class="btn about-button" href="#contact">Know More About Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a class="btn about-button" href="{{ route('about') }}">Know More About Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </div>
     </div>
     <picture class="about-art">
@@ -228,7 +228,7 @@
                     <span>Global<br>Exposure</span>
                 </div>
             </div>
-            <a class="btn mentor-meet" href="#mentor-portraits">Meet Our Mentors ↗</a>
+            <a class="btn mentor-meet" href="{{ route('mentors') }}">Meet Our Mentors ↗</a>
         </div>
         <div class="mentor-portraits" id="mentor-portraits">
             <figure class="mentor-portrait">
@@ -290,7 +290,7 @@
             <button class="gal-arr r" aria-label="Next">›</button>
         </div>
         <div class="gal-dots"></div>
-        <a href="#gallery" class="gal-btn">View Full Gallery ↗</a>
+        <a href="{{ route('gallery') }}" class="gal-btn">View Full Gallery ↗</a>
     </div>
 </section>
 
@@ -302,7 +302,7 @@
                 <h2>Latest Articles &amp; <em>Insights</em></h2>
                 <p>Explore design trends, career tips, admission guides and more from the world of Fashion, Interior and Design Management.</p>
             </div>
-            <a class="bl-all" href="#blog">View All Blogs ↗</a>
+            <a class="bl-all" href="{{ route('blogs') }}">View All Blogs ↗</a>
         </div>
         <div class="bl-grid">
             <article class="bl-card">

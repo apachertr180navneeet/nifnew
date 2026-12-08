@@ -19,22 +19,28 @@
         <nav class="nav" aria-label="Primary navigation">
             <ul>
                 <li><a class="{{ request()->routeIs('home') ? 'on' : '' }}" href="{{ route('home') }}">Home</a></li>
-                <li><a href="{{ route('home') }}#about">About Us</a></li>
-                <li><a href="{{ route('home') }}#programmes">Programmes ▾</a></li>
-                <li><a href="{{ route('home') }}#exposure">Industry Exposure ▾</a></li>
+                <li><a class="{{ request()->routeIs('about') ? 'on' : '' }}" href="{{ route('about') }}">About Us</a></li>
+                <li class="has-drop">
+                    <a class="{{ request()->routeIs('programmes*') ? 'on' : '' }}" href="{{ route('programmes') }}">Programmes ▾</a>
+                    <ul class="drop-menu">
+                        <li><a class="{{ request()->routeIs('programmes.fashion') ? 'on' : '' }}" href="{{ route('programmes.fashion') }}">Best Fashion Design Institute in Mumbai – NIF Global</a></li>
+                        <li><a class="{{ request()->routeIs('programmes.interior') ? 'on' : '' }}" href="{{ route('programmes.interior') }}">Interior Design Institute in Mumbai – NIF Global</a></li>
+                    </ul>
+                </li>
+                <li><a class="{{ request()->routeIs('exposure') ? 'on' : '' }}" href="{{ route('exposure') }}">Industry Exposure ▾</a></li>
             </ul>
             <a class="logo" href="{{ route('home') }}">
                 <b>#nif</b>
                 <small>MUMBAI<br>GHATKOPAR</small>
             </a>
             <ul>
-                <li><a href="{{ route('home') }}#mentors">Mentors</a></li>
-                <li><a href="{{ route('home') }}#gallery">Student Life</a></li>
-                <li><a href="{{ route('home') }}#blog">Blogs</a></li>
-                <li><a href="{{ route('home') }}#contact">Contact</a></li>
+                <li><a class="{{ request()->routeIs('mentors') ? 'on' : '' }}" href="{{ route('mentors') }}">Mentors</a></li>
+                <li><a class="{{ request()->routeIs('gallery') ? 'on' : '' }}" href="{{ route('gallery') }}">Student Life</a></li>
+                <li><a class="{{ request()->routeIs('blogs') ? 'on' : '' }}" href="{{ route('blogs') }}">Blogs</a></li>
+                <li><a class="{{ request()->routeIs('contact') ? 'on' : '' }}" href="{{ route('contact') }}">Contact</a></li>
             </ul>
             <div class="nav-actions">
-                <a class="btn nav-cta" href="{{ route('home') }}#contact">Apply Now ↗</a>
+                <a class="btn nav-cta" href="{{ route('contact') }}">Apply Now ↗</a>
                 <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
                     <span></span><span></span><span></span>
                 </button>
@@ -43,15 +49,21 @@
         <div class="mobile-nav" id="mobileNav" hidden>
             <ul>
                 <li><a href="{{ route('home') }}">Home</a></li>
-                <li><a href="{{ route('home') }}#about">About Us</a></li>
-                <li><a href="{{ route('home') }}#programmes">Programmes</a></li>
-                <li><a href="{{ route('home') }}#exposure">Industry Exposure</a></li>
-                <li><a href="{{ route('home') }}#mentors">Mentors</a></li>
-                <li><a href="{{ route('home') }}#gallery">Student Life</a></li>
-                <li><a href="{{ route('home') }}#blog">Blogs</a></li>
-                <li><a href="{{ route('home') }}#contact">Contact</a></li>
+                <li><a href="{{ route('about') }}">About Us</a></li>
+                <li>
+                    <a href="{{ route('programmes') }}">Programmes</a>
+                    <ul class="mobile-sub">
+                        <li><a href="{{ route('programmes.fashion') }}">Best Fashion Design Institute in Mumbai – NIF Global</a></li>
+                        <li><a href="{{ route('programmes.interior') }}">Interior Design Institute in Mumbai – NIF Global</a></li>
+                    </ul>
+                </li>
+                <li><a href="{{ route('exposure') }}">Industry Exposure</a></li>
+                <li><a href="{{ route('mentors') }}">Mentors</a></li>
+                <li><a href="{{ route('gallery') }}">Student Life</a></li>
+                <li><a href="{{ route('blogs') }}">Blogs</a></li>
+                <li><a href="{{ route('contact') }}">Contact</a></li>
             </ul>
-            <a class="btn mobile-cta" href="{{ route('home') }}#contact">Apply Now ↗</a>
+            <a class="btn mobile-cta" href="{{ route('contact') }}">Apply Now ↗</a>
         </div>
     </div>
 </header>
