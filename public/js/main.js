@@ -12,11 +12,26 @@ const hs=i=>{hi=i;const n=H.length;[...py.children].forEach((c,j)=>{const o=(j-i
 
 (function(){var s=document.getElementById('gallery');if(!s)return;var t=s.querySelector('.gal-track'),d=s.querySelector('.gal-dots'),e=s.querySelector('.gal-empty'),i=0,timer;
 function vis(){return[].filter.call(t.children,function(x){return x.style.display!='none'})}
-function per(){return innerWidth<=760?1:3}
+function per(){return innerWidth<=760?1:innerWidth<=1024?2:3}
 function pages(){return Math.max(1,vis().length-per()+1)}
 function draw(){var n=pages();if(i>=n)i=0;if(i<0)i=n-1;d.innerHTML='';for(var k=0;k<Math.min(n,4);k++){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));if(k==i%4)b.className='on';(function(k){b.onclick=function(){i=k;draw()}})(k);d.appendChild(b)}var f=t.children[0];t.style.transform='translateX(-'+(i*(f.offsetWidth+10))+'px)'}
 s.querySelector('.l').onclick=function(){i--;draw()};s.querySelector('.r').onclick=function(){i++;draw()};
 s.querySelectorAll('.gal-filters button').forEach(function(b){b.onclick=function(){s.querySelectorAll('.gal-filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f,c=0;[].forEach.call(t.children,function(x){var ok=f=='all'||x.dataset.cat.split(' ').indexOf(f)>-1;x.style.display=ok?'':'none';if(ok)c++});e.style.display=c?'none':'block';i=0;draw()}});
 addEventListener('resize',draw);draw();setInterval(function(){i++;draw()},4000)})();
 
-document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.fq').forEach(function(o){if(o!==d)o.open=false})})})
+document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.fq').forEach(function(o){if(o!==d)o.open=false})})});
+
+(function(){
+    var btn=document.getElementById('navToggle'),menu=document.getElementById('mobileNav');
+    if(!btn||!menu)return;
+    btn.addEventListener('click',function(){
+        var open=menu.hasAttribute('hidden');
+        if(open){menu.removeAttribute('hidden');btn.classList.add('on');btn.setAttribute('aria-expanded','true');}
+        else{menu.setAttribute('hidden','');btn.classList.remove('on');btn.setAttribute('aria-expanded','false');}
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click',function(){
+            menu.setAttribute('hidden','');btn.classList.remove('on');btn.setAttribute('aria-expanded','false');
+        });
+    });
+})();

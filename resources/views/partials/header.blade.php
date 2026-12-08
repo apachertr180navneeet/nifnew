@@ -33,7 +33,25 @@
                 <li><a href="{{ route('home') }}#blog">Blogs</a></li>
                 <li><a href="{{ route('home') }}#contact">Contact</a></li>
             </ul>
-            <a class="btn" href="{{ route('home') }}#contact">Apply Now ↗</a>
+            <div class="nav-actions">
+                <a class="btn nav-cta" href="{{ route('home') }}#contact">Apply Now ↗</a>
+                <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </nav>
+        <div class="mobile-nav" id="mobileNav" hidden>
+            <ul>
+                <li><a href="{{ route('home') }}">Home</a></li>
+                <li><a href="{{ route('home') }}#about">About Us</a></li>
+                <li><a href="{{ route('home') }}#programmes">Programmes</a></li>
+                <li><a href="{{ route('home') }}#exposure">Industry Exposure</a></li>
+                <li><a href="{{ route('home') }}#mentors">Mentors</a></li>
+                <li><a href="{{ route('home') }}#gallery">Student Life</a></li>
+                <li><a href="{{ route('home') }}#blog">Blogs</a></li>
+                <li><a href="{{ route('home') }}#contact">Contact</a></li>
+            </ul>
+            <a class="btn mobile-cta" href="{{ route('home') }}#contact">Apply Now ↗</a>
+        </div>
     </div>
 </header>
