@@ -156,6 +156,5 @@
             </details>
         </div>
     </div>
-    <img class="bl-silk" src="{{ asset('images/nif-img-29.jpg') }}" alt="" aria-hidden="true">
 </section>
 @endsection
