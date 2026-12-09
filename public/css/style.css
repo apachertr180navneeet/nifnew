@@ -2643,7 +2643,7 @@ footer li {
 
 .nf-in {
     position: relative;
-    max-width: 1500px;
+    max-width: 100%;
     margin: 0 auto;
     padding: 0 48px 60px;
     display: grid;
@@ -2816,10 +2816,10 @@ footer li {
 
 .nf-bot {
     position: relative;
-    max-width: 1500px;
+    max-width: 100%;
     margin: 0 auto;
     border-top: 1px solid #cfc3c3;
-    padding: 26px 10px 30px;
+    padding: 26px 48px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -6038,9 +6038,7 @@ header {
     .mentors-reference .mentor-layout,
     .bl-in,
     .faq-in,
-    .contact-ref .cr-wrap,
-    .nf-in,
-    .nf-bot{
+    .contact-ref .cr-wrap{
         width:100%!important;
         max-width:1180px!important;
         margin-left:auto!important;
