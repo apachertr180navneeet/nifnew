@@ -99,3 +99,22 @@ document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle'
     fit();
     window.addEventListener('resize',fit);
 })();
+
+(function(){
+    var qEl=document.getElementById('abpQuoteText'),aEl=document.getElementById('abpQuoteAuthor'),dots=document.getElementById('abpTestiDots');
+    if(!qEl||!aEl||!dots)return;
+    var items=[
+        {q:'\u201cNIF Global Ghatkopar gave me a strong foundation in design, industry exposure and the confidence to work on real projects. The mentorship and practical learning here truly prepared me for my career.\u201d',a:'KAVYA PATEL'},
+        {q:'\u201cWorking on live interior briefs and receiving feedback from industry mentors transformed my portfolio. I stepped into my first studio role with complete confidence.\u201d',a:'ROHAN MEHTA'},
+        {q:'\u201cThe backstage fashion week opportunities and hands-on draping labs at Ghatkopar gave me real-world skills that textbooks alone could never teach.\u201d',a:'ANJALI SHARMA'}
+    ];
+    dots.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+            var idx=Number(btn.dataset.idx)||0;
+            if(!items[idx])return;
+            qEl.textContent=items[idx].q;
+            aEl.textContent=items[idx].a;
+            dots.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);});
+        });
+    });
+})();

@@ -1,4 +1,4 @@
-<header>
+<header class="@yield('header_class')">
     <div class="topbar">
         <div class="wrap tb">
             <a href="https://maps.google.com/?q=Sanghvi+Square+Ghatkopar+West+Mumbai" target="_blank" rel="noopener noreferrer">

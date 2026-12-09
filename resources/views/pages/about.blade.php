@@ -1,77 +1,192 @@
 @extends('layouts.app')
 
 @section('title', 'About Us – NIF Global Ghatkopar')
-@section('meta_description', 'Learn about NIF Global Ghatkopar, a premier Fashion & Interior Design institute in Mumbai offering industry-driven curriculum, expert mentorship, and global exposure.')
+@section('meta_description', 'About NIF Global Ghatkopar – Premier Institute for Fashion & Interior Design in Mumbai. Explore our journey, directors message, mission, vision, and industry collaborations.')
+@section('header_class', 'header-light')
 
 @section('content')
-@include('partials.page-hero', [
-    'breadcrumb' => 'About Us',
-    'heading' => 'About NIF Global, <em>Mumbai Ghatkopar</em>',
-    'subtitle' => 'Empowering creative minds with industry-driven learning, celebrity mentorship, and global design exposure in the heart of Mumbai.'
-])
-
-<section class="inner-sec">
-    <div class="wrap inner-grid">
-        <div class="inner-copy">
-            <div class="eyebrow">Our Legacy &amp; Vision</div>
-            <h2>Best Fashion &amp; Interior Design Institute <em>in Mumbai</em></h2>
-            <p>NIF Global, Ghatkopar is a premier centre for Fashion Design, Interior Design, Beauty, and Design &amp; Retail Management. Located at Sanghvi Square in Ghatkopar West, our campus is built to nurture creative talent into confident industry professionals.</p>
-            <p>From hands-on studio projects and pattern-making labs to CAD studios and live industry briefs, students gain practical mastery alongside recognised certifications.</p>
-            <ul class="inner-points">
-                <li><div><b>Industry-Driven Curriculum</b><span>Learn by doing with real-world design projects, studio workshops, and portfolio building.</span></div></li>
-                <li><div><b>NSDC / Skill India Approved</b><span>Structured certification alongside NIF Global &amp; LST credentials.</span></div></li>
-                <li><div><b>94% Placement Support</b><span>Dedicated career guidance, resume building, and connections with top design houses.</span></div></li>
-            </ul>
-            <a class="btn" href="{{ route('programmes') }}">Explore Our Programmes ↗</a>
+<section class="abp-hero">
+    <div class="abp-hero-inner">
+        <div class="abp-hero-copy">
+            <div class="eyebrow">ABOUT US</div>
+            <h1>About<br>NIF Global<br><em>Ghatkopar</em></h1>
+            <p class="abp-hero-sub">Premier Institute for Fashion &amp;<br>Interior Design in Mumbai</p>
+            <p class="abp-hero-desc">At NIF Global Ghatkopar, we believe in shaping creative talent for the ever-evolving world of design. We offer industry-relevant education in Fashion Design, Interior Design and Design Management, combining creativity, practical learning and global exposure to build successful careers.</p>
+            <a class="abp-btn" href="{{ route('programmes') }}">
+                Our Programmes
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
         </div>
-        <div class="inner-media">
-            <img src="{{ asset('images/nif-img-02.jpg') }}" alt="NIF Global Ghatkopar award ceremony and studio">
+        <div class="abp-hero-media">
+            <img src="{{ asset('images/about-page/runway-hero.jpg') }}" alt="Fashion week runway show at NIF Global">
         </div>
     </div>
 </section>
 
-<section class="inner-sec alt">
-    <div class="wrap">
-        <div class="eyebrow">Why NIF Global Ghatkopar</div>
-        <h2>What Sets Our Campus <em>Apart</em></h2>
-        <div class="inner-cards-3">
-            <article class="inner-card">
-                <img src="{{ asset('images/nif-img-06.jpg') }}" alt="Fashion Design Studio">
-                <div class="inner-card-body">
-                    <span class="inner-card-tag">Infrastructure</span>
-                    <h3>Modern Design Studios</h3>
-                    <p>Well-equipped garment construction, draping, interior drafting, and digital CAD labs built for hands-on creativity.</p>
-                </div>
-            </article>
-            <article class="inner-card">
-                <img src="{{ asset('images/nif-img-14.jpg') }}" alt="Celebrity Mentorship">
-                <div class="inner-card-body">
-                    <span class="inner-card-tag">Mentorship</span>
-                    <h3>Learn From Icons</h3>
-                    <p>Guidance and masterclasses from celebrated designers and industry leaders including Manish Malhotra, Gauri Khan, and Twinkle Khanna.</p>
-                </div>
-            </article>
-            <article class="inner-card">
-                <img src="{{ asset('images/nif-img-21.jpg') }}" alt="Global Runways">
-                <div class="inner-card-body">
-                    <span class="inner-card-tag">Global Stage</span>
-                    <h3>International Exposure</h3>
-                    <p>Opportunities to showcase talent at New York, London, Dubai, and Lakmé Fashion Weeks.</p>
-                </div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<section class="inner-sec">
-    <div class="wrap">
-        <div class="cta-strip">
-            <div>
-                <h2>Ready to Begin Your Design Career?</h2>
-                <p>Book a free counselling session with our admissions team at Ghatkopar West, Mumbai.</p>
+<section class="abp-journey-sec">
+    <div class="wrap abp-journey-grid">
+        <div class="abp-journey-col">
+            <div class="abp-journey-head">
+                <h2>Our<br><em>Journey</em></h2>
+                <p>A legacy of design education, growing with the industry.</p>
             </div>
-            <a class="btn" href="{{ route('contact') }}">Apply Now ↗</a>
+            <ol class="abp-timeline">
+                <li>
+                    <span class="abp-year">2003</span>
+                    <span class="abp-text">Foundation of NIF Global Ghatkopar</span>
+                </li>
+                <li>
+                    <span class="abp-year">2010</span>
+                    <span class="abp-text">Expansion of design programmes in Fashion &amp; Interior Design</span>
+                </li>
+                <li>
+                    <span class="abp-year">2016</span>
+                    <span class="abp-text">Industry collaborations and global exposure initiatives</span>
+                </li>
+                <li>
+                    <span class="abp-year">2020</span>
+                    <span class="abp-text">Strengthened placements and student success stories</span>
+                </li>
+                <li>
+                    <span class="abp-year">Today</span>
+                    <span class="abp-text">Continuing to empower future design leaders</span>
+                </li>
+            </ol>
+        </div>
+
+        <div class="abp-directors-col">
+            <h2>Director’s <em>Message</em></h2>
+            <div class="abp-directors-grid">
+                <article class="abp-director-card">
+                    <img src="{{ asset('images/about-page/director-1.jpg') }}" alt="Ashok Daryani — Director">
+                    <h3>Ashok Daryani</h3>
+                    <span class="abp-role">Director</span>
+                    <p>We are one of the few fashion &amp; interior design institutes in India to have been organised, with a global outlook.</p>
+                </article>
+                <article class="abp-director-card">
+                    <img src="{{ asset('images/about-page/director-2.jpg') }}" alt="Ritika Singh — Director">
+                    <h3>Ritika Singh</h3>
+                    <span class="abp-role">Director</span>
+                    <p>NIF Ghatkopar is not only a leading academic institution for fashion and interior design but also an incubator of new ideas, creative thinking and entrepreneurial talent.</p>
+                </article>
+                <article class="abp-director-card">
+                    <img src="{{ asset('images/about-page/director-3.jpg') }}" alt="Raghurendra Singh — Director">
+                    <h3>Raghurendra Singh</h3>
+                    <span class="abp-role">Director</span>
+                    <p>NIF Ghatkopar has a proven academic track record of shaping skilled professionals, many of whom have made a mark in leading fashion &amp; interior organisations.</p>
+                </article>
+            </div>
         </div>
     </div>
+</section>
+
+<section class="abp-mv-sec">
+    <div class="wrap abp-mv-grid">
+        <div class="abp-mv-photo">
+            <img src="{{ asset('images/why-choose/designer-mannequin.jpg') }}" alt="Couture draping on mannequin">
+        </div>
+        <div class="abp-mv-title">
+            <h2>Our<br>Mission &amp;<br><em>Vision</em></h2>
+        </div>
+        <div class="abp-mv-items">
+            <div class="abp-mv-item">
+                <span class="abp-mv-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M16 8l4-4"/></svg>
+                </span>
+                <h3>Mission</h3>
+                <p>To nurture well-trained and industry-conscious talent and present a highly skilled professional resource to meet the industry’s need in fashion, interior design and design management.</p>
+            </div>
+            <div class="abp-mv-item">
+                <span class="abp-mv-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <h3>Vision</h3>
+                <p>To emerge as a top institute in the area of professional education in fashion, interior design and design management through industry exposure and creative learning.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="abp-div-band">
+    <div class="wrap abp-div-grid">
+        <h2>Diversity of<br><em>Programmes</em></h2>
+        <p>We offer a diverse range of design programmes tailored to meet industry demands, from foundational to advanced levels, in Fashion Design, Interior Design and Design Management.</p>
+        <div class="abp-div-media">
+            <img src="{{ asset('images/why-choose/sketch-gown.jpg') }}" alt="Fashion design fabric swatches and sketches">
+        </div>
+    </div>
+</section>
+
+<section class="abp-collab-sec">
+    <div class="wrap abp-collab-grid">
+        <div class="abp-collab-copy">
+            <h2>Our Mission, Vision &amp;<br><em>Industry Collaborations</em></h2>
+            <ul class="abp-checks">
+                <li>
+                    <span class="abp-chk" aria-hidden="true">✓</span>
+                    <span>Collaborations and exposure to leading national and international design platforms.</span>
+                </li>
+                <li>
+                    <span class="abp-chk" aria-hidden="true">✓</span>
+                    <span>Opportunities for students to participate in fashion events, design shows and industry projects.</span>
+                </li>
+                <li>
+                    <span class="abp-chk" aria-hidden="true">✓</span>
+                    <span>Regular workshops, masterclasses and guest sessions by industry experts.</span>
+                </li>
+                <li>
+                    <span class="abp-chk" aria-hidden="true">✓</span>
+                    <span>A strong network that connects learning with real-world industry experiences.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="abp-testi-wrap">
+            <div class="abp-testi-card">
+                <div class="abp-testi-quote">
+                    <span class="abp-qmark" aria-hidden="true">“</span>
+                    <blockquote id="abpQuoteText">“NIF Global Ghatkopar gave me a strong foundation in design, industry exposure and the confidence to work on real projects. The mentorship and practical learning here truly prepared me for my career.”</blockquote>
+                    <cite id="abpQuoteAuthor">KAVYA PATEL</cite>
+                </div>
+                <div class="abp-testi-photo">
+                    <img id="abpQuoteImg" src="{{ asset('images/why-choose/designer-desk.jpg') }}" alt="Student testimonial at NIF Global Ghatkopar">
+                </div>
+            </div>
+            <div class="abp-testi-dots" id="abpTestiDots" role="tablist" aria-label="Student testimonials">
+                <button type="button" class="on" data-idx="0" aria-label="Testimonial 1"></button>
+                <button type="button" data-idx="1" aria-label="Testimonial 2"></button>
+                <button type="button" data-idx="2" aria-label="Testimonial 3"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="abp-why-strip">
+    <div class="wrap abp-why-grid">
+        <h2>Why<br><em>Choose Us</em></h2>
+        <div class="abp-why-items">
+            <div class="abp-why-item">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
+                <span>Expert Faculty<br>with Industry<br>Backgrounds</span>
+            </div>
+            <div class="abp-why-item">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+                <span>Focused<br>Learning<br>Environment</span>
+            </div>
+            <div class="abp-why-item">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Industry-Ready<br>Curriculum</span>
+            </div>
+            <div class="abp-why-item">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                <span>Design Thinking<br>&amp; Innovation</span>
+            </div>
+            <div class="abp-why-item">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.6-4.6a2 2 0 0 0 0-2.8l-2.6-2.6a2 2 0 0 0-2.8 0L12 10.6"/><path d="m7 11 4-4a2 2 0 0 1 2.8 0l.7.7"/><path d="M3 12l4 4 2-2"/></svg>
+                <span>Placement &amp;<br>Career Guidance</span>
+            </div>
+        </div>
+    </div>
+    <img class="bl-silk" src="{{ asset('images/nif-img-29.jpg') }}" alt="" aria-hidden="true">
 </section>
 @endsection
