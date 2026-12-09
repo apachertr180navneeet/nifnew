@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to sensitive root files
+    <FilesMatch "^(\.env|artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js)$">
+        Require all denied
+    </FilesMatch>
+
+    # Redirect external /public/... URLs to remove /public
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?public/([^\s?]*) [NC]
+    RewriteRule ^ /%1%2 [L,R=301,NE]
+
+    # Route root directly to public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Internally route all other requests into public/
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
