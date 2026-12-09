@@ -43,7 +43,7 @@ document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle'
 })();
 
 (function(){
-    var items=document.querySelectorAll('.about-copy,.about-media,.programme-intro,.programme-card,.programme-details,.why-copy,.reason-card,.fbar,.mentor-intro,.mentor-portrait,.gal-item,.bl-card,.fq,.cr-copy,.cr-form,.inner-card,.mentor-detail-card,.cta-strip');
+    var items=document.querySelectorAll('.about-copy,.about-media,.programme-intro,.programme-card,.programme-details,.why-copy,.reason-card,.fbar,.partner-pill,.mentor-intro,.mentor-portrait,.gal-item,.bl-card,.fq,.cr-copy,.cr-form,.inner-card,.mentor-detail-card,.cta-strip');
     if(!items.length)return;
     if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         items.forEach(function(el){el.classList.add('in');});
@@ -54,7 +54,7 @@ document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle'
         el.classList.add('reveal');
         var p=el.parentElement;
         var key=p?Array.prototype.indexOf.call(p.children,el):0;
-        if(el.matches('.programme-card,.reason-card,.mentor-portrait,.bl-card,.inner-card,.mentor-detail-card,.fq')){
+        if(el.matches('.programme-card,.reason-card,.partner-pill,.mentor-portrait,.bl-card,.inner-card,.mentor-detail-card,.fq')){
             el.style.transitionDelay=(Math.min(key,5)*90)+'ms';
         }
     });

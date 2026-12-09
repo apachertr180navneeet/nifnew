@@ -206,6 +206,24 @@
     </div>
 </div>
 
+<section id="partners" class="partners-sec" aria-label="Our Partners">
+    <div class="wrap">
+        <div class="partners-head">
+            <span></span>
+            <h3>Our Partners &amp; Associations</h3>
+            <span></span>
+        </div>
+        <div class="partners-grid">
+            <div class="partner-pill"><b>NSDC</b><small>Skill India Approved</small></div>
+            <div class="partner-pill"><b>LST</b><small>London School of Trends</small></div>
+            <div class="partner-pill"><b>NYFW</b><small>Global Showcase</small></div>
+            <div class="partner-pill"><b>LFW</b><small>London Fashion Week</small></div>
+            <div class="partner-pill"><b>Lakmé</b><small>Fashion Week</small></div>
+            <div class="partner-pill"><b>NIF Global</b><small>Academic Network</small></div>
+        </div>
+    </div>
+</section>
+
 <section id="mentors" class="mentors-reference">
     <img class="mentor-backdrop" src="{{ asset('images/nif-img-11.jpg') }}" alt="" aria-hidden="true">
     <div class="wrap mentor-layout">
