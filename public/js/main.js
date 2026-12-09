@@ -118,3 +118,24 @@ document.querySelectorAll('.fq,.wu-fq').forEach(function(d){d.addEventListener('
         });
     });
 })();
+
+(function(){
+    var tabs=document.getElementById('glTabs'),grid=document.getElementById('glGrid');
+    if(!tabs||!grid)return;
+    var btns=tabs.querySelectorAll('button'),cards=grid.querySelectorAll('.gl-card');
+    btns.forEach(function(btn){
+        btn.addEventListener('click',function(){
+            btns.forEach(function(b){
+                var active=b===btn;
+                b.classList.toggle('on',active);
+                b.setAttribute('aria-selected',active?'true':'false');
+            });
+            var f=btn.dataset.f;
+            cards.forEach(function(card){
+                var cats=(card.dataset.cat||'').split(' ');
+                var show=f==='all'||cats.indexOf(f)>-1;
+                card.classList.toggle('is-hidden',!show);
+            });
+        });
+    });
+})();
