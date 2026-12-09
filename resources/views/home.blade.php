@@ -154,7 +154,7 @@
     <div class="wc-wrap" id="wcWrap">
         <div class="wc-stage" id="wcStage">
             <svg class="wc-panel" viewBox="0 0 1100 680" aria-hidden="true">
-                <path d="M0 0H1070C900 34 845 150 850 320V530C850 598 825 650 810 680H0Z"/>
+                <path d="M0 0H1045C920 0 850 115 850 320V530C850 598 825 650 810 680H0Z"/>
             </svg>
 
             <div class="wc-img wc-img-1" role="img" aria-label="Designer draping a red dress on a mannequin"></div>
