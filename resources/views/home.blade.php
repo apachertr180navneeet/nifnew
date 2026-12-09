@@ -80,7 +80,7 @@
                         </h3>
                         <div class="programme-card-bottom">
                             <p>From concept to collection — learn fashion with a global perspective.</p>
-                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Fashion Design">→</a>
+                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Fashion Design"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
                         </div>
                     </div>
                 </article>
@@ -93,7 +93,7 @@
                         </h3>
                         <div class="programme-card-bottom">
                             <p>Design functional, aesthetic and modern spaces for real-world needs.</p>
-                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Interior Design">→</a>
+                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Interior Design"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
                         </div>
                     </div>
                 </article>
@@ -106,7 +106,7 @@
                         </h3>
                         <div class="programme-card-bottom">
                             <p>Blend creativity with business and build a career in the design industry.</p>
-                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Design and Retail Management">→</a>
+                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Design and Retail Management"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
                         </div>
                     </div>
                 </article>

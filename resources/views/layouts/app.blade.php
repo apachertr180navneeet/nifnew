@@ -14,6 +14,14 @@
     @stack('styles')
 </head>
 <body>
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+        <div class="loader-mark">
+            <b>#nif</b>
+            <span>MUMBAI GHATKOPAR</span>
+            <i></i>
+        </div>
+    </div>
+
     @include('partials.header')
 
     <main>
