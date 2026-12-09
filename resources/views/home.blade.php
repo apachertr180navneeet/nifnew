@@ -407,7 +407,6 @@
 </section>
 
 <section id="contact" class="contact-ref">
-    <img class="cr-bg" src="{{ asset('images/nif-img-32.jpg') }}" alt="" aria-hidden="true">
     <div class="cr-wrap">
         <div class="cr-copy">
             <div class="cr-eye">GET IN TOUCH <span></span></div>
@@ -419,6 +418,7 @@
                 <li><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg></i>Personalised Counselling</li>
             </ul>
         </div>
+        <img class="cr-mannequin" src="{{ asset('images/contact-mannequin.png') }}" alt="" aria-hidden="true">
         <form class="cr-form" onsubmit="event.preventDefault();alert('Thank you! We will contact you shortly.');this.reset()">
             @csrf
             <label>
@@ -429,8 +429,8 @@
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                 <input name="email" required type="email" placeholder="Email *">
             </label>
-            <label class="ph">
-                <span class="flag"></span><b>+91 ⌄</b>
+            <label>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
                 <input name="phone" required type="tel" placeholder="Phone *">
             </label>
             <label>
@@ -453,5 +453,23 @@
             <button type="submit" class="full">SUBMIT ENQUIRY <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
         </form>
     </div>
+    <svg class="cr-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="crSilkMain" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6e0a20"/>
+                <stop offset="28%" stop-color="#9e1230"/>
+                <stop offset="55%" stop-color="#4e0718"/>
+                <stop offset="80%" stop-color="#a3122f"/>
+                <stop offset="100%" stop-color="#3a0615"/>
+            </linearGradient>
+            <linearGradient id="crSilkSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d4a86a" stop-opacity=".45"/>
+                <stop offset="45%" stop-color="#e0485e" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#d4a86a" stop-opacity=".2"/>
+            </linearGradient>
+        </defs>
+        <path d="M0,18 C220,55 420,96 680,76 C920,58 1060,24 1440,120 L0,120 Z" fill="url(#crSilkMain)"/>
+        <path d="M0,18 C220,55 420,96 680,76 C920,58 1060,24 1440,120" fill="none" stroke="url(#crSilkSheen)" stroke-width="2.5"/>
+    </svg>
 </section>
 @endsection

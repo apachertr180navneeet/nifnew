@@ -87,6 +87,6 @@
     <div class="nf-bot">
         <div><a href="#">Privacy Policy</a><span>|</span><a href="#">Terms &amp; Conditions</a></div>
         <div>© Copyright {{ date('Y') }} NIF Global, Ghatkopar. All Rights Reserved.</div>
-        <div class="nf-made"><span class="nf-flag"></span>Made in India with <em>❤</em> by <a href="#"><u>Digiyog Technosoft</u> ↗</a></div>
+        <div class="nf-made">Made in India with <em>❤</em> by <a href="#"><u>Digiyog Technosoft</u> ↗</a></div>
     </div>
 </footer>
