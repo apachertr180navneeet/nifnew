@@ -55,14 +55,6 @@
                     <p>Bringing deep expertise in film styling, character costume development, and commercial fashion direction.</p>
                 </div>
             </article>
-            <article class="mentor-detail-card">
-                <img src="{{ asset('images/nif-img-17.jpg') }}" alt="Bharat Dorris">
-                <div class="mentor-detail-body">
-                    <h3>Bharat &amp; Dorris</h3>
-                    <div class="mentor-detail-role">Fashion Designer &amp; Creative Director</div>
-                    <p>Training students in editorial beauty, runway presentation, and complete visual look creation.</p>
-                </div>
-            </article>
         </div>
     </div>
 </section>

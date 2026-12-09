@@ -268,10 +268,6 @@
                 <img src="{{ asset('images/nif-img-16.jpg') }}" alt="Ashley Rebello — Renowned Costume Designer" loading="eager">
                 <figcaption class="mentor-caption">Ashley Rebello — Renowned Costume Designer</figcaption>
             </figure>
-            <figure class="mentor-portrait">
-                <img src="{{ asset('images/nif-img-17.jpg') }}" alt="Bharat Dorris — Fashion Designer &amp; Creative Director" loading="eager">
-                <figcaption class="mentor-caption">Bharat Dorris — Fashion Designer &amp; Creative Director</figcaption>
-            </figure>
         </div>
     </div>
 </section>
