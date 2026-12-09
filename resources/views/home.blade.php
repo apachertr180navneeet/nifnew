@@ -26,34 +26,56 @@
     </div>
 </section>
 
-<section id="about" class="about about-reference">
-    <div class="wrap about-grid">
-        <div class="about-copy">
-            <div class="eyebrow">About NIF Global, <strong>Mumbai Ghatkopar</strong></div>
-            <h2>Best Fashion &amp;<br>Interior Design Institute<br><em>in Mumbai</em></h2>
-            <p class="about-intro">A premier design institute in Mumbai, Ghatkopar, empowering creative minds with industry-driven learning, expert mentorship and global exposure in Fashion and Interior Design.</p>
-            <div class="about-features">
-                <div class="about-feature">
-                    <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Zm4 3v6c3 3 7 3 10 0v-6M21 9v8"/></svg></span>
-                    <p><b>Industry-Driven Curriculum</b><span>Learn by doing with real-world projects</span></p>
+<section id="about" class="about-stage-sec">
+    <div class="ab-wrap" id="abWrap">
+        <div class="ab-stage" id="abStage">
+            <svg class="ab-panel" viewBox="0 0 1100 680" aria-hidden="true">
+                <path class="ab-fill" d="M0 0H1085L600 680H0Z"/>
+                <path class="ab-edge" d="M1085 0L600 680"/>
+            </svg>
+            <svg class="ab-circles" viewBox="0 0 210 90" aria-hidden="true">
+                <circle cx="40" cy="120" r="120"/>
+                <circle cx="120" cy="150" r="130"/>
+            </svg>
+
+            <div class="ab-img ab-mannequin" role="img" aria-label="Mannequin with measuring tape"></div>
+            <div class="ab-img ab-chair" role="img" aria-label="Interior design studio seating"></div>
+
+            <div class="ab-frame ab-f-award"><div class="ab-pic" role="img" aria-label="Award ceremony at NIF"></div></div>
+            <div class="ab-frame ab-f-gov"><div class="ab-pic" role="img" aria-label="With the Governor of Maharashtra"></div></div>
+            <div class="ab-caption"><span>With Shri. Bhagat Singh Koshiyari<br>(Governor of Maharashtra)</span></div>
+
+            <div class="ab-eyebrow">ABOUT NIF GLOBAL, <b>MUMBAI GHATKOPAR</b></div>
+            <h2 class="ab-title">Best Fashion &amp;<br>Interior Design Institute<br><em>in Mumbai</em></h2>
+            <p class="ab-lead">A premier design institute in Mumbai, Ghatkopar, empowering creative minds with industry-driven learning, expert mentorship and global exposure in Fashion and Interior Design.</p>
+
+            <div class="ab-items">
+                <div class="ab-item ab-i1">
+                    <div class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
+                    <h3>Industry-Driven Curriculum</h3>
+                    <p>Learn by doing with real-world projects</p>
                 </div>
-                <div class="about-feature">
-                    <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M7 21v-4a5 5 0 0 1 10 0v4M4 9a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M2 21v-3m20 3v-3"/></svg></span>
-                    <p><b>Expert Mentorship</b><span>Guidance from renowned industry leaders</span></p>
+                <div class="ab-item ab-i2">
+                    <div class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6.5 20v-1.5a5.5 5.5 0 0111 0V20M1.5 18c0-2 1.5-3.5 3.5-3.5M22.5 18c0-2-1.5-3.5-3.5-3.5"/></svg></div>
+                    <h3>Expert Mentorship</h3>
+                    <p>Guidance from renowned industry leaders</p>
                 </div>
-                <div class="about-feature">
-                    <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/></svg></span>
-                    <p><b>Global Exposure</b><span>Showcases, workshops &amp; international platforms</span></p>
+                <div class="ab-item ab-i3">
+                    <div class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18M5 7.5c4 2 10 2 14 0M5 16.5c4-2 10-2 14 0"/></svg></div>
+                    <h3>Global Exposure</h3>
+                    <p>Showcases, workshops &amp; international platforms</p>
                 </div>
-                <div class="about-feature">
-                    <span class="about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9h6v12m0-18h8v18M8 12v2m0 3v2m6-13v2m3-2v2m-3 2v2m3-2v2m-3 2v2m3-2v2m-3 2v2m3-2v2"/></svg></span>
-                    <p><b>Modern Design Infrastructure</b><span>Well-equipped studios and creative spaces</span></p>
+                <div class="ab-item ab-i4">
+                    <div class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3v15M8 21V8l6-3v16M14 21V11h6v10M2 21h20M10 11h2M10 14h2M10 17h2M16 14h2M16 17h2"/></svg></div>
+                    <h3>Modern Design Infrastructure</h3>
+                    <p>Well-equipped studios and creative spaces</p>
                 </div>
             </div>
-            <a class="btn about-button" href="{{ route('about') }}">Know More About Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-        </div>
-        <div class="about-media">
-            <img src="{{ asset('images/nif-img-01.jpg') }}" alt="NIF award ceremony, Governor of Maharashtra, fashion mannequin and interior design setting">
+
+            <a class="ab-cta" href="{{ route('about') }}">
+                Know More About Us
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg>
+            </a>
         </div>
     </div>
 </section>

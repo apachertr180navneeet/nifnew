@@ -88,3 +88,14 @@ document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle'
     fit();
     window.addEventListener('resize',fit);
 })();
+
+(function(){
+    var wrap=document.getElementById('abWrap'),stage=document.getElementById('abStage');
+    if(!wrap||!stage)return;
+    function fit(){
+        if(window.innerWidth<=760){stage.style.transform='none';return;}
+        stage.style.transform='scale('+(wrap.clientWidth/1600)+')';
+    }
+    fit();
+    window.addEventListener('resize',fit);
+})();
