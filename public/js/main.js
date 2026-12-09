@@ -25,7 +25,7 @@ s.querySelector('.l').onclick=function(){i--;draw()};s.querySelector('.r').oncli
 s.querySelectorAll('.gal-filters button').forEach(function(b){b.onclick=function(){s.querySelectorAll('.gal-filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f,c=0;[].forEach.call(t.children,function(x){var ok=f=='all'||x.dataset.cat.split(' ').indexOf(f)>-1;x.style.display=ok?'':'none';if(ok)c++});e.style.display=c?'none':'block';i=0;draw()}});
 addEventListener('resize',draw);draw();setInterval(function(){i++;draw()},4000)})();
 
-document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.fq').forEach(function(o){if(o!==d)o.open=false})})});
+document.querySelectorAll('.fq,.wu-fq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.fq,.wu-fq').forEach(function(o){if(o!==d)o.open=false})})});
 
 (function(){
     var btn=document.getElementById('navToggle'),menu=document.getElementById('mobileNav');

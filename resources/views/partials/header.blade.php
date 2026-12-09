@@ -20,10 +20,10 @@
             <ul>
                 <li><a class="{{ request()->routeIs('home') ? 'on' : '' }}" href="{{ route('home') }}">Home</a></li>
                 <li class="has-drop">
-                    <a class="{{ request()->routeIs('about','mentors','blogs') ? 'on' : '' }}" href="{{ route('about') }}">Who We Are ▾</a>
+                    <a class="{{ request()->routeIs('about','why-us','blogs') ? 'on' : '' }}" href="{{ route('about') }}">Who We Are ▾</a>
                     <ul class="drop-menu">
                         <li><a class="{{ request()->routeIs('about') ? 'on' : '' }}" href="{{ route('about') }}">About Us</a></li>
-                        <li><a class="{{ request()->routeIs('mentors') ? 'on' : '' }}" href="{{ route('mentors') }}">Mentors</a></li>
+                        <li><a class="{{ request()->routeIs('why-us') ? 'on' : '' }}" href="{{ route('why-us') }}">Why Us</a></li>
                         <li><a class="{{ request()->routeIs('blogs') ? 'on' : '' }}" href="{{ route('blogs') }}">Blogs</a></li>
                     </ul>
                 </li>
@@ -58,7 +58,7 @@
                     <a href="{{ route('about') }}">Who We Are</a>
                     <ul class="mobile-sub">
                         <li><a href="{{ route('about') }}">About Us</a></li>
-                        <li><a href="{{ route('mentors') }}">Mentors</a></li>
+                        <li><a href="{{ route('why-us') }}">Why Us</a></li>
                         <li><a href="{{ route('blogs') }}">Blogs</a></li>
                     </ul>
                 </li>

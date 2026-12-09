@@ -31,9 +31,9 @@ class PageController extends Controller
         return view('pages.interior-design');
     }
 
-    public function mentors(): View
+    public function whyUs(): View
     {
-        return view('pages.mentors');
+        return view('pages.why-us');
     }
 
     public function gallery(): View

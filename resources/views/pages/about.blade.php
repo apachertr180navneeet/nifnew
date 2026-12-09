@@ -2,7 +2,7 @@
 
 @section('title', 'About Us – NIF Global Ghatkopar')
 @section('meta_description', 'About NIF Global Ghatkopar – Premier Institute for Fashion & Interior Design in Mumbai. Explore our journey, directors message, mission, vision, and industry collaborations.')
-@section('header_class', 'header-light')
+@section('header_class', 'header-dark')
 
 @section('content')
 <section class="abp-hero">

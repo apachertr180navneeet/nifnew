@@ -30,7 +30,7 @@
             <ul class="nf-ql">
                 <li><a href="{{ route('home') }}">Home</a></li>
                 <li><a href="{{ route('about') }}">About Us</a></li>
-                <li><a href="{{ route('mentors') }}">Mentors</a></li>
+                <li><a href="{{ route('home') }}#mentors">Mentors</a></li>
                 <li><a href="{{ route('programmes') }}">Programmes</a></li>
                 <li><a href="{{ route('contact') }}">Admission</a></li>
                 <li><a href="{{ route('gallery') }}">Gallery</a></li>

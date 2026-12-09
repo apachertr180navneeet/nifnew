@@ -276,7 +276,7 @@
                     <span>Global<br>Exposure</span>
                 </div>
             </div>
-            <a class="btn mentor-meet" href="{{ route('mentors') }}">Meet Our Mentors ↗</a>
+            <a class="btn mentor-meet" href="#mentor-portraits">Meet Our Mentors ↗</a>
         </div>
         <div class="mentor-portraits" id="mentor-portraits">
             <figure class="mentor-portrait">
