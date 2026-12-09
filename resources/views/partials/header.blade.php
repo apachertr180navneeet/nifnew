@@ -19,25 +19,30 @@
         <nav class="nav" aria-label="Primary navigation">
             <ul>
                 <li><a class="{{ request()->routeIs('home') ? 'on' : '' }}" href="{{ route('home') }}">Home</a></li>
-                <li><a class="{{ request()->routeIs('about') ? 'on' : '' }}" href="{{ route('about') }}">About Us</a></li>
                 <li class="has-drop">
-                    <a class="{{ request()->routeIs('programmes*') ? 'on' : '' }}" href="{{ route('programmes') }}">Programmes ▾</a>
+                    <a class="{{ request()->routeIs('about','mentors','blogs') ? 'on' : '' }}" href="{{ route('about') }}">Who We Are ▾</a>
+                    <ul class="drop-menu">
+                        <li><a class="{{ request()->routeIs('about') ? 'on' : '' }}" href="{{ route('about') }}">About Us</a></li>
+                        <li><a class="{{ request()->routeIs('mentors') ? 'on' : '' }}" href="{{ route('mentors') }}">Mentors</a></li>
+                        <li><a class="{{ request()->routeIs('blogs') ? 'on' : '' }}" href="{{ route('blogs') }}">Blogs</a></li>
+                    </ul>
+                </li>
+                <li class="has-drop">
+                    <a class="{{ request()->routeIs('programmes*') ? 'on' : '' }}" href="{{ route('programmes') }}">Programs ▾</a>
                     <ul class="drop-menu">
                         <li><a class="{{ request()->routeIs('programmes.fashion') ? 'on' : '' }}" href="{{ route('programmes.fashion') }}">Best Fashion Design Institute in Mumbai – NIF Global</a></li>
                         <li><a class="{{ request()->routeIs('programmes.interior') ? 'on' : '' }}" href="{{ route('programmes.interior') }}">Interior Design Institute in Mumbai – NIF Global</a></li>
                     </ul>
                 </li>
-                <li><a class="{{ request()->routeIs('exposure') ? 'on' : '' }}" href="{{ route('exposure') }}">Industry Exposure ▾</a></li>
             </ul>
             <a class="logo" href="{{ route('home') }}">
                 <b>#nif</b>
                 <small>MUMBAI<br>GHATKOPAR</small>
             </a>
             <ul>
-                <li><a class="{{ request()->routeIs('mentors') ? 'on' : '' }}" href="{{ route('mentors') }}">Mentors</a></li>
-                <li><a class="{{ request()->routeIs('gallery') ? 'on' : '' }}" href="{{ route('gallery') }}">Student Life</a></li>
-                <li><a class="{{ request()->routeIs('blogs') ? 'on' : '' }}" href="{{ route('blogs') }}">Blogs</a></li>
-                <li><a class="{{ request()->routeIs('contact') ? 'on' : '' }}" href="{{ route('contact') }}">Contact</a></li>
+                <li><a class="{{ request()->routeIs('gallery') ? 'on' : '' }}" href="{{ route('gallery') }}">Gallery</a></li>
+                <li><a href="{{ route('about') }}#testimonials">Testimonial</a></li>
+                <li><a class="{{ request()->routeIs('contact') ? 'on' : '' }}" href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
             <div class="nav-actions">
                 <a class="btn nav-cta" href="{{ route('contact') }}">Apply Now ↗</a>
@@ -49,19 +54,24 @@
         <div class="mobile-nav" id="mobileNav" hidden>
             <ul>
                 <li><a href="{{ route('home') }}">Home</a></li>
-                <li><a href="{{ route('about') }}">About Us</a></li>
                 <li>
-                    <a href="{{ route('programmes') }}">Programmes</a>
+                    <a href="{{ route('about') }}">Who We Are</a>
+                    <ul class="mobile-sub">
+                        <li><a href="{{ route('about') }}">About Us</a></li>
+                        <li><a href="{{ route('mentors') }}">Mentors</a></li>
+                        <li><a href="{{ route('blogs') }}">Blogs</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="{{ route('programmes') }}">Programs</a>
                     <ul class="mobile-sub">
                         <li><a href="{{ route('programmes.fashion') }}">Best Fashion Design Institute in Mumbai – NIF Global</a></li>
                         <li><a href="{{ route('programmes.interior') }}">Interior Design Institute in Mumbai – NIF Global</a></li>
                     </ul>
                 </li>
-                <li><a href="{{ route('exposure') }}">Industry Exposure</a></li>
-                <li><a href="{{ route('mentors') }}">Mentors</a></li>
-                <li><a href="{{ route('gallery') }}">Student Life</a></li>
-                <li><a href="{{ route('blogs') }}">Blogs</a></li>
-                <li><a href="{{ route('contact') }}">Contact</a></li>
+                <li><a href="{{ route('gallery') }}">Gallery</a></li>
+                <li><a href="{{ route('about') }}#testimonials">Testimonial</a></li>
+                <li><a href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
             <a class="btn mobile-cta" href="{{ route('contact') }}">Apply Now ↗</a>
         </div>

@@ -150,10 +150,14 @@ header {
 .nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 32px;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
     border: 1px solid #ffffff55;
     border-radius: 999px;
-    padding: 10px 12px 10px 32px;
+    padding: 8px 10px 8px 28px;
     backdrop-filter: blur(6px);
     color: #fff
 }
@@ -4245,6 +4249,12 @@ body {
     header {
         position: relative;
         background: #1f0817
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px
     }
 
     .nav ul {

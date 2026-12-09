@@ -31,11 +31,6 @@ class PageController extends Controller
         return view('pages.interior-design');
     }
 
-    public function exposure(): View
-    {
-        return view('pages.exposure');
-    }
-
     public function mentors(): View
     {
         return view('pages.mentors');

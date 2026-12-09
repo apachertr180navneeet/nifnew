@@ -9,7 +9,6 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/programmes', 'programmes')->name('programmes');
     Route::get('/best-fashion-design-institute-in-mumbai', 'fashionDesign')->name('programmes.fashion');
     Route::get('/interior-design-institute-in-mumbai', 'interiorDesign')->name('programmes.interior');
-    Route::get('/industry-exposure', 'exposure')->name('exposure');
     Route::get('/mentors', 'mentors')->name('mentors');
     Route::get('/student-life', 'gallery')->name('gallery');
     Route::get('/blogs', 'blogs')->name('blogs');

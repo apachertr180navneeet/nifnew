@@ -117,7 +117,7 @@
     </div>
 </section>
 
-<section class="abp-collab-sec">
+<section id="testimonials" class="abp-collab-sec">
     <div class="wrap abp-collab-grid">
         <div class="abp-collab-copy">
             <h2>Our Mission, Vision &amp;<br><em>Industry Collaborations</em></h2>
