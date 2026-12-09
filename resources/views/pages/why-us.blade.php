@@ -2,6 +2,7 @@
 
 @section('title', 'Why Us – NIF Global Ghatkopar')
 @section('meta_description', 'Why Choose NIF Global Ghatkopar? Explore our key highlights: Fashion Weeks, Govt. Recognised courses, 100% Placement Assistance, World Class Infrastructure, and Industry Collaborations.')
+@section('header_class', 'header-dark')
 
 @section('content')
 <section class="wu-hero">
@@ -15,9 +16,9 @@
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
         </div>
-        <div class="wu-hero-media">
-            <img src="{{ asset('images/why-choose/designer-mannequin.jpg') }}" alt="Fashion mannequin draped in crimson silk at NIF Global Ghatkopar">
-        </div>
+    </div>
+    <div class="wu-hero-media">
+        <img src="{{ asset('images/why-choose/wu-hero-studio.jpg') }}" alt="Fashion mannequin draped in crimson silk in a design studio">
     </div>
 </section>
 
