@@ -27,7 +27,7 @@
 </section>
 
 <section id="about" class="about about-reference">
-    <div class="wrap">
+    <div class="wrap about-grid">
         <div class="about-copy">
             <div class="eyebrow">About NIF Global, <strong>Mumbai Ghatkopar</strong></div>
             <h2>Best Fashion &amp;<br>Interior Design Institute<br><em>in Mumbai</em></h2>
@@ -52,11 +52,10 @@
             </div>
             <a class="btn about-button" href="{{ route('about') }}">Know More About Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </div>
+        <div class="about-media">
+            <img src="{{ asset('images/nif-img-01.jpg') }}" alt="NIF award ceremony, Governor of Maharashtra, fashion mannequin and interior design setting">
+        </div>
     </div>
-    <picture class="about-art">
-        <source media="(max-width: 760px)" srcset="{{ asset('images/nif-img-01.jpg') }}">
-        <img src="{{ asset('images/nif-img-02.jpg') }}" alt="NIF award ceremony, Governor of Maharashtra, fashion mannequin and interior design setting">
-    </picture>
 </section>
 
 <section id="programmes" class="programmes-reference">
