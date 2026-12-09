@@ -77,3 +77,14 @@ document.querySelectorAll('.fq').forEach(function(d){d.addEventListener('toggle'
     else{window.addEventListener('load',function(){setTimeout(hide,900);});}
     setTimeout(hide,2200);
 })();
+
+(function(){
+    var wrap=document.getElementById('wcWrap'),stage=document.getElementById('wcStage');
+    if(!wrap||!stage)return;
+    function fit(){
+        if(window.innerWidth<=760){stage.style.transform='none';return;}
+        stage.style.transform='scale('+(wrap.clientWidth/1600)+')';
+    }
+    fit();
+    window.addEventListener('resize',fit);
+})();

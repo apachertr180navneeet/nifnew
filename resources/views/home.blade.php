@@ -150,48 +150,60 @@
     </div>
 </section>
 
-<section id="why-choose" class="why-reference">
-    <div class="wrap why-layout">
-        <div class="why-copy">
-            <div class="eyebrow">Why Choose</div>
-            <h2>Why Choose<br>NIF Global,<br><em>Ghatkopar?</em></h2>
-            <p class="why-intro">A premier design institute shaping the future of Fashion, Interior, and Beauty Design with industry exposure, expert mentorship and career-focused learning.</p>
-            <div class="reason-grid">
-                <article class="reason-card">
-                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm5 3v7c3 2 7 2 10 0v-7M22 8v9"/></svg>
+<section id="why-choose" class="why-choose-sec">
+    <div class="wc-wrap" id="wcWrap">
+        <div class="wc-stage" id="wcStage">
+            <svg class="wc-panel" viewBox="0 0 1100 680" aria-hidden="true">
+                <path d="M0 0H1070C900 34 845 150 850 320V530C850 598 825 650 810 680H0Z"/>
+            </svg>
+
+            <div class="wc-img wc-img-1" role="img" aria-label="Designer draping a red dress on a mannequin"></div>
+            <div class="wc-img wc-img-2" role="img" aria-label="Gown sketch with paint palette"></div>
+            <div class="wc-img wc-img-3" role="img" aria-label="Designer sketching at a desk"></div>
+
+            <div class="wc-eyebrow">WHY CHOOSE</div>
+            <h2 class="wc-title">Why Choose<br>NIF Global,<br><em>Ghatkopar?</em></h2>
+            <p class="wc-lead">A premier design institute shaping the future of Fashion, Interior, and Beauty Design with industry exposure, expert mentorship and career-focused learning.</p>
+
+            <div class="wc-cards">
+                <article class="wc-card wc-c1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>
                     <h3>Hands-on<br>Learning</h3>
                     <p>Real-world projects, live assignments and expert mentorship.</p>
                 </article>
-                <article class="reason-card">
-                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8h6v13m0-16h7v16M7 11h1m-1 4h1m6-6h1m-1 4h1m-1 4h1M8 8V3h7v2"/></svg>
+                <article class="wc-card wc-c2">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l5-3v16M9 21V10h8v11M3 21h18M12 13h2M12 16h2"/></svg>
                     <h3>State-of-the-Art<br>Infrastructure</h3>
                     <p>Modern design labs with latest tools and software for fashion, interior and beauty design.</p>
                 </article>
-                <article class="reason-card">
-                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12c5 4 13 4 18 0M10 13h4v3h-4z"/></svg>
+                <article class="wc-card wc-c3">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>
                     <h3>Career-Oriented<br>Focus</h3>
                     <p>Resume-building, placement support and guidance for a successful career.</p>
                 </article>
-                <article class="reason-card">
-                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg>
+                <article class="wc-card wc-c4">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
                     <h3>Global<br>Exposure</h3>
                     <p>International industry visits, internships and networking opportunities.</p>
                 </article>
-                <article class="reason-card">
-                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="15" cy="5" rx="6" ry="3"/><path d="M9 5v10c0 4 12 4 12 0V5M9 9c0 4 12 4 12 0M9 13c0 4 12 4 12 0"/><ellipse cx="7" cy="17" rx="5" ry="3"/><path d="M2 17v4c0 4 10 4 10 0v-4"/></svg>
+                <article class="wc-card wc-c5">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7M3 11v4c0 1.4 2.7 2.5 6 2.5M15 12c3 0 6 1 6 2.5v4c0 1.4-2.7 2.5-6 2.5s-6-1.1-6-2.5v-4"/></svg>
                     <h3>Flexible<br>Payment Options</h3>
                     <p>Easy EMI and 0% interest plans for hassle-free learning.</p>
                 </article>
-                <article class="reason-card">
-                    <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="7"/><path d="m12 5 1 3 3 .3-2.3 2 .7 3-2.4-1.7L9.5 13l.7-2.7L8 8.3 3-.3 1-3ZM7 15l-2 8 7-3 7 3-2-8"/></svg>
+                <article class="wc-card wc-c6">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>
                     <h3>Proven<br>Success Record</h3>
                     <p>Our alumni work with top design houses, leading architecture firms and renowned beauty brands.</p>
                 </article>
             </div>
-            <a class="btn why-more" href="#contact">Explore More Reasons <span aria-hidden="true">↗</span></a>
+
+            <a class="wc-cta" href="{{ route('contact') }}">
+                Explore More Reasons
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
         </div>
     </div>
-    <img class="why-art" src="{{ asset('images/nif-img-10.png') }}" alt="Fashion student draping a red gown, a fashion illustration, and a designer sketching">
 </section>
 
 <div id="exposure" class="fwk">
