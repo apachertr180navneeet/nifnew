@@ -4251,7 +4251,7 @@ body {
 @media(max-width:960px) {
     header {
         position: relative;
-        background: #1f0817
+        background: linear-gradient(110deg, #24060d 0%, #3c0b15 52%, #5e1324 100%)
     }
 
     .nav {
@@ -6157,7 +6157,7 @@ header {
 }
 
 /* Solid Dark Plum Header for Light-Hero Pages (/about) */
-header.header-dark{position:relative;background:linear-gradient(110deg,#1f0817 30%,#5c1230)}
+header.header-dark{position:relative;background:linear-gradient(110deg,#24060d 0%,#3c0b15 48%,#5e1324 100%)}
 
 /* Why Us Editorial Page */
 .wu-hero{position:relative;width:100%;overflow:hidden;background:linear-gradient(105deg,rgba(48,4,15,.88) 0%,rgba(92,8,31,.72) 45%,rgba(122,14,44,.55) 100%),url("../images/why-choose/silk-bg.jpg") center/cover no-repeat,#4a0b17;color:#fff;padding:0;min-height:380px;display:flex;align-items:center}
@@ -6335,4 +6335,75 @@ header.header-dark{position:relative;background:linear-gradient(110deg,#1f0817 3
     .gl-sec{padding:30px 0 38px}
     .gl-head-row span{display:none}
     .gl-grid{grid-template-columns:1fr;gap:14px}
+}
+
+/* Contact Editorial Page */
+.ct-hero{min-height:270px}
+.ct-hero .wu-hero-inner{padding:38px 36px}
+.ct-hero .wu-hero-copy h1 em{color:#fff;font-style:italic}
+.ct-hero .wu-hero-media{top:-20px;bottom:-20px;width:60%;border-radius:320px 0 0 0 / 320px 0 0 0;border-left:12px solid #8b0c29}
+.ct-hero .wu-hero-media img{transform:none;object-position:62% 72%}
+.ct-main{background:var(--cream);padding:38px 0 50px}
+
+.ct-top-grid{display:grid;grid-template-columns:1.38fr 1fr;gap:34px;align-items:start;margin-bottom:28px}
+.ct-card{background:rgba(255,255,255,.74);border:1px solid #e6d3cd;border-radius:16px;padding:30px 32px;box-shadow:0 12px 28px -24px rgba(74,11,23,.35)}
+.ct-info-col{border-left:1px solid #e2ceca;padding:8px 0 8px 34px}
+.ct-card h2,.ct-info-col h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.85rem;color:#221216;margin-bottom:6px}
+.ct-card h2 em,.ct-info-col h2 em{color:#8b0c29;font-style:italic}
+.ct-sub{font-size:.86rem;color:var(--mute);margin-bottom:18px}
+
+.ct-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.ct-form-grid input,.ct-form-grid select,.ct-form-grid textarea{width:100%;padding:11px 14px;border:1px solid #e2ceca;border-radius:8px;background:#fff;font:inherit;font-size:.86rem;color:#221216;outline:none;transition:border-color .2s ease}
+.ct-form-grid select{color:#6d5560}
+.ct-form-grid input:focus,.ct-form-grid select:focus,.ct-form-grid textarea:focus{border-color:#8b0c29;background:#fff}
+.ct-phone-field{display:flex;align-items:center;border:1px solid #e2ceca;border-radius:8px;background:#fdfaf8;overflow:hidden}
+.ct-phone-field span{display:inline-flex;align-items:center;gap:6px;padding:0 10px 0 12px;font-size:.84rem;font-weight:600;color:#221216;border-right:1px solid #e2ceca;white-space:nowrap}
+.ct-phone-field input{border:0;background:transparent;border-radius:0}
+.ct-form-grid textarea{grid-column:1/-1;resize:vertical}
+.ct-submit{grid-column:1/-1;justify-self:start;background:#8b0c29;color:#fff;border:0;border-radius:999px;padding:11px 26px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;box-shadow:0 10px 22px -12px rgba(139,12,41,.65);transition:background .2s ease,transform .2s ease}
+.ct-submit:hover{background:#5a0920;transform:translateY(-1px)}
+
+.ct-info-list{display:grid;gap:16px;margin-top:16px}
+.ct-info-item{display:flex;align-items:flex-start;gap:12px}
+.ct-info-item svg{color:#8b0c29;flex:none;margin-top:2px}
+.ct-info-item b{display:block;font-size:.86rem;color:#221216;margin-bottom:2px}
+.ct-info-item span{display:block;font-size:.82rem;line-height:1.45;color:var(--mute)}
+.ct-info-item a{color:#221216;font-weight:600}
+.ct-info-item a:hover{color:#8b0c29}
+
+.ct-campus-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-bottom:26px}
+.ct-campus-photo,.ct-campus-map{border-radius:16px;overflow:hidden;border:1px solid #e6d3cd;height:255px;background:#fff;box-shadow:0 12px 28px -22px rgba(74,11,23,.4)}
+.ct-campus-photo img,.ct-campus-map iframe{width:100%;height:100%;border:0;object-fit:cover;display:block}
+
+.ct-visit-band{background:linear-gradient(105deg,#5a0920 0%,#860c2a 60%,#4a0b17 100%);color:#fff;border-radius:16px;padding:24px 30px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;margin-bottom:36px;box-shadow:0 16px 34px -20px rgba(74,11,23,.55)}
+.ct-visit-band h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.55rem;line-height:1.12;color:#fff}
+.ct-visit-band h2 em{color:#f6d9b8;font-style:italic}
+.ct-visit-band p{font-size:.86rem;line-height:1.45;opacity:.92;border-left:1px solid rgba(255,255,255,.25);padding-left:24px}
+.ct-visit-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#221216;border-radius:999px;padding:11px 20px;font-size:.84rem;font-weight:600;white-space:nowrap;transition:transform .2s ease,background .2s ease}
+.ct-visit-btn svg{color:#8b0c29}
+.ct-visit-btn:hover{transform:translateY(-2px);background:var(--cream)}
+
+.ct-ways h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(1.6rem,2.6vw,2.05rem);color:#221216}
+.ct-ways h2 em{color:#8b0c29;font-style:italic}
+.ct-ways-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.ct-way-card{background:#fff;border:1px solid #e6d3cd;border-radius:14px;padding:20px 16px;text-align:center;transition:transform .2s ease,border-color .2s ease}
+.ct-way-card:hover{transform:translateY(-2px);border-color:#8b0c29}
+.ct-way-card svg{color:#8b0c29;margin:0 auto 10px}
+.ct-way-card h3{font-size:.94rem;font-weight:700;color:#221216;margin-bottom:4px}
+.ct-way-card p{font-size:.78rem;line-height:1.4;color:var(--mute)}
+
+@media(max-width:1024px){
+    .ct-hero .wu-hero-media{top:auto;bottom:auto;width:calc(100% - 48px);border-radius:20px;border-left:0}
+    .ct-top-grid,.ct-campus-grid{grid-template-columns:1fr}
+    .ct-info-col{border-left:0;padding:10px 4px 0}
+    .ct-visit-band{grid-template-columns:1fr;gap:14px;text-align:left}
+    .ct-visit-band p{border-left:0;padding-left:0}
+    .ct-visit-btn{justify-self:start}
+    .ct-ways-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+    .ct-main{padding:28px 0 36px}
+    .ct-card{padding:20px}
+    .ct-form-grid{grid-template-columns:1fr}
+    .ct-ways-grid{grid-template-columns:1fr}
 }

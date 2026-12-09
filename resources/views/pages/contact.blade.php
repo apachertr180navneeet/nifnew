@@ -1,108 +1,132 @@
 @extends('layouts.app')
 
-@section('title', 'Contact & Admissions – NIF Global Ghatkopar')
+@section('title', 'Contact Us – NIF Global Ghatkopar')
 @section('meta_description', 'Get in touch with NIF Global Ghatkopar, Mumbai for Fashion Design, Interior Design & Design Management admissions and campus visits.')
+@section('header_class', 'header-dark')
 
 @section('content')
-@include('partials.page-hero', [
-    'breadcrumb' => 'Contact',
-    'heading' => 'Start Your <em>Design Journey</em>',
-    'subtitle' => 'Have a question about our programmes, 2027 admissions, or campus tours? Reach out to our Ghatkopar West counselling team.'
-])
-
-<section id="contact" class="contact-ref">
-    <div class="cr-wrap">
-        <div class="cr-copy">
-            <div class="cr-eye">GET IN TOUCH <span></span></div>
-            <h2>Start Your<br><em>Design Journey</em><br>With Us</h2>
-            <p>Have a question about our programmes, admissions or campus? Fill in the form and our team will get back to you shortly.</p>
-            <ul>
-                <li><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i>Course Guidance</li>
-                <li><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Admission Support</li>
-                <li><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg></i>Personalised Counselling</li>
-            </ul>
+<section class="wu-hero ct-hero">
+    <div class="wu-hero-inner">
+        <div class="wu-hero-copy">
+            <div class="eyebrow">CONTACT US</div>
+            <h1><em>Let’s Connect</em></h1>
+            <p>Have a question, need guidance, or want to know more about our programmes? We’re here to help.</p>
         </div>
-        <img class="cr-mannequin" src="{{ asset('images/contact-mannequin.png') }}" alt="" aria-hidden="true">
-        <form class="cr-form" onsubmit="event.preventDefault();alert('Thank you! We will contact you shortly.');this.reset()">
-            @csrf
-            <label>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
-                <input name="name" required placeholder="Name *">
-            </label>
-            <label>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                <input name="email" required type="email" placeholder="Email *">
-            </label>
-            <label>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-                <input name="phone" required type="tel" placeholder="Phone *">
-            </label>
-            <label>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>
-                <input name="subject" placeholder="Subject">
-            </label>
-            <label class="full">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
-                <select name="course" required>
-                    <option value="">Course Interested In *</option>
-                    <option value="Fashion Design">Fashion Design</option>
-                    <option value="Interior Design">Interior Design</option>
-                    <option value="Design & Retail Management">Design &amp; Retail Management</option>
-                </select>
-            </label>
-            <label class="full ta">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-                <textarea name="message" rows="5" placeholder="Message"></textarea>
-            </label>
-            <button type="submit" class="full">SUBMIT ENQUIRY <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
-        </form>
     </div>
-    <svg class="cr-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-            <linearGradient id="crSilkMainPage" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#6e0a20"/>
-                <stop offset="28%" stop-color="#9e1230"/>
-                <stop offset="55%" stop-color="#4e0718"/>
-                <stop offset="80%" stop-color="#a3122f"/>
-                <stop offset="100%" stop-color="#3a0615"/>
-            </linearGradient>
-            <linearGradient id="crSilkSheenPage" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#d4a86a" stop-opacity=".45"/>
-                <stop offset="45%" stop-color="#e0485e" stop-opacity=".35"/>
-                <stop offset="100%" stop-color="#d4a86a" stop-opacity=".2"/>
-            </linearGradient>
-        </defs>
-        <path d="M0,18 C220,55 420,96 680,76 C920,58 1060,24 1440,120 L0,120 Z" fill="url(#crSilkMainPage)"/>
-        <path d="M0,18 C220,55 420,96 680,76 C920,58 1060,24 1440,120" fill="none" stroke="url(#crSilkSheenPage)" stroke-width="2.5"/>
-    </svg>
+    <div class="wu-hero-media">
+        <img src="{{ asset('images/programmes/fashion-hero-flatlay.jpg') }}" alt="Fashion design sketches, burgundy velvet, thread spools and measuring tape">
+    </div>
 </section>
 
-<section id="faqs" class="faq-ref">
-    <img class="faq-tr" src="{{ asset('images/nif-img-30.jpg') }}" alt="" aria-hidden="true">
-    <div class="faq-in">
-        <div class="faq-left">
-            <div class="faq-eb">FAQS<span></span></div>
-            <h2>Frequently<br><em>Asked Questions</em></h2>
-            <p>Find quick answers to the most common questions about NIF Global, Ghatkopar.</p>
-            <img class="faq-art" src="{{ asset('images/nif-img-31.jpg') }}" alt="NIF Global students at work">
+<section class="ct-main">
+    <div class="wrap">
+        <div class="ct-top-grid">
+            <div class="ct-card" id="contactForm">
+                <h2>Get in <em>Touch</em></h2>
+                <p class="ct-sub">Fill in the details below and our team will get back to you soon.</p>
+                <form class="ct-form-grid" onsubmit="event.preventDefault();alert('Thank you! We will contact you shortly.');this.reset()">
+                    @csrf
+                    <input type="text" name="name" required placeholder="Full Name *">
+                    <input type="email" name="email" required placeholder="Email Address *">
+                    <div class="ct-phone-field">
+                        <span>
+                            <svg viewBox="0 0 21 15" width="18" height="13" aria-hidden="true"><rect width="21" height="5" fill="#FF9933"/><rect y="5" width="21" height="5" fill="#fff"/><rect y="10" width="21" height="5" fill="#138808"/><circle cx="10.5" cy="7.5" r="1.7" fill="none" stroke="#000080" stroke-width=".7"/></svg>
+                            +91
+                        </span>
+                        <input type="tel" name="phone" required placeholder="Phone Number *">
+                    </div>
+                    <select name="course" required>
+                        <option value="">Course of Interest *</option>
+                        <option value="Fashion Design">Fashion Design</option>
+                        <option value="Interior Design">Interior Design</option>
+                        <option value="Design & Retail Management">Design &amp; Retail Management</option>
+                    </select>
+                    <textarea name="message" rows="4" placeholder="Your Message"></textarea>
+                    <button type="submit" class="ct-submit">Submit Inquiry →</button>
+                </form>
+            </div>
+
+            <div class="ct-info-col">
+                <h2>Contact <em>Information</em></h2>
+                <div class="ct-info-list">
+                    <div class="ct-info-item">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                        <div>
+                            <b>Our Address</b>
+                            <span>NIF Global, Ghatkopar (Platinum Center)<br>4th Floor, Trans Avenue, Behind Versova Tel. Ex. Off, Lokhandwala Road, Ghatkopar (W), Mumbai.</span>
+                        </div>
+                    </div>
+                    <div class="ct-info-item">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                        <div>
+                            <b>Call Us</b>
+                            <span><a href="tel:+919820237151">+91 9820237151</a> &nbsp;|&nbsp; <a href="tel:+919833152621">+91 9833152621</a></span>
+                        </div>
+                    </div>
+                    <div class="ct-info-item">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                        <div>
+                            <b>Email Us</b>
+                            <span><a href="mailto:admissions@nifglobal.in">admissions@nifglobal.in</a></span>
+                        </div>
+                    </div>
+                    <div class="ct-info-item">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        <div>
+                            <b>Working Hours</b>
+                            <span>Monday – Saturday, 9:00 AM – 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="faq-list">
-            <details class="fq" open>
-                <summary><span class="fq-ic"></span>Is NIF Global Ghatkopar a recognised design institute in Mumbai?</summary>
-                <p>Yes. NIF Global Ghatkopar is part of the NIF Global network. The institute offers structured design education in Fashion and Interior Design. Our courses are designed to match industry requirements and prepare students for real-world careers.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>What design courses are offered at NIF Global, Ghatkopar?</summary>
-                <p>We offer Fashion Design, Interior Design and Design &amp; Retail Management programmes — from 1-year foundation and diploma courses to B.Des, B.Voc and M.Voc degrees.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>Where is NIF Global, Ghatkopar located?</summary>
-                <p>We are at Sanghvi Square, Ghatkopar West, Mumbai — easily reachable by train and metro.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>Who can apply for design courses in Mumbai at NIF Global?</summary>
-                <p>Students who have completed 10th or 12th (depending on the programme), graduates and working professionals with a passion for design can apply.</p>
-            </details>
+
+        <div class="ct-campus-grid">
+            <div class="ct-campus-photo">
+                <img src="{{ asset('images/nif-img-07.jpg') }}" alt="NIF Global Ghatkopar Campus Studio">
+            </div>
+            <div class="ct-campus-map">
+                <iframe title="NIF Global Ghatkopar Location Map" loading="lazy" src="https://maps.google.com/maps?q=NIF%20Global%20Ghatkopar%20Mumbai&z=15&output=embed"></iframe>
+            </div>
+        </div>
+
+        <div class="ct-visit-band">
+            <h2>Visit Our<br><em>Ghatkopar Campus</em></h2>
+            <p>Experience our creative spaces, interact with faculty, and get a feel for life at NIF Global.</p>
+            <a class="ct-visit-btn" href="#contactForm">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                Schedule a Campus Visit →
+            </a>
+        </div>
+
+        <div class="ct-ways">
+            <div class="gl-head-row">
+                <span></span>
+                <h2>Other Ways to <em>Connect</em></h2>
+                <span></span>
+            </div>
+            <div class="ct-ways-grid">
+                <article class="ct-way-card">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <h3>Course Enquiry</h3>
+                    <p>Know more about our programmes</p>
+                </article>
+                <article class="ct-way-card">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.8-2 3-2s2.5.5 3 2M15 10h3M15 14h3"/></svg>
+                    <h3>Admission Support</h3>
+                    <p>Get guidance on the application process</p>
+                </article>
+                <article class="ct-way-card">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <h3>Career Guidance</h3>
+                    <p>Discuss career paths and industry opportunities</p>
+                </article>
+                <article class="ct-way-card">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20"/></svg>
+                    <h3>General Queries</h3>
+                    <p>For any other information or assistance</p>
+                </article>
+            </div>
         </div>
     </div>
 </section>
