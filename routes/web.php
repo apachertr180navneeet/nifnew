@@ -10,7 +10,7 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/best-fashion-design-institute-in-mumbai', 'fashionDesign')->name('programmes.fashion');
     Route::get('/interior-design-institute-in-mumbai', 'interiorDesign')->name('programmes.interior');
     Route::get('/why-us', 'whyUs')->name('why-us');
-    Route::get('/student-life', 'gallery')->name('gallery');
+    Route::get('/gallery', 'gallery')->name('gallery');
     Route::get('/blogs', 'blogs')->name('blogs');
     Route::get('/contact', 'contact')->name('contact');
 });
