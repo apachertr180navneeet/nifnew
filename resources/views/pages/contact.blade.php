@@ -83,7 +83,7 @@
 
         <div class="ct-campus-grid">
             <div class="ct-campus-photo">
-                <img src="{{ asset('images/nif-img-07.jpg') }}" alt="NIF Global Ghatkopar Campus Studio">
+                <img src="{{ asset('images/contact-campus.jpg') }}" alt="NIF Global Ghatkopar Campus Reception">
             </div>
             <div class="ct-campus-map">
                 <iframe title="NIF Global Ghatkopar Location Map" loading="lazy" src="https://maps.google.com/maps?q=NIF%20Global%20Ghatkopar%20Mumbai&z=15&output=embed"></iframe>
