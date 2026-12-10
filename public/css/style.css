@@ -6267,8 +6267,8 @@ header.header-dark{position:relative;background:linear-gradient(105deg,rgba(48,4
 .wu-hero-copy p{font-size:.92rem;line-height:1.55;opacity:.92;margin-bottom:22px;max-width:390px}
 .wu-btn{display:inline-flex;align-items:center;gap:10px;background:#fdf6f0;color:#1f0817;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.88rem;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:transform .25s ease,background .25s ease}
 .wu-btn:hover{transform:translateY(-2px);background:#fff}
-.wu-hero-media{position:absolute;top:-24px;right:0;bottom:-56px;width:52%;border-radius:360px 0 0 420px / 240px 0 0 320px;overflow:hidden;border-left:10px solid #6b0b25;box-shadow:-16px 0 36px rgba(32,4,14,.55);z-index:1}
-.wu-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.wu-hero-media{position:absolute;top:-24px;right:0;bottom:-56px;width:47%;border-radius:360px 0 0 420px / 240px 0 0 320px;overflow:hidden;border-left:10px solid #6b0b25;box-shadow:-16px 0 36px rgba(32,4,14,.55);z-index:1}
+.wu-hero-media img{width:100%;height:100%;object-fit:cover;object-position:35% 60%;display:block}
 
 .wu-highlights{background:var(--cream);padding:48px 0}
 .wu-sec-head{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:30px;text-align:center}
