@@ -6286,7 +6286,7 @@ header {
     .abp-journey-grid{grid-template-columns:1fr;gap:32px}
     .abp-mv-grid{grid-template-columns:1fr;gap:22px}
     .abp-mv-photo{max-width:340px}
-    .abp-div-grid{grid-template-columns:1fr;gap:14px;padding:24px 0}
+    .abp-div-grid{grid-template-columns:1fr;gap:14px;padding-top:28px;padding-bottom:28px}
     .abp-div-grid h2{padding:0}
     .abp-div-grid p{border-left:0;padding:0}
     .abp-div-media{display:none}
