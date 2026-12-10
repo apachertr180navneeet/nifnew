@@ -6378,7 +6378,14 @@ header.header-dark{position:relative;background:linear-gradient(105deg,rgba(48,4
     .wu-hero-media{width:calc(100% - 36px);margin:0 auto 28px}
     .wu-highlights{padding:32px 0}
     .wu-sec-head span{width:40px}
-    .wu-cards{grid-template-columns:1fr}
+    .wu-cards{grid-template-columns:1fr;gap:16px}
+    .wu-card{grid-template-columns:1fr;border-radius:18px}
+    .wu-card-img{order:-1;border-radius:0;height:190px;border-bottom:2px solid var(--gold)}
+    .wu-card-img img{min-height:0;height:100%;object-position:center 22%}
+    .wu-card-copy{padding:16px 18px 18px}
+    .wu-card-copy svg{margin-bottom:6px}
+    .wu-card-copy h3{font-size:1.18rem;margin-bottom:6px}
+    .wu-card-copy p{font-size:.86rem;line-height:1.5}
     .wu-stats-list{grid-template-columns:1fr;gap:12px;padding:10px 0}
     .wu-faq-sec{padding:32px 0 0}
     .wu-fq summary{font-size:.88rem;padding:12px 14px}
