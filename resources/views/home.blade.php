@@ -335,6 +335,16 @@
             <button class="gal-arr l" aria-label="Previous">‹</button>
             <div class="gal-clip">
                 <div class="gal-track">
+                    <figure class="gal-item" data-cat="fashion events"><img src="{{ asset('images/gallery/gallery-01.jpg') }}" alt="NIF Global student design showcase"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/gallery-02.jpg') }}" alt="Lakme Fashion Week runway presentation at NIF Global"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-03.jpg') }}" alt="Traditional jewellery and saree styling showcase"></figure>
+                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/gallery/gallery-04.jpg') }}" alt="NIF Global student designers and models"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/gallery-05.jpg') }}" alt="Fashion design presentation at NIF Global Ghatkopar"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-06.jpg') }}" alt="Editorial styling shoot at NIF Global"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-07.jpg') }}" alt="Couture gown display at NIF Global"></figure>
+                    <figure class="gal-item" data-cat="campus"><img src="{{ asset('images/gallery/gallery-08.jpg') }}" alt="NIF Global fashion students group portrait"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-09.jpg') }}" alt="Handcrafted pearl and kundan bangle design"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-10.jpg') }}" alt="Student jewellery design showcase"></figure>
                 </div>
                 <p class="gal-empty">Photos coming soon.</p>
             </div>
