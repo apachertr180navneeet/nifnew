@@ -101,22 +101,45 @@ document.querySelectorAll('.fq,.wu-fq').forEach(function(d){d.addEventListener('
 })();
 
 (function(){
-    var qEl=document.getElementById('abpQuoteText'),aEl=document.getElementById('abpQuoteAuthor'),dots=document.getElementById('abpTestiDots');
+    var qEl=document.getElementById('abpQuoteText'),aEl=document.getElementById('abpQuoteAuthor'),imgEl=document.getElementById('abpQuoteImg'),dots=document.getElementById('abpTestiDots');
     if(!qEl||!aEl||!dots)return;
+    var base=(imgEl&&imgEl.dataset.base)?imgEl.dataset.base.replace(/\/$/,''):'/images/testimonials';
     var items=[
-        {q:'\u201cNIF Global Ghatkopar gave me a strong foundation in design, industry exposure and the confidence to work on real projects. The mentorship and practical learning here truly prepared me for my career.\u201d',a:'KAVYA PATEL'},
-        {q:'\u201cWorking on live interior briefs and receiving feedback from industry mentors transformed my portfolio. I stepped into my first studio role with complete confidence.\u201d',a:'ROHAN MEHTA'},
-        {q:'\u201cThe backstage fashion week opportunities and hands-on draping labs at Ghatkopar gave me real-world skills that textbooks alone could never teach.\u201d',a:'ANJALI SHARMA'}
+        {q:'\u201cAttending NIF\u2019s fashion designing classes was transformative. The curriculum blended theory with practical skills, and the supportive instructors shaped my passion for design. Participating in New York Fashion Week as a dress designer was exhilarating.\u201d',a:'VANSHIKA BHANUSHALI \u2014 Fashion Design',img:'vanshika.webp'},
+        {q:'\u201cIt\u2019s an awesome experience studying here considering faculties, classrooms and the overall ambiance. Participating in Kala Ghoda Arts Festival 2024 with our mentors gave us a chance to learn and showcase our work.\u201d',a:'ZOYA KHAN \u2014 Interior Design',img:'zoya.webp'},
+        {q:'\u201cThe classrooms and the faculty are really nice. Recently I got a chance to participate in New York Fashion Week where I learnt a lot about teamwork, fashion and many more things.\u201d',a:'KHUSHI PAREKH \u2014 Fashion Design',img:'khushi.webp'},
+        {q:'\u201cAll the faculties here are incredibly helpful. Participating in the Kala Ghoda Arts Festival was a great learning process, and our mentors guided us the whole time.\u201d',a:'MAHEK JADHAV \u2014 Interior Design',img:'mahek.webp'},
+        {q:'\u201cFor studying fashion designing, NIF Ghatkopar is an excellent place. As a first-year student I\u2019m really liking the atmosphere and the faculties, and the experience so far is amazing.\u201d',a:'SANIKA RANE \u2014 Fashion Design',img:'sanika.webp'},
+        {q:'\u201cThe teachers are fantastic and there is a good balance of theory and practical application. Hands-on projects, workshops and participating in the Kala Ghoda Art Festival greatly enhanced my skills.\u201d',a:'BHAVIKA GEHANI \u2014 Interior Design',img:'bhavika.webp'},
+        {q:'\u201cAt NIF Ghatkopar, I\u2019ve had incredible opportunities for growth. My experience with the Lakme Fashion Week implementation team was transformative, giving me firsthand insights into backstage operations.\u201d',a:'SAKSHI BADALA \u2014 Fashion Design',img:'sakshi.webp'}
     ];
-    dots.querySelectorAll('button').forEach(function(btn){
+    var btns=dots.querySelectorAll('button'),cur=0,timer=null;
+    function show(idx){
+        cur=(idx+items.length)%items.length;
+        qEl.textContent=items[cur].q;
+        aEl.textContent=items[cur].a;
+        if(imgEl&&items[cur].img){
+            imgEl.src=base+'/'+items[cur].img;
+            imgEl.alt=items[cur].a+' \u2014 NIF Global Ghatkopar';
+        }
+        btns.forEach(function(b,i){b.classList.toggle('on',i===cur);});
+    }
+    function start(){
+        clearInterval(timer);
+        timer=setInterval(function(){show(cur+1);},4500);
+    }
+    btns.forEach(function(btn){
         btn.addEventListener('click',function(){
-            var idx=Number(btn.dataset.idx)||0;
-            if(!items[idx])return;
-            qEl.textContent=items[idx].q;
-            aEl.textContent=items[idx].a;
-            dots.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);});
+            show(Number(btn.dataset.idx)||0);
+            start();
         });
     });
+    var wrap=dots.closest('.abp-testi-wrap');
+    if(wrap){
+        wrap.addEventListener('mouseenter',function(){clearInterval(timer);});
+        wrap.addEventListener('mouseleave',start);
+    }
+    start();
 })();
 
 (function(){

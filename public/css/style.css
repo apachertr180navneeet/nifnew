@@ -184,27 +184,19 @@ header {
 }
 
 .logo {
-    background: var(--cream);
+    background: #fff;
     color: var(--ink);
-    border-radius: 22px;
-    padding: 8px 20px;
+    border-radius: 20px;
+    padding: 6px 16px;
     display: flex;
     align-items: center;
-    gap: 12px
+    justify-content: center
 }
 
-.logo b {
-    font-size: 1.7rem;
-    font-weight: 800;
-    letter-spacing: -1px
-}
-
-.logo small {
-    font-size: .7rem;
-    line-height: 1.2;
-    font-weight: 600;
-    border-left: 1px solid #0004;
-    padding-left: 10px
+.logo-img {
+    height: 54px;
+    width: auto;
+    display: block
 }
 
 /* hero */
@@ -2692,9 +2684,16 @@ footer li {
 }
 
 .nf-logo {
-    display: flex;
-    align-items: center;
-    gap: 20px
+    display: inline-flex;
+    align-items: center
+}
+
+.nf-logo-img {
+    height: 80px;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    mix-blend-mode: multiply
 }
 
 .nf-mark span {
@@ -2747,7 +2746,7 @@ footer li {
 .nf-soc {
     display: flex;
     gap: 16px;
-    margin-top: 40px
+    margin-top: 18px
 }
 
 .nf-soc a {
@@ -4399,18 +4398,12 @@ body {
     }
 
     .logo {
-        padding: 6px 12px;
-        border-radius: 14px;
-        gap: 8px
+        padding: 5px 12px;
+        border-radius: 14px
     }
 
-    .logo b {
-        font-size: 1.2rem
-    }
-
-    .logo small {
-        font-size: .58rem;
-        padding-left: 7px
+    .logo-img {
+        height: 40px
     }
 
     .nav-cta {
@@ -5040,9 +5033,8 @@ body {
         border-width: 3px
     }
 
-    .nf-logo b {
-        font-size: .95rem;
-        padding-left: 12px
+    .nf-logo-img {
+        height: 62px
     }
 }
 
@@ -6138,18 +6130,20 @@ header {
 .abp-checks li{display:flex;align-items:flex-start;gap:12px;font-size:.9rem;line-height:1.45;color:var(--ink)}
 .abp-chk{width:22px;height:22px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:.75rem;flex:none;margin-top:2px}
 
-.abp-testi-card{display:grid;grid-template-columns:1.15fr 1fr;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--programme-line);box-shadow:0 18px 38px -20px #2a0a2655}
-.abp-testi-quote{background:linear-gradient(145deg,#7a0f2e,#4a0b17);color:#fff;padding:24px 26px;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.abp-testi-card{display:grid;grid-template-columns:1.15fr 1fr;min-height:290px;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--programme-line);box-shadow:0 18px 38px -20px #2a0a2655}
+.abp-testi-quote{position:relative;z-index:1;background:linear-gradient(145deg,#7a0f2e,#4a0b17);color:#fff;padding:24px 44px 24px 26px;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
 .abp-qmark{font-family:"DM Serif Display",serif;font-size:3rem;line-height:.8;color:#f6d9b8;margin-bottom:8px}
-.abp-testi-quote blockquote{font-size:.88rem;line-height:1.5;font-style:italic;opacity:.95;margin-bottom:14px}
+.abp-testi-quote blockquote{font-size:.86rem;line-height:1.48;font-style:italic;opacity:.95;margin-bottom:14px}
 .abp-testi-quote cite{font-style:normal;font-size:.78rem;letter-spacing:.14em;font-weight:700;color:#f6d9b8}
-.abp-testi-photo img{width:100%;height:100%;min-height:230px;object-fit:cover;object-position:center top}
+.abp-testi-photo{position:relative;overflow:hidden;min-height:260px;margin-left:-40px}
+.abp-testi-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .abp-testi-dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
 .abp-testi-dots button{width:10px;height:10px;border-radius:50%;border:0;background:#d9a9b3;cursor:pointer;padding:0}
 .abp-testi-dots button.on{background:var(--wine);transform:scale(1.15)}
 
-.abp-why-strip{background:var(--cream2);padding:36px 0 0}
-.abp-why-grid{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;padding-bottom:28px}
+.abp-why-strip{background:#fbf3ee;padding:24px 0 0;overflow:hidden}
+.abp-why-grid{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;padding-bottom:0;position:relative;z-index:1}
+.abp-why-strip .bl-silk{margin-top:-18px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 28%);mask-image:linear-gradient(180deg,transparent 0%,#000 28%)}
 .abp-why-grid h2{font-size:2rem;line-height:1.1}
 .abp-why-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .abp-why-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 8px;border-left:1px solid #d9c2b8;color:var(--wine)}
@@ -6183,6 +6177,7 @@ header {
     .abp-mv-item p{grid-column:1/-1}
     .abp-testi-card{grid-template-columns:1fr}
     .abp-testi-quote{clip-path:none;padding:20px}
+    .abp-testi-photo{margin-left:0}
     .abp-why-items{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 

@@ -145,17 +145,21 @@
             <div class="abp-testi-card">
                 <div class="abp-testi-quote">
                     <span class="abp-qmark" aria-hidden="true">“</span>
-                    <blockquote id="abpQuoteText">“NIF Global Ghatkopar gave me a strong foundation in design, industry exposure and the confidence to work on real projects. The mentorship and practical learning here truly prepared me for my career.”</blockquote>
-                    <cite id="abpQuoteAuthor">KAVYA PATEL</cite>
+                    <blockquote id="abpQuoteText">“Attending NIF’s fashion designing classes was transformative. The curriculum blended theory with practical skills, and the supportive instructors shaped my passion for design. Participating in New York Fashion Week as a dress designer was exhilarating.”</blockquote>
+                    <cite id="abpQuoteAuthor">VANSHIKA BHANUSHALI — Fashion Design</cite>
                 </div>
                 <div class="abp-testi-photo">
-                    <img id="abpQuoteImg" src="{{ asset('images/why-choose/designer-desk.jpg') }}" alt="Student testimonial at NIF Global Ghatkopar">
+                    <img id="abpQuoteImg" data-base="{{ asset('images/testimonials') }}" src="{{ asset('images/testimonials/vanshika.webp') }}" alt="Vanshika Bhanushali — NIF Global Ghatkopar">
                 </div>
             </div>
             <div class="abp-testi-dots" id="abpTestiDots" role="tablist" aria-label="Student testimonials">
                 <button type="button" class="on" data-idx="0" aria-label="Testimonial 1"></button>
                 <button type="button" data-idx="1" aria-label="Testimonial 2"></button>
                 <button type="button" data-idx="2" aria-label="Testimonial 3"></button>
+                <button type="button" data-idx="3" aria-label="Testimonial 4"></button>
+                <button type="button" data-idx="4" aria-label="Testimonial 5"></button>
+                <button type="button" data-idx="5" aria-label="Testimonial 6"></button>
+                <button type="button" data-idx="6" aria-label="Testimonial 7"></button>
             </div>
         </div>
     </div>

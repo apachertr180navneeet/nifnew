@@ -37,8 +37,7 @@
                 </li>
             </ul>
             <a class="logo" href="{{ route('home') }}">
-                <b>#nif</b>
-                <small>MUMBAI<br>GHATKOPAR</small>
+                <img class="logo-img" src="{{ asset('images/nif-logo.jpg') }}" alt="NIF Global Mumbai Ghatkopar">
             </a>
             <ul>
                 <li><a class="{{ request()->routeIs('gallery') ? 'on' : '' }}" href="{{ route('gallery') }}">Gallery</a></li>
