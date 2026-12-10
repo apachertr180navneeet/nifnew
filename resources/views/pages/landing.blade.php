@@ -29,15 +29,18 @@
             <h2>Enquire Now</h2>
             <form class="lp-enquire-form" id="lpEnquireForm">
                 <div class="lp-field">
-                    <input type="text" name="name" placeholder="Full Name" aria-label="Full Name" required>
-                </div>
-                <div class="lp-field lp-phone-field">
-                    <span class="lp-phone-prefix" aria-hidden="true">🇮🇳 +91</span>
-                    <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number" pattern="[0-9]{10}" maxlength="10" required>
+                    <input type="text" name="name" placeholder="Name" aria-label="Name" required>
                 </div>
                 <div class="lp-field">
-                    <select name="course" aria-label="Course of Interest" required>
-                        <option value="" selected disabled>Course of Interest</option>
+                    <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+                </div>
+                <div class="lp-field lp-phone-field">
+                    <span class="lp-phone-prefix" aria-hidden="true">🇮🇳 ▾</span>
+                    <input type="tel" name="phone" placeholder="Phone" aria-label="Phone" pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+                <div class="lp-field">
+                    <select name="course" aria-label="Select Course" required>
+                        <option value="" selected disabled>Select Course</option>
                         <option value="Fashion Design">Fashion Design</option>
                         <option value="Interior Design">Interior Design</option>
                         <option value="School of Beauty">School of Beauty</option>
@@ -45,7 +48,7 @@
                         <option value="B.Des / B.Voc / M.Voc / BBA">B.Des / B.Voc / M.Voc / BBA</option>
                     </select>
                 </div>
-                <button type="submit" class="btn lp-submit-btn">Submit Enquiry &rarr;</button>
+                <button type="submit" class="btn lp-submit-btn">Submit</button>
                 <p class="lp-form-msg" id="lpFormMsg" hidden></p>
             </form>
         </div>
