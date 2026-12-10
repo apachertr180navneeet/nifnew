@@ -1474,6 +1474,36 @@ footer li {
     overflow: auto
 }
 
+.programme-table-gap {
+    margin-top: 14px
+}
+
+.programmes-reference .programme-group-th {
+    background: #f5dde2;
+    color: #8b0c29;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 9px 22px;
+    border-bottom: 1px solid var(--programme-line);
+    text-align: left
+}
+
+.programme-group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px
+}
+
+.programme-group-title svg {
+    width: 20px;
+    height: 20px;
+    stroke: #8b0c29;
+    flex: none
+}
+
 .programmes-reference table {
     border-radius: 0;
     background: var(--programme-paper);

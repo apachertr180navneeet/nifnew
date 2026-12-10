@@ -168,8 +168,31 @@
                                 <th>Programme</th>
                                 <th>Eligibility</th>
                             </tr>
+                            <tr class="programme-group-row">
+                                <th colspan="2" class="programme-group-th">
+                                    <span class="programme-group-title">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5"/><path d="M8.5 13.5 7 22l5-2.8L17 22l-1.5-8.5"/></svg>
+                                        Certificate Programmes
+                                    </span>
+                                </th>
+                            </tr>
                         </thead>
-                        <tbody id="tb"></tbody>
+                        <tbody id="tbCert"></tbody>
+                    </table>
+                </div>
+                <div class="programme-table-scroll programme-table-gap">
+                    <table>
+                        <thead>
+                            <tr class="programme-group-row">
+                                <th colspan="2" class="programme-group-th">
+                                    <span class="programme-group-title">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3 2.2 9 2.2 12 0v-5"/><path d="M22 9v6"/></svg>
+                                        Degree Programmes
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbDeg"></tbody>
                     </table>
                 </div>
                 <div class="programme-note">
