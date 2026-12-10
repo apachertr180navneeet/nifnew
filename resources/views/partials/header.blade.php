@@ -16,8 +16,7 @@
         </div>
     </div>
     <div class="wrap navpad">
-        <div class="nav-row">
-            <nav class="nav" aria-label="Primary navigation">
+        <nav class="nav" aria-label="Primary navigation">
             <ul>
                 <li><a class="{{ request()->routeIs('home') ? 'on' : '' }}" href="{{ route('home') }}">Home</a></li>
                 <li class="has-drop">
@@ -41,17 +40,15 @@
             </a>
             <ul>
                 <li><a class="{{ request()->routeIs('gallery') ? 'on' : '' }}" href="{{ route('gallery') }}">Gallery</a></li>
-                <li><a href="{{ route('about') }}#testimonials">Testimonial</a></li>
                 <li><a class="{{ request()->routeIs('contact') ? 'on' : '' }}" href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
-            </nav>
             <div class="nav-actions">
                 <a class="btn nav-cta" href="{{ route('contact') }}">Apply Now ↗</a>
                 <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
                     <span></span><span></span><span></span>
                 </button>
             </div>
-        </div>
+        </nav>
         <div class="mobile-nav" id="mobileNav" hidden>
             <ul>
                 <li><a href="{{ route('home') }}">Home</a></li>
@@ -71,7 +68,6 @@
                     </ul>
                 </li>
                 <li><a href="{{ route('gallery') }}">Gallery</a></li>
-                <li><a href="{{ route('about') }}#testimonials">Testimonial</a></li>
                 <li><a href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
             <a class="btn mobile-cta" href="{{ route('contact') }}">Apply Now ↗</a>
