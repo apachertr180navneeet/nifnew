@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Admissions Open | NIF Global Ghatkopar – Fashion &amp; Interior Design Institute in Mumbai</title>
+    <meta name="description" content="Build a creative career in Fashion Design, Interior Design, Beauty &amp; Design Management at NIF Global Ghatkopar, Mumbai. Enquire now for 2027 admissions.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}">
+</head>
+<body>
+<main>
+<section class="lp-hero">
+    <img class="lp-hero-bg" src="{{ asset('images/why-choose/wu-hero-studio.jpg') }}" alt="Fashion design student sketching at NIF Global Ghatkopar studio">
+    <div class="lp-hero-overlay"></div>
+    <div class="wrap lp-hero-grid">
+        <div class="lp-hero-copy">
+            <span class="lp-eyebrow">FASHION DESIGN &nbsp;|&nbsp; INTERIOR DESIGN</span>
+            <h1>Build a<br>Creative Career<br>in Design</h1>
+            <p>Industry-relevant programs, expert mentoring and a vibrant campus at NIF Global, Ghatkopar.</p>
+            <a class="btn lp-hero-btn" href="#lp-programmes">Explore Programmes &rarr;</a>
+        </div>
+
+        <div class="lp-enquire-card">
+            <h2>Enquire Now</h2>
+            <form class="lp-enquire-form" id="lpEnquireForm">
+                <div class="lp-field">
+                    <input type="text" name="name" placeholder="Full Name" aria-label="Full Name" required>
+                </div>
+                <div class="lp-field lp-phone-field">
+                    <span class="lp-phone-prefix" aria-hidden="true">🇮🇳 +91</span>
+                    <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number" pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+                <div class="lp-field">
+                    <select name="course" aria-label="Course of Interest" required>
+                        <option value="" selected disabled>Course of Interest</option>
+                        <option value="Fashion Design">Fashion Design</option>
+                        <option value="Interior Design">Interior Design</option>
+                        <option value="School of Beauty">School of Beauty</option>
+                        <option value="Design & Retail Management">Design &amp; Retail Management</option>
+                        <option value="B.Des / B.Voc / M.Voc / BBA">B.Des / B.Voc / M.Voc / BBA</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn lp-submit-btn">Submit Enquiry &rarr;</button>
+                <p class="lp-form-msg" id="lpFormMsg" hidden></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="lp-featured">
+    <div class="wrap lp-featured-row">
+        <span class="lp-featured-label">As <em>Featured In</em></span>
+        <div class="lp-featured-logos">
+            <span>LAKMÉ<br><small>FASHION WEEK</small></span>
+            <span><strong>LONDON</strong><br><small>FASHION WEEK</small></span>
+            <span>NEW YORK<br><small>FASHION WEEK</small></span>
+            <span>DUBAI<br><small>FASHION WEEK</small></span>
+            <span class="lp-vogue">VOGUE</span>
+        </div>
+    </div>
+</section>
+
+<section class="lp-highlights">
+    <div class="wrap lp-hl-grid">
+        <div class="lp-hl-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5"/></svg>
+            <span>Govt.-Recognised Programs</span>
+        </div>
+        <div class="lp-hl-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 12c2.5 0 4.5-2 4.5-4.5S14.5 3 12 3 7.5 5 7.5 7.5 9.5 12 12 12Z"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+            <span>100% Placement Assistance</span>
+        </div>
+        <div class="lp-hl-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="10" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20"/></svg>
+            <span>Mentorship from Industry Experts &amp; Celebrities</span>
+        </div>
+        <div class="lp-hl-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+            <span>Hands-on Studio Practice &amp; Live Projects</span>
+        </div>
+        <div class="lp-hl-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+            <span>Easy EMI Options with 0% Interest</span>
+        </div>
+        <div class="lp-hl-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span>2 Min Walk from Ghatkopar West Metro Station</span>
+        </div>
+        <div class="lp-hl-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+            <span>Participation in Global Design Events</span>
+        </div>
+        <div class="lp-hl-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            <span>Courses for Beginners &amp; Advanced Learners</span>
+        </div>
+    </div>
+</section>
+
+<section id="lp-programmes" class="lp-programmes">
+    <div class="wrap">
+        <div class="lp-prog-head">
+            <h2>Programmes <em>at NIF</em></h2>
+            <p>Choose from a range of industry-focused programmes in Fashion, Interior Design &amp; Beauty.</p>
+        </div>
+
+        <div class="lp-prog-grid">
+            <a class="lp-prog-card" href="{{ route('programmes.fashion') }}">
+                <span class="lp-prog-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Z"/></svg>
+                </span>
+                <div>
+                    <h3>Design Programme</h3>
+                    <p>Duration: 1 Year | 2 Years | 3 Years | 4 Years</p>
+                </div>
+                <span class="lp-prog-arr" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="lp-prog-card" href="{{ route('programmes.fashion') }}">
+                <span class="lp-prog-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+                </span>
+                <div>
+                    <h3>B.Des Programme</h3>
+                    <p>Duration: 4 Years | Undergraduate</p>
+                </div>
+                <span class="lp-prog-arr" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="lp-prog-card" href="{{ route('programmes.interior') }}">
+                <span class="lp-prog-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+                </span>
+                <div>
+                    <h3>M.Voc Programme</h3>
+                    <p>Duration: 2 Years | Postgraduate</p>
+                </div>
+                <span class="lp-prog-arr" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="lp-prog-card" href="{{ route('programmes.interior') }}">
+                <span class="lp-prog-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+                </span>
+                <div>
+                    <h3>B.Voc Programme</h3>
+                    <p>Duration: 3 Years | Undergraduate</p>
+                </div>
+                <span class="lp-prog-arr" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="lp-prog-card" href="{{ route('programmes') }}">
+                <span class="lp-prog-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </span>
+                <div>
+                    <h3>BBA Programme (Design Management)</h3>
+                    <p>Duration: 3 Years | Undergraduate</p>
+                </div>
+                <span class="lp-prog-arr" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="lp-prog-card" href="{{ route('programmes') }}">
+                <span class="lp-prog-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                </span>
+                <div>
+                    <h3>BBA Programme (Retail Management)</h3>
+                    <p>Duration: 3 Years | Undergraduate</p>
+                </div>
+                <span class="lp-prog-arr" aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="lp-mentors">
+    <div class="wrap lp-mentors-grid">
+        <div class="lp-mentors-copy">
+            <span class="lp-sec-tag">OUR CELEBRITY MENTORS</span>
+            <h2>Learn from<br><em>Industry Experts</em></h2>
+            <p>Gain real-world insights from leading professionals in Fashion, Interior Design, Management, Beauty, Make-up and Hairstyling.</p>
+        </div>
+
+        <div class="lp-mentor-cards">
+            <article class="lp-mentor-card">
+                <img src="{{ asset('images/mentors/ananya-panday.jpg') }}" alt="Ananya Panday">
+                <div class="lp-mentor-cap">
+                    <strong>Ananya Panday</strong>
+                    <span>(Style Icon)</span>
+                </div>
+            </article>
+            <article class="lp-mentor-card">
+                <img src="{{ asset('images/mentors/manish-malhotra.jpg') }}" alt="Manish Malhotra">
+                <div class="lp-mentor-cap">
+                    <strong>Manish Malhotra</strong>
+                    <span>(Fashion Designer)</span>
+                </div>
+            </article>
+            <article class="lp-mentor-card">
+                <img src="{{ asset('images/mentors/gauri-khan.jpg') }}" alt="Gauri Khan">
+                <div class="lp-mentor-cap">
+                    <strong>Gauri Khan</strong>
+                    <span>(Interior Designer)</span>
+                </div>
+            </article>
+            <article class="lp-mentor-card">
+                <img src="{{ asset('images/mentors/twinkle-khanna.jpg') }}" alt="Twinkle Khanna">
+                <div class="lp-mentor-cap">
+                    <strong>Twinkle Khanna</strong>
+                    <span>(Interior Designer)</span>
+                </div>
+            </article>
+            <article class="lp-mentor-card">
+                <img src="{{ asset('images/mentors/ashley-rebello.jpg') }}" alt="Ashley Rebello">
+                <div class="lp-mentor-cap">
+                    <strong>Ashley Rebello</strong>
+                    <span>(Fashion Designer)</span>
+                </div>
+            </article>
+            <article class="lp-mentor-card">
+                <img src="{{ asset('images/mentors/bharat-dorris.jpg') }}" alt="Bharat Dorris">
+                <div class="lp-mentor-cap">
+                    <strong>Bharat Dorris</strong>
+                    <span>(Celebrity Makeup &amp; Hair)</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="lp-campus">
+    <div class="wrap lp-campus-grid">
+        <div class="lp-campus-copy">
+            <span class="lp-sec-tag">LIFE AT NIF</span>
+            <h2>Experience<br>Our <em>Campus Life</em></h2>
+            <p>A vibrant campus where creativity, learning and industry come together.</p>
+            <a class="btn lp-outline-btn" href="{{ route('gallery') }}">View Gallery &rarr;</a>
+        </div>
+
+        <div class="lp-campus-collage">
+            <div class="lp-col-main">
+                <img src="{{ asset('images/why-choose/designer-desk.jpg') }}" alt="Students collaborating at NIF Global Ghatkopar design studio">
+            </div>
+            <div class="lp-col-side">
+                <div class="lp-col-tile">
+                    <img src="{{ asset('images/about-page/runway-hero.jpg') }}" alt="NIF Global Fashion Runway Showcase">
+                </div>
+                <div class="lp-col-tile">
+                    <img src="{{ asset('images/why-choose/wu-campus-reception.jpg') }}" alt="NIF Global Ghatkopar Campus">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<script src="{{ asset('js/main.js') }}?v={{ filemtime(public_path('js/main.js')) }}" defer></script>
+<script>
+(function(){
+    var f=document.getElementById('lpEnquireForm'),msg=document.getElementById('lpFormMsg');
+    if(!f||!msg)return;
+    f.addEventListener('submit',function(e){
+        e.preventDefault();
+        msg.textContent='Thank you! Our admissions counsellor will contact you shortly.';
+        msg.hidden=false;
+        f.reset();
+    });
+})();
+</script>
+</body>
+</html>

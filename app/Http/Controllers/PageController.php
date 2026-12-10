@@ -50,4 +50,9 @@ class PageController extends Controller
     {
         return view('pages.contact');
     }
+
+    public function landing(): View
+    {
+        return view('pages.landing');
+    }
 }

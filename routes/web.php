@@ -13,4 +13,5 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/gallery', 'gallery')->name('gallery');
     Route::get('/blogs', 'blogs')->name('blogs');
     Route::get('/contact', 'contact')->name('contact');
+    Route::get('/landing', 'landing')->name('landing');
 });
