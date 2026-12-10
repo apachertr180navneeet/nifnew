@@ -18,7 +18,7 @@
             </a>
         </div>
         <div class="abp-hero-media">
-            <img src="{{ asset('images/about-page/runway-hero.jpg') }}" alt="Fashion week runway show at NIF Global">
+            <img src="{{ asset('images/about-page/about-group.jpg') }}" alt="NIF Global Ghatkopar students and faculty at Lakme Fashion Week">
         </div>
     </div>
 </section>
