@@ -331,14 +331,6 @@
         <div class="gal-eyebrow"><span></span>GALLERY<span></span></div>
         <h2 class="gal-title">A Glimpse Into <em>Campus Life</em></h2>
         <p class="gal-sub">Experiential learning, creative exploration and vibrant student life—<br>see what makes NIF Global, Ghatkopar a hub for design talent.</p>
-        <div class="gal-filters">
-            <button class="on" data-f="all">All</button>
-            <button data-f="fashion">👗 Fashion Design</button>
-            <button data-f="interior">🛋 Interior Design</button>
-            <button data-f="beauty">🖌 Beauty Design</button>
-            <button data-f="campus">👥 Campus Life</button>
-            <button data-f="events">☆ Events &amp; Workshops</button>
-        </div>
         <div class="gal-view">
             <button class="gal-arr l" aria-label="Previous">‹</button>
             <div class="gal-clip">
