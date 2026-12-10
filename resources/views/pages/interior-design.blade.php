@@ -115,10 +115,10 @@
 
             <article class="fd-cert-card">
                 <div class="fd-cert-img">
-                    <img src="{{ asset('images/nif-img-08.jpg') }}" alt="Three-Years Professional Program">
+                    <img src="{{ asset('images/nif-img-08.jpg') }}" alt="3 Years Specialization Certificate">
                 </div>
                 <div class="fd-cert-body">
-                    <h3>Three-Years<br>Professional Program</h3>
+                    <h3>3 Years Specialization<br>Certificate</h3>
                     <p>Comprehensive residential and commercial design training with internships and client briefs.</p>
                     <a class="fd-know-btn" href="{{ route('programmes') }}#programme-details">Know More →</a>
                 </div>
@@ -126,10 +126,10 @@
 
             <article class="fd-cert-card">
                 <div class="fd-cert-img">
-                    <img src="{{ asset('images/why-choose/designer-desk.jpg') }}" alt="Seven-Semester (Four-Year) Program">
+                    <img src="{{ asset('images/why-choose/designer-desk.jpg') }}" alt="Eight Semester 4 Years Super Specialization">
                 </div>
                 <div class="fd-cert-body">
-                    <h3>Seven-Semester<br>(Four-Year) Program</h3>
+                    <h3>Eight Semester<br>4 Years Super Specialization</h3>
                     <p>An industry-aligned program for in-depth architectural, technical and professional mastery.</p>
                     <a class="fd-know-btn" href="{{ route('programmes') }}#programme-details">Know More →</a>
                 </div>
@@ -153,7 +153,7 @@
             </details>
             <details class="wu-fq">
                 <summary>Are your Interior Design courses government-recognised?<span class="wu-fq-ic" aria-hidden="true"></span></summary>
-                <p>Yes. All our programmes are approved by NSDC / Skill India alongside NIF Global and London School of Trends (LST) certifications.</p>
+                <p>Yes. All our programmes are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra, alongside NIF Global and London School of Trends (LST) certifications.</p>
             </details>
             <details class="wu-fq">
                 <summary>Do students get live site visits and practical exposure?<span class="wu-fq-ic" aria-hidden="true"></span></summary>

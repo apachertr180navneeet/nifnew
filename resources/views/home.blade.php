@@ -161,7 +161,7 @@
                 </div>
                 <div class="programme-note">
                     <span class="programme-seal">♙</span>
-                    <b>All courses are approved by NSDC / Skill India.</b>
+                    <b>All courses are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra.</b>
                     <span>In addition to the above, the student will continue to get NIF Global / LST Certificates.</span>
                 </div>
             </div>
@@ -245,7 +245,7 @@
             <span></span>
         </div>
         <div class="partners-grid">
-            <div class="partner-pill"><b>NSDC</b><small>Skill India Approved</small></div>
+            <div class="partner-pill"><b>NSDC &amp; Govt. of Maharashtra</b><small>Skill India Approved &amp; Affiliated</small></div>
             <div class="partner-pill"><b>LST</b><small>London School of Trends</small></div>
             <div class="partner-pill"><b>NYFW</b><small>Global Showcase</small></div>
             <div class="partner-pill"><b>LFW</b><small>London Fashion Week</small></div>
@@ -411,7 +411,7 @@
         <div class="faq-list">
             <details class="fq" open>
                 <summary><span class="fq-ic"></span>Is NIF Global Ghatkopar a recognised design institute in Mumbai?</summary>
-                <p>Yes. NIF Global Ghatkopar is part of the NIF Global network. The institute offers structured design education in Fashion and Interior Design. Our courses are designed to match industry requirements and prepare students for real-world careers.</p>
+                <p>Yes. NIF Global Ghatkopar is part of the NIF Global network, approved by NSDC / Skill India and affiliated with Govt. of Maharashtra. The institute offers structured design education in Fashion and Interior Design. Our courses are designed to match industry requirements and prepare students for real-world careers.</p>
             </details>
             <details class="fq">
                 <summary><span class="fq-ic"></span>What design courses are offered at NIF Global, Ghatkopar?</summary>

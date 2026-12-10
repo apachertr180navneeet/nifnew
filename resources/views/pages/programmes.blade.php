@@ -77,7 +77,7 @@
                 </div>
                 <div class="programme-note">
                     <span class="programme-seal">♙</span>
-                    <b>All courses are approved by NSDC / Skill India.</b>
+                    <b>All courses are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra.</b>
                     <span>In addition to the above, the student will continue to get NIF Global / LST Certificates.</span>
                 </div>
             </div>

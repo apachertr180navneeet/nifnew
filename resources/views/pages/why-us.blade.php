@@ -46,7 +46,7 @@
                 <div class="wu-card-copy">
                     <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5"/></svg>
                     <h3>Govt. Recognised</h3>
-                    <p>Programmes aligned with national standards and industry needs.</p>
+                    <p>Programmes approved by NSDC / Skill India &amp; affiliated with Govt. of Maharashtra.</p>
                 </div>
                 <div class="wu-card-img">
                     <img src="{{ asset('images/about-award.jpg') }}" alt="Government Recognised Certifications">
@@ -140,11 +140,11 @@
             </details>
             <details class="wu-fq">
                 <summary>Are your courses government-recognised?<span class="wu-fq-ic" aria-hidden="true"></span></summary>
-                <p>Yes. All our programmes are approved by NSDC / Skill India alongside NIF Global and London School of Trends (LST) certifications.</p>
+                <p>Yes. All our programmes are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra, alongside NIF Global and London School of Trends (LST) certifications.</p>
             </details>
             <details class="wu-fq">
                 <summary>Do you offer flexible learning options?<span class="wu-fq-ic" aria-hidden="true"></span></summary>
-                <p>We offer 1-year certificate, 3-year B.Voc, 4-year B.Des, and 2-year M.Voc pathways with easy EMI and 0% interest fee plans.</p>
+                <p>Yes, we offer 1-year certificate, 3-year B.Voc, 4-year B.Des, and 2-year M.Voc pathways with easy EMI and 0% interest fee plans.</p>
             </details>
             <details class="wu-fq">
                 <summary>What support do students receive for job placements?<span class="wu-fq-ic" aria-hidden="true"></span></summary>

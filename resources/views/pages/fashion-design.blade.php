@@ -115,10 +115,10 @@
 
             <article class="fd-cert-card">
                 <div class="fd-cert-img">
-                    <img src="{{ asset('images/programmes/cert-3yr-sewing.jpg') }}" alt="Three-Years Professional Program">
+                    <img src="{{ asset('images/programmes/cert-3yr-sewing.jpg') }}" alt="3 Years Specialization Certificate">
                 </div>
                 <div class="fd-cert-body">
-                    <h3>Three-Years<br>Professional Program</h3>
+                    <h3>3 Years Specialization<br>Certificate</h3>
                     <p>A comprehensive program with advanced training, internships and a final collection.</p>
                     <a class="fd-know-btn" href="{{ route('programmes') }}#programme-details">Know More →</a>
                 </div>
@@ -126,10 +126,10 @@
 
             <article class="fd-cert-card">
                 <div class="fd-cert-img">
-                    <img src="{{ asset('images/why-choose/designer-mannequin.jpg') }}" alt="Seven-Semester (Four-Year) Program">
+                    <img src="{{ asset('images/why-choose/designer-mannequin.jpg') }}" alt="Eight Semester 4 Years Super Specialization">
                 </div>
                 <div class="fd-cert-body">
-                    <h3>Seven-Semester<br>(Four-Year) Program</h3>
+                    <h3>Eight Semester<br>4 Years Super Specialization</h3>
                     <p>An industry-aligned program for in-depth creative, technical and professional development.</p>
                     <a class="fd-know-btn" href="{{ route('programmes') }}#programme-details">Know More →</a>
                 </div>
@@ -153,11 +153,11 @@
             </details>
             <details class="wu-fq">
                 <summary>Are your courses government-recognised?<span class="wu-fq-ic" aria-hidden="true"></span></summary>
-                <p>Yes. All our programmes are approved by NSDC / Skill India alongside NIF Global and London School of Trends (LST) certifications.</p>
+                <p>Yes. All our programmes are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra, alongside NIF Global and London School of Trends (LST) certifications.</p>
             </details>
             <details class="wu-fq">
                 <summary>Do you offer flexible learning options?<span class="wu-fq-ic" aria-hidden="true"></span></summary>
-                <p>We offer 1-year certificate, 3-year B.Voc, 4-year B.Des, and 2-year M.Voc pathways with easy EMI and 0% interest fee plans.</p>
+                <p>Yes, we offer 1-year certificate, 3-year B.Voc, 4-year B.Des, and 2-year M.Voc pathways with easy EMI and 0% interest fee plans.</p>
             </details>
             <details class="wu-fq">
                 <summary>What support do students receive for job placements?<span class="wu-fq-ic" aria-hidden="true"></span></summary>
