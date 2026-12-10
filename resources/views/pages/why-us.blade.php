@@ -18,7 +18,7 @@
         </div>
     </div>
     <div class="wu-hero-media">
-        <img src="{{ asset('images/why-choose/wu-hero-studio.jpg') }}" alt="Fashion mannequin draped in crimson silk in a design studio">
+        <img src="{{ asset('images/why-choose/wu-campus-reception.jpg') }}" alt="NIF Global Ghatkopar campus reception and design studio">
     </div>
 </section>
 
