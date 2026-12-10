@@ -194,7 +194,7 @@ header {
 .hero {
     background: radial-gradient(circle at 70% 30%, var(--plum2), var(--plum) 60%);
     color: #fff;
-    padding: 212px 0 90px;
+    padding: 156px 0 56px;
     position: relative;
     overflow: hidden
 }
