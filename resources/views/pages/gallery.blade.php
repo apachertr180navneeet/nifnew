@@ -61,69 +61,7 @@
         </div>
 
         <div class="gl-grid" id="glGrid">
-            <article class="gl-card" data-cat="fashion">
-                <img src="{{ asset('images/about-page/runway-hero.jpg') }}" alt="Fashion Show – NIF Design Showcase">
-                <div class="gl-cap">
-                    <h3>Fashion Show</h3>
-                    <span>NIF Design Showcase</span>
-                </div>
-            </article>
-            <article class="gl-card" data-cat="workshops">
-                <img src="{{ asset('images/nif-img-21.jpg') }}" alt="Workshops – Textile & Surface Exploration">
-                <div class="gl-cap">
-                    <h3>Workshops</h3>
-                    <span>Textile &amp; Surface Exploration</span>
-                </div>
-            </article>
-            <article class="gl-card" data-cat="events">
-                <img src="{{ asset('images/nif-img-22.jpg') }}" alt="Industry Visit – Design Studio Experience">
-                <div class="gl-cap">
-                    <h3>Industry Visit</h3>
-                    <span>Design Studio Experience</span>
-                </div>
-            </article>
-            <article class="gl-card" data-cat="events">
-                <img src="{{ asset('images/nif-img-24.jpg') }}" alt="Events – Industry Interaction Series">
-                <div class="gl-cap">
-                    <h3>Events</h3>
-                    <span>Industry Interaction Series</span>
-                </div>
-            </article>
-            <article class="gl-card" data-cat="exhibitions">
-                <img src="{{ asset('images/why-choose/designer-mannequin.jpg') }}" alt="Exhibitions – Student Design Display">
-                <div class="gl-cap">
-                    <h3>Exhibitions</h3>
-                    <span>Student Design Display</span>
-                </div>
-            </article>
-            <article class="gl-card" data-cat="campus">
-                <img src="{{ asset('images/nif-img-20.jpg') }}" alt="Campus Life – In the Design Studio">
-                <div class="gl-cap">
-                    <h3>Campus Life</h3>
-                    <span>In the Design Studio</span>
-                </div>
-            </article>
-            <article class="gl-card" data-cat="achievements">
-                <img src="{{ asset('images/about-award.jpg') }}" alt="Achievements – Student Accolades">
-                <div class="gl-cap">
-                    <h3>Achievements</h3>
-                    <span>Student Accolades</span>
-                </div>
-            </article>
-            <article class="gl-card" data-cat="workshops campus">
-                <img src="{{ asset('images/nif-img-23.jpg') }}" alt="Learning Experience – Design Critique & Mentorship">
-                <div class="gl-cap">
-                    <h3>Learning Experience</h3>
-                    <span>Design Critique &amp; Mentorship</span>
-                </div>
-            </article>
-            <article class="gl-card" data-cat="campus events">
-                <img src="{{ asset('images/nif-img-25.jpg') }}" alt="Study Tour – Exploring Design Culture">
-                <div class="gl-cap">
-                    <h3>Study Tour</h3>
-                    <span>Exploring Design Culture</span>
-                </div>
-            </article>
+            <p class="gal-empty" style="display:block;grid-column:1/-1;text-align:center;padding:40px 0;">Photos coming soon.</p>
         </div>
     </div>
 </section>

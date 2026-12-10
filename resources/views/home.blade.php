@@ -335,12 +335,6 @@
             <button class="gal-arr l" aria-label="Previous">‹</button>
             <div class="gal-clip">
                 <div class="gal-track">
-                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/nif-img-20.jpg') }}" alt="Student stitching at a sewing machine"></figure>
-                    <figure class="gal-item" data-cat="fashion events"><img src="{{ asset('images/nif-img-21.jpg') }}" alt="Student hand-finishing a garment"></figure>
-                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/nif-img-22.jpg') }}" alt="Student working on fabric in the studio"></figure>
-                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/nif-img-23.jpg') }}" alt="Student stitching at a sewing machine"></figure>
-                    <figure class="gal-item" data-cat="fashion events"><img src="{{ asset('images/nif-img-24.jpg') }}" alt="Student hand-finishing a garment"></figure>
-                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/nif-img-25.jpg') }}" alt="Student working on fabric in the studio"></figure>
                 </div>
                 <p class="gal-empty">Photos coming soon.</p>
             </div>
