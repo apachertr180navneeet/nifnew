@@ -6523,3 +6523,26 @@ header.header-dark{position:relative;background:linear-gradient(105deg,rgba(48,4
     .blp-feat-body{padding:22px 20px}
     .blp-grid{grid-template-columns:1fr}
 }
+
+/* Mobile Responsiveness Polish Across All Pages */
+main{overflow-x:clip}
+@media(max-width:760px){
+    .abp-testi-photo{margin-left:0;min-height:240px;height:250px}
+    .abp-why-grid{padding-bottom:14px}
+    .abp-why-strip .bl-silk{margin-top:-6px}
+    .gl-tabs{gap:8px}
+    .gl-tabs button{padding:8px 14px;font-size:.8rem}
+    .nf-bot{justify-content:center;text-align:center}
+    .nf-bot span{margin:0 10px}
+}
+@media(max-width:480px){
+    .mentor-portrait--card{grid-template-columns:44% 1fr}
+    .mentor-portrait--card .mentor-card-text{padding:10px 4px 10px 10px}
+    .mentor-portrait--card .mentor-card-text strong{font-size:.78rem}
+    .mentor-portrait--card .mentor-card-text i{margin:5px 0 6px}
+    .mentor-portrait--card .mentor-card-text span{font-size:.6rem;line-height:1.25}
+}
+@media(max-width:380px){
+    .logo-img{height:34px}
+    .nav-cta{padding:6px 10px;font-size:.7rem}
+}
