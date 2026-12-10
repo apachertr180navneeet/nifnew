@@ -52,15 +52,15 @@
             <h4>Contact Us</h4>
             <div class="nf-row">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-                <div><b>NIF Global, Ghatkopar<br>(Platinum Center)</b><br>4th Floor, Trans Avenue, Behind Versova Tel. Ex. Off, Lokhandwala Road, Ghatkopar (W), Mumbai.</div>
+                <div><b>NIF Global, Ghatkopar</b><br>311, 311A, 312, Sanghvi Square, 3rd floor, M.G. Road, Near Metro Railway Station, Above HDFC Bank, Ghatkopar West, Mumbai, Maharashtra 400086.</div>
             </div>
             <div class="nf-row">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
-                <div><b><a href="tel:+919820237151">+91 9820237151</a><br><a href="tel:+919833152621">+91 9833152621</a></b></div>
+                <div><b><a href="tel:+918433777788">+91 8433-7777-88</a><br><a href="tel:+919326573353">+91 9326-5733-53</a></b></div>
             </div>
             <div class="nf-row">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>
-                <div><a href="mailto:admissions@nifglobal.in">admissions@nifglobal.in</a></div>
+                <div><a href="mailto:nifghatkopar6@gmail.com">nifghatkopar6@gmail.com</a></div>
             </div>
         </div>
 

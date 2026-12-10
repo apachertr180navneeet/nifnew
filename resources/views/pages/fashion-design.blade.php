@@ -165,7 +165,7 @@
             </details>
             <details class="wu-fq">
                 <summary>How convenient is the institute's location for daily commuting?<span class="wu-fq-ic" aria-hidden="true"></span></summary>
-                <p>Located at Sanghvi Square, Ghatkopar West, Mumbai — just minutes from Ghatkopar Metro and Railway Stations for effortless daily commuting.</p>
+                <p>Located at Sanghvi Square, Ghatkopar West, Mumbai — 2 min walking distance from Ghatkopar West Metro Station for effortless daily commuting.</p>
             </details>
         </div>
     </div>

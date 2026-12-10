@@ -1856,29 +1856,28 @@ footer li {
 
 .mentor-portrait--card {
     position: relative;
-    background: var(--cream);
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end
+    background: radial-gradient(circle at 75% 50%, #f6ece0 0%, #fcf4ec 100%);
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: stretch
 }
 
 .mentor-portrait--card .mentor-card-text {
-    position: absolute;
-    left: 18px;
-    top: 22px;
-    z-index: 2;
-    max-width: 44%;
+    padding: 16px 4px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     color: var(--plum);
-    pointer-events: none
+    z-index: 2
 }
 
 .mentor-portrait--card .mentor-card-text strong {
     display: block;
-    font-family: "DM Serif Display", Georgia, serif;
+    font-family: "Outfit", sans-serif;
     font-size: 1.05rem;
     line-height: 1.08;
-    font-weight: 400;
-    letter-spacing: .02em;
+    font-weight: 800;
+    letter-spacing: -.01em;
     color: #5c0c23
 }
 
@@ -1887,7 +1886,7 @@ footer li {
     width: 18px;
     height: 1.5px;
     background: #5c0c23;
-    margin: 8px 0
+    margin: 7px 0 9px
 }
 
 .mentor-portrait--card .mentor-card-text span {
@@ -1898,12 +1897,14 @@ footer li {
 }
 
 .mentor-portrait--card img {
-    width: 72%;
-    height: 92%;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    object-position: center top;
-    filter: grayscale(1) contrast(1.05);
-    mix-blend-mode: multiply
+    object-position: 62% top;
+    filter: grayscale(1) contrast(1.06);
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 14%)
 }
 
 .mentor-right-art {
@@ -2651,7 +2652,7 @@ footer li {
     overflow: hidden;
     background: #fdf5f3;
     color: #2a1a22;
-    padding: 48px 0 0;
+    padding: 32px 0 0;
     font-size: 15px
 }
 
@@ -2689,7 +2690,7 @@ footer li {
     position: relative;
     max-width: 1360px;
     margin: 0 auto;
-    padding: 0 36px 60px;
+    padding: 0 36px 24px;
     display: grid;
     grid-template-columns: 1.15fr .8fr 1.05fr 1.25fr 1.75fr;
     gap: 0
@@ -2870,7 +2871,7 @@ footer li {
     max-width: 1360px;
     margin: 0 auto;
     border-top: 1px solid #cfc3c3;
-    padding: 26px 36px 30px;
+    padding: 14px 36px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;

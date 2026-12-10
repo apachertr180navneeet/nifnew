@@ -53,21 +53,21 @@
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
                         <div>
                             <b>Our Address</b>
-                            <span>NIF Global, Ghatkopar (Platinum Center)<br>4th Floor, Trans Avenue, Behind Versova Tel. Ex. Off, Lokhandwala Road, Ghatkopar (W), Mumbai.</span>
+                            <span>311, 311A, 312, Sanghvi Square,<br>3rd floor, M.G. Road, Near Metro Railway Station, Above HDFC Bank, Ghatkopar West, Mumbai, Maharashtra 400086.</span>
                         </div>
                     </div>
                     <div class="ct-info-item">
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
                         <div>
                             <b>Call Us</b>
-                            <span><a href="tel:+919820237151">+91 9820237151</a> &nbsp;|&nbsp; <a href="tel:+919833152621">+91 9833152621</a></span>
+                            <span><a href="tel:+918433777788">+91 8433-7777-88</a> &nbsp;|&nbsp; <a href="tel:+919326573353">+91 9326-5733-53</a></span>
                         </div>
                     </div>
                     <div class="ct-info-item">
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                         <div>
                             <b>Email Us</b>
-                            <span><a href="mailto:admissions@nifglobal.in">admissions@nifglobal.in</a></span>
+                            <span><a href="mailto:nifghatkopar6@gmail.com">nifghatkopar6@gmail.com</a></span>
                         </div>
                     </div>
                     <div class="ct-info-item">

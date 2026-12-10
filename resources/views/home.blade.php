@@ -299,9 +299,13 @@
                 <img src="{{ asset('images/nif-img-16.jpg') }}" alt="Ashley Rebello — Renowned Costume Designer" loading="eager">
                 <figcaption class="mentor-caption">Ashley Rebello — Renowned Costume Designer</figcaption>
             </figure>
-            <figure class="mentor-portrait">
-                <img src="{{ asset('images/mentors/bharat-dorris.png') }}" alt="Bharat &amp; Dorris — Celebrity Hair &amp; Makeup Artists" loading="eager">
-                <figcaption class="mentor-caption">Bharat &amp; Dorris — Celebrity Hair &amp; Makeup Artists</figcaption>
+            <figure class="mentor-portrait mentor-portrait--card">
+                <div class="mentor-card-text">
+                    <strong>BHARAT<br>DORRIS</strong>
+                    <i></i>
+                    <span>Celebrity Hair &amp; Makeup Artists</span>
+                </div>
+                <img src="{{ asset('images/mentors/bharat-dorris.jpg') }}" alt="Bharat Dorris — Celebrity Hair &amp; Makeup Artists" loading="eager">
             </figure>
         </div>
     </div>
@@ -418,12 +422,8 @@
                 <p>NIF Global is known for industry-focused learning, celebrity mentors, fashion week exposure and strong placement support, making it a preferred choice for design students in Mumbai.</p>
             </details>
             <details class="fq">
-                <summary><span class="fq-ic"></span>What is the difference between NIF Global and NIFD?</summary>
-                <p>NIF Global is the evolved brand of the institute, offering updated curriculum, global exposure and industry mentorship across its centres.</p>
-            </details>
-            <details class="fq">
                 <summary><span class="fq-ic"></span>Where is NIF Global, Ghatkopar located?</summary>
-                <p>We are at Sanghvi Square, Ghatkopar West, Mumbai — easily reachable by train and metro.</p>
+                <p>We are at Sanghvi Square, Ghatkopar West, Mumbai — 2 min walking distance from Ghatkopar West Metro Station.</p>
             </details>
             <details class="fq">
                 <summary><span class="fq-ic"></span>Who can apply for design courses in Mumbai at NIF Global?</summary>
