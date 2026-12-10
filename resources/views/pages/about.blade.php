@@ -58,19 +58,19 @@
             <h2>Director’s <em>Message</em></h2>
             <div class="abp-directors-grid">
                 <article class="abp-director-card">
-                    <img src="{{ asset('images/about-page/director-1.jpg') }}" alt="Ashok Daryani — Director">
+                    <img src="{{ asset('images/about-page/director-1.webp') }}" alt="Ashok Daryani — Director">
                     <h3>Ashok Daryani</h3>
                     <span class="abp-role">Director</span>
                     <p>We are one of the few fashion &amp; interior design institutes in India to have been organised, with a global outlook.</p>
                 </article>
                 <article class="abp-director-card">
-                    <img src="{{ asset('images/about-page/director-2.jpg') }}" alt="Ritika Singh — Director">
+                    <img src="{{ asset('images/about-page/director-2.webp') }}" alt="Ritika Singh — Director">
                     <h3>Ritika Singh</h3>
                     <span class="abp-role">Director</span>
                     <p>NIF Ghatkopar is not only a leading academic institution for fashion and interior design but also an incubator of new ideas, creative thinking and entrepreneurial talent.</p>
                 </article>
                 <article class="abp-director-card">
-                    <img src="{{ asset('images/about-page/director-3.jpg') }}" alt="Raghurendra Singh — Director">
+                    <img src="{{ asset('images/about-page/director-3.webp') }}" alt="Raghurendra Singh — Director">
                     <h3>Raghurendra Singh</h3>
                     <span class="abp-role">Director</span>
                     <p>NIF Ghatkopar has a proven academic track record of shaping skilled professionals, many of whom have made a mark in leading fashion &amp; interior organisations.</p>
