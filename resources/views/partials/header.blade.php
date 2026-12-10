@@ -52,16 +52,22 @@
         <div class="mobile-nav" id="mobileNav" hidden>
             <ul>
                 <li><a href="{{ route('home') }}">Home</a></li>
-                <li>
-                    <a href="{{ route('about') }}">Who We Are</a>
+                <li class="mobile-has-sub">
+                    <div class="mobile-acc-row">
+                        <a href="{{ route('about') }}">Who We Are</a>
+                        <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-label="Toggle Who We Are submenu">▾</button>
+                    </div>
                     <ul class="mobile-sub">
                         <li><a href="{{ route('about') }}">About Us</a></li>
                         <li><a href="{{ route('why-us') }}">Why Us</a></li>
                         <li><a href="{{ route('blogs') }}">Blogs</a></li>
                     </ul>
                 </li>
-                <li>
-                    <a href="{{ route('programmes') }}">Programs</a>
+                <li class="mobile-has-sub">
+                    <div class="mobile-acc-row">
+                        <a href="{{ route('programmes') }}">Programs</a>
+                        <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-label="Toggle Programs submenu">▾</button>
+                    </div>
                     <ul class="mobile-sub">
                         <li><a href="{{ route('programmes.fashion') }}">Best Fashion Design Institute in Mumbai – NIF Global</a></li>
                         <li><a href="{{ route('programmes.interior') }}">Interior Design Institute in Mumbai – NIF Global</a></li>

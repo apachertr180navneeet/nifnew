@@ -5616,11 +5616,62 @@ html {
     color: var(--red)
 }
 
-.mobile-sub {
+.mobile-nav[hidden] {
+    display: none !important
+}
+
+@media(min-width:961px) {
+    .mobile-nav {
+        display: none !important
+    }
+}
+
+.mobile-acc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #ffffff16
+}
+
+.mobile-acc-row a {
+    flex: 1;
+    border-bottom: none !important
+}
+
+.mobile-sub-toggle {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff12;
+    border: 1px solid #ffffff22;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease
+}
+
+.mobile-has-sub.is-open .mobile-sub-toggle {
+    transform: rotate(180deg);
+    background: #c8102e44;
+    border-color: #c8102e88
+}
+
+.mobile-nav ul.mobile-sub {
+    display: none;
     list-style: none;
-    padding: 0 0 6px 14px;
+    padding: 4px 0 8px 14px;
     margin: 0;
     border-left: 2px solid #d4a86a55
+}
+
+.mobile-nav .mobile-has-sub.is-open > ul.mobile-sub {
+    display: block
 }
 
 .mobile-sub li a {
