@@ -83,7 +83,7 @@
 <section class="abp-mv-sec">
     <div class="wrap abp-mv-grid">
         <div class="abp-mv-photo">
-            <img src="{{ asset('images/why-choose/designer-mannequin.jpg') }}" alt="Couture draping on mannequin">
+            <img src="{{ asset('images/about-page/mission-vision-session.jpg') }}" alt="NIF Global Ghatkopar design session">
         </div>
         <div class="abp-mv-title">
             <h2>Our<br>Mission &amp;<br><em>Vision</em></h2>
