@@ -5,8 +5,8 @@ if(tb){
 const show=k=>tb.innerHTML=P[k].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");show("f");
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));show(t.dataset.t)});
 }
-const M=[["Ananya Panday","Actor & Style Influencer","images/mentors/ananya-panday.jpg"],["Gauri Khan","Interior Designer & Creative Entrepreneur","images/mentors/gauri-khan.jpg"],["Manish Malhotra","Fashion Designer & Couturier","images/mentors/manish-malhotra.jpg"],["Twinkle Khanna","Author, Designer & Creative Entrepreneur","images/mentors/twinkle-khanna.jpg"],["Ashley Rebello","Renowned Costume Designer","images/mentors/manish-malhotra.jpg"]];
-const H=M.slice(0,4).map(m=>[m[0],m[1],m[2]]);H[1][1]="Celebrity Interior Designer";let hi=0;
+const M=[["Ananya Panday","Actor & Style Influencer","images/mentors/ananya-panday.jpg?v=2"],["Gauri Khan","Interior Designer & Creative Entrepreneur","images/mentors/gauri-khan.jpg"],["Manish Malhotra","Fashion Designer & Couturier","images/mentors/manish-malhotra.jpg"],["Twinkle Khanna","Author, Designer & Creative Entrepreneur","images/mentors/twinkle-khanna.jpg"],["Ashley Rebello","Renowned Costume Designer","images/mentors/ashley-rebello.jpg"],["Bharat & Dorris","Celebrity Hair & Makeup Artists","images/mentors/bharat-dorris.jpg"]];
+const H=M.map(m=>[m[0],m[1],m[2]]);H[1][1]="Celebrity Interior Designer";let hi=0;
 const hd=document.getElementById("hDots");const py=document.getElementById("pyr");
 if(hd&&py){
 hd.innerHTML=H.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join("");

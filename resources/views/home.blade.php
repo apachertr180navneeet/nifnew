@@ -299,6 +299,14 @@
                 <img src="{{ asset('images/nif-img-16.jpg') }}" alt="Ashley Rebello — Renowned Costume Designer" loading="eager">
                 <figcaption class="mentor-caption">Ashley Rebello — Renowned Costume Designer</figcaption>
             </figure>
+            <figure class="mentor-portrait mentor-portrait--card">
+                <div class="mentor-card-text">
+                    <strong>BHARAT &amp;<br>DORRIS</strong>
+                    <i></i>
+                    <span>Celebrity Hair &amp; Makeup Artists</span>
+                </div>
+                <img src="{{ asset('images/mentors/bharat-dorris.jpg') }}" alt="Bharat &amp; Dorris — Celebrity Hair &amp; Makeup Artists" loading="eager">
+            </figure>
         </div>
     </div>
 </section>
