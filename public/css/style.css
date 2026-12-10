@@ -6632,3 +6632,40 @@ main section:not(.hero):not(.abp-hero):not(.wu-hero):not(.page-hero) :is(.eyebro
         font-size:.7rem
     }
 }
+
+/* Home Page Mobile Responsiveness Audit Fixes */
+@media(max-width:760px){
+    .programme-cards{grid-template-columns:1fr;gap:16px}
+    .tabs{flex-wrap:wrap;gap:8px}
+    .programmes-reference .tab{min-width:0;flex:1 1 140px;padding:10px 14px;font-size:12.5px}
+    .programmes-reference table{min-width:0;width:100%;table-layout:fixed}
+    .programmes-reference th,.programmes-reference td{padding:8px 12px;font-size:12px;word-break:break-word}
+    .programmes-reference .programme-group-th{padding:8px 12px;font-size:1rem}
+    .programme-note{flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:12px 14px;border-radius:14px}
+    .programme-note b{white-space:normal}
+    .programme-note>span:last-child{border-left:0;padding-left:0;min-width:0;flex-basis:auto}
+    .gal-view{gap:8px}
+    .gal-arr{width:32px;height:32px;font-size:18px}
+    .contact-ref .cr-form{grid-template-columns:1fr !important;width:100% !important;padding:20px 16px !important;gap:12px !important}
+    .contact-ref .cr-form label.full,.contact-ref .cr-form button.full{grid-column:auto !important}
+    .nf-in{padding:0 18px 20px}
+    .nf-bot{padding:12px 18px}
+    .nf-silk{width:160px;opacity:.16}
+}
+@media(max-width:480px){
+    .wc-cards{grid-template-columns:1fr;gap:10px}
+    .mentor-highlights{gap:8px;text-align:center}
+    .mentor-highlights span{font-size:11.5px}
+    .hero .grid{grid-template-columns:minmax(0,1fr)}
+    .hero .grid>div{min-width:0;max-width:100%}
+    .hero .hk{display:block;max-width:100%;font-size:.62rem;line-height:1.35;padding:6px 12px}
+    .hero .hh{font-size:clamp(1.5rem,6.5vw,1.95rem) !important;word-break:break-word}
+    .hero p{max-width:100%;font-size:.85rem}
+    .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+    .hero-cta .btn{min-width:0;width:100%;padding:10px 10px;font-size:.76rem;white-space:nowrap;justify-content:center}
+    .hero .hstats{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 6px;gap:4px}
+    .hero .hstats b{font-size:1.1rem}
+    .hero .hstats small{font-size:.56rem;letter-spacing:.05em}
+    .hero .pyr{width:100%;height:255px;overflow:hidden}
+    .hero .pc{width:155px;height:215px;border-radius:90px 90px 16px 16px}
+}
