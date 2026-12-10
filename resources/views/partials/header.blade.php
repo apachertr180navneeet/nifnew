@@ -43,7 +43,7 @@
                 <li><a class="{{ request()->routeIs('contact') ? 'on' : '' }}" href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
             <div class="nav-actions">
-                <a class="btn nav-cta" href="{{ route('contact') }}">Apply Now ↗</a>
+                <a class="btn nav-cta" href="{{ route('contact') }}">Apply Now</a>
                 <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
                     <span></span><span></span><span></span>
                 </button>
@@ -70,7 +70,7 @@
                 <li><a href="{{ route('gallery') }}">Gallery</a></li>
                 <li><a href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
-            <a class="btn mobile-cta" href="{{ route('contact') }}">Apply Now ↗</a>
+            <a class="btn mobile-cta" href="{{ route('contact') }}">Apply Now</a>
         </div>
     </div>
 </header>

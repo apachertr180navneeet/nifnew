@@ -92,7 +92,7 @@
                 <h2>Need Help Selecting the Right Course?</h2>
                 <p>Speak with our academic counsellors for personalised guidance on fees, EMI options, and 2027 admissions.</p>
             </div>
-            <a class="btn" href="{{ route('contact') }}">Book Counselling ↗</a>
+            <a class="btn" href="{{ route('contact') }}">Book Counselling</a>
         </div>
     </div>
 </section>

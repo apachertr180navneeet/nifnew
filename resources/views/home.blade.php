@@ -87,7 +87,7 @@
                 <div class="eyebrow">Explore Our</div>
                 <h2>Programmes</h2>
                 <p>Industry-relevant programmes in Fashion, Interior Design and Design Management.</p>
-                <a href="#programme-details" class="btn">Explore All Programmes ↗</a>
+                <a href="#programme-details" class="btn">Explore All Programmes</a>
             </div>
             <div class="programme-cards">
                 <article class="programme-card">
@@ -289,7 +289,7 @@
                     <span>Global<br>Exposure</span>
                 </div>
             </div>
-            <a class="btn mentor-meet" href="#mentor-portraits">Meet Our Mentors ↗</a>
+            <a class="btn mentor-meet" href="#mentor-portraits">Meet Our Mentors</a>
         </div>
         <div class="mentor-portraits" id="mentor-portraits">
             <figure class="mentor-portrait">
@@ -336,7 +336,6 @@
             <div class="gal-clip">
                 <div class="gal-track">
                     <figure class="gal-item" data-cat="fashion events"><img src="{{ asset('images/gallery/gallery-01.jpg') }}" alt="NIF Global student design showcase"></figure>
-                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/gallery-02.jpg') }}" alt="Lakme Fashion Week runway presentation at NIF Global"></figure>
                     <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-03.jpg') }}" alt="Traditional jewellery and saree styling showcase"></figure>
                     <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/gallery/gallery-04.jpg') }}" alt="NIF Global student designers and models"></figure>
                     <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/gallery-05.jpg') }}" alt="Fashion design presentation at NIF Global Ghatkopar"></figure>
@@ -344,14 +343,13 @@
                     <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-07.jpg') }}" alt="Couture gown display at NIF Global"></figure>
                     <figure class="gal-item" data-cat="campus"><img src="{{ asset('images/gallery/gallery-08.jpg') }}" alt="NIF Global fashion students group portrait"></figure>
                     <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-09.jpg') }}" alt="Handcrafted pearl and kundan bangle design"></figure>
-                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-10.jpg') }}" alt="Student jewellery design showcase"></figure>
                 </div>
                 <p class="gal-empty">Photos coming soon.</p>
             </div>
             <button class="gal-arr r" aria-label="Next">›</button>
         </div>
         <div class="gal-dots"></div>
-        <a href="{{ route('gallery') }}" class="gal-btn">View Full Gallery ↗</a>
+        <a href="{{ route('gallery') }}" class="gal-btn">View Full Gallery</a>
     </div>
 </section>
 
@@ -363,7 +361,7 @@
                 <h2>Latest Articles &amp; <em>Insights</em></h2>
                 <p>Explore design trends, career tips, admission guides and more from the world of Fashion, Interior and Design Management.</p>
             </div>
-            <a class="bl-all" href="{{ route('blogs') }}">View All Blogs ↗</a>
+            <a class="bl-all" href="{{ route('blogs') }}">View All Blogs</a>
         </div>
         <div class="bl-grid">
             <article class="bl-card">
@@ -494,7 +492,7 @@
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
                 <textarea name="message" rows="5" placeholder="Message"></textarea>
             </label>
-            <button type="submit" class="full">SUBMIT ENQUIRY <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+            <button type="submit" class="full">SUBMIT ENQUIRY</button>
         </form>
     </div>
     <svg class="cr-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">

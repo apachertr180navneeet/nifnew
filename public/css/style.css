@@ -6546,3 +6546,14 @@ main{overflow-x:clip}
     .logo-img{height:34px}
     .nav-cta{padding:6px 10px;font-size:.7rem}
 }
+
+/* Hide decorative eyebrow and heading lines */
+.eyebrow:after,
+.ab-eyebrow::after,
+.cr-eye span,
+.gal-eyebrow span,
+.bl-eb span,
+.wu-sec-head span,
+.gl-head-row span,
+.faq-head span,
+.fd-div span{display:none}
