@@ -149,7 +149,7 @@
         <div class="wu-faq-list">
             <details class="wu-fq" open>
                 <summary>What software and technical skills are taught in Interior Design?<span class="wu-fq-ic" aria-hidden="true"></span></summary>
-                <p>Students master architectural drafting, AutoCAD, 3ds Max, SketchUp, V-Ray rendering, lighting design, furniture detailing, and BOQ estimation alongside hands-on material workshops.</p>
+                <p>Students master architectural drafting, AutoCAD, 3ds Max, SketchUp, and V-Ray rendering alongside hands-on material workshops.</p>
             </details>
             <details class="wu-fq">
                 <summary>Are your Interior Design courses government-recognised?<span class="wu-fq-ic" aria-hidden="true"></span></summary>

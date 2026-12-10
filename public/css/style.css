@@ -1308,7 +1308,7 @@ footer li {
 
 .programme-cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px
 }
 
@@ -2221,6 +2221,7 @@ footer li {
     }
 
     .programme-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px
     }
 
@@ -6053,12 +6054,12 @@ header {
 .ab-cta svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ab-cta:hover{background:#4a0b17;transform:translateY(-2px)}
 .ab-frame{position:absolute;overflow:hidden;transform:skewX(-10deg);border-radius:24px;border:3px solid #d4af6e;box-shadow:0 20px 45px rgba(0,0,0,.35);background:#2a0a26}
-.ab-frame .ab-pic{position:absolute;inset:-2% -9%;transform:skewX(10deg);background-size:cover;background-position:center center;background-repeat:no-repeat}
-.ab-f-award{left:725px;top:48px;width:485px;height:305px;z-index:2}
+.ab-frame .ab-pic{position:absolute;inset:-2% -9%;transform:skewX(10deg);background-size:cover;background-position:center center;background-repeat:no-repeat;image-rendering:-webkit-optimize-contrast;backface-visibility:hidden}
+.ab-f-award{left:740px;top:54px;width:440px;height:275px;z-index:2}
 .ab-f-award .ab-pic{background-image:url("../images/about-award.jpg");background-position:center top;background-size:cover}
-.ab-f-gov{left:885px;top:290px;width:420px;height:225px;z-index:3;border-color:#fff;background:#faf3ed}
-.ab-f-gov .ab-pic{inset:0 -8%;background-image:url("../images/about-governor.jpg");background-position:center center;background-size:cover}
-.ab-caption{position:absolute;left:935px;top:494px;width:305px;height:56px;z-index:4;transform:skewX(-10deg);border-radius:14px;border:2px solid #d4af6e;background:linear-gradient(90deg,#7a1230,#5a0c25);display:flex;align-items:center;justify-content:center}
+.ab-f-gov{left:875px;top:290px;width:400px;height:212px;z-index:3;border-color:#fff;background:#faf3ed}
+.ab-f-gov .ab-pic{inset:0 -10%;background-image:url("../images/about-governor.jpg");background-position:center top;background-size:cover}
+.ab-caption{position:absolute;left:920px;top:484px;width:305px;height:56px;z-index:4;transform:skewX(-10deg);border-radius:14px;border:2px solid #d4af6e;background:linear-gradient(90deg,#7a1230,#5a0c25);display:flex;align-items:center;justify-content:center}
 .ab-caption span{transform:skewX(10deg);color:#fff;font-weight:500;font-size:15px;line-height:20px;text-align:center}
 .ab-img{position:absolute;background-size:contain;background-position:center;background-repeat:no-repeat;z-index:2;pointer-events:none}
 .ab-mannequin{left:1270px;top:56px;width:170px;height:280px;background-image:url("../images/contact-mannequin.png")}

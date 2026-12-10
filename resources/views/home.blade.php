@@ -129,6 +129,19 @@
                         </div>
                     </div>
                 </article>
+                <article class="programme-card">
+                    <img class="programme-photo" src="{{ asset('images/programmes/school-of-beauty.jpg') }}" alt="School of Beauty">
+                    <div class="programme-card-copy">
+                        <h3>
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3zM5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17zm14-1l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg></span>
+                            School of<br>Beauty
+                        </h3>
+                        <div class="programme-card-bottom">
+                            <p>Master makeup artistry, hair design and beauty management with hands-on studio training.</p>
+                            <a href="#programme-details" class="programme-arrow" aria-label="Explore School of Beauty"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
 
