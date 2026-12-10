@@ -147,6 +147,13 @@ header {
     padding: 18px 0 22px
 }
 
+.nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px
+}
+
 .nav {
     display: flex;
     align-items: center;
@@ -154,10 +161,10 @@ header {
     gap: 32px;
     width: max-content;
     max-width: 100%;
-    margin: 0 auto;
+    margin: 0;
     border: 1px solid #ffffff55;
     border-radius: 999px;
-    padding: 8px 10px 8px 28px;
+    padding: 8px 28px;
     backdrop-filter: blur(6px);
     color: #fff
 }
@@ -4230,8 +4237,12 @@ body {
 }
 
 @media(max-width:1100px) {
+    .nav-row {
+        gap: 12px
+    }
+
     .nav {
-        padding: 8px 12px 8px 20px
+        padding: 8px 20px
     }
 
     .nav ul {
@@ -4254,10 +4265,17 @@ body {
         background: linear-gradient(105deg, rgba(48, 4, 15, .88) 0%, rgba(92, 8, 31, .72) 45%, rgba(122, 14, 44, .55) 100%), url("../images/why-choose/silk-bg.jpg") center/cover no-repeat, #4a0b17
     }
 
-    .nav {
-        width: 100%;
+    .nav-row {
         justify-content: space-between;
         gap: 12px
+    }
+
+    .nav {
+        width: auto;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        backdrop-filter: none
     }
 
     .nav ul {
