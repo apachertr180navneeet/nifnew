@@ -274,6 +274,21 @@
 </section>
 </main>
 
+<footer class="lp-footer">
+    <div class="wrap lp-footer-inner">
+        <a class="lp-footer-logo" href="{{ route('home') }}" aria-label="NIF Global Ghatkopar">
+            <img src="{{ asset('images/nif-logo.jpg') }}" alt="NIF Global Mumbai Ghatkopar">
+        </a>
+        <nav class="lp-footer-links" aria-label="Legal">
+            <a href="{{ route('contact') }}">Privacy Policy</a>
+            <span aria-hidden="true">|</span>
+            <a href="{{ route('contact') }}">Disclaimer</a>
+            <span aria-hidden="true">|</span>
+            <a href="{{ route('contact') }}">Term of Use</a>
+        </nav>
+    </div>
+</footer>
+
 <script src="{{ asset('js/main.js') }}?v={{ filemtime(public_path('js/main.js')) }}" defer></script>
 <script>
 (function(){
