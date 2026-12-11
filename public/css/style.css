@@ -7127,3 +7127,20 @@ body:has(.wu-hero) header.header-dark::after{
     pointer-events:none;
     z-index:2;
 }
+
+.fd-hero-strip--collage{
+    height:auto;
+    max-height:none;
+}
+.fd-hero-strip--collage img{
+    width:100%;
+    height:auto;
+    max-height:none;
+    object-fit:contain;
+    object-position:center center;
+}
+@media(max-width:760px){
+    .fd-hero-strip--collage{
+        height:auto;
+    }
+}
