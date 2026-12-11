@@ -5,16 +5,8 @@
 @section('header_class', 'header-dark')
 
 @section('content')
-<section class="fd-hero-strip" aria-label="Interior Design Studio">
-    <img src="{{ asset('images/programmes/interior-hero-wide.jpg') }}" alt="Interior design perspective sketch, material swatches, architectural ruler and brass dividers">
-    <svg class="fd-arc-bl" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0 C25 75 95 130 240 150 L0 150 Z" fill="#8e0d2b"/>
-        <path d="M0 34 C22 94 78 134 195 150 L0 150 Z" fill="#59081d"/>
-    </svg>
-    <svg class="fd-arc-tr" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M240 150 C215 75 145 20 0 0 L240 0 Z" fill="#8e0d2b"/>
-        <path d="M240 116 C218 56 162 16 45 0 L240 0 Z" fill="#59081d"/>
-    </svg>
+<section class="fd-hero-strip fd-hero-strip--collage" aria-label="Interior Design Studio">
+    <img src="{{ asset('images/programmes/interior-hero-collage.jpg') }}?v={{ filemtime(public_path('images/programmes/interior-hero-collage.jpg')) }}" alt="Interior design student models and studio showcase collage at NIF Global Ghatkopar">
 </section>
 
 <section class="fd-main">

@@ -10811,7 +10811,7 @@ section.fd-hero-strip.fd-hero-strip--collage {
     max-width: none;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center center;
     display: block;
     border-radius: 0;
     box-shadow: none;
