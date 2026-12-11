@@ -6649,6 +6649,8 @@ main{overflow-x:clip}
 /* Hide decorative eyebrow and heading lines */
 .eyebrow:after,
 .ab-eyebrow::after,
+.wc-eyebrow::after,
+.lp-campus-copy .lp-sec-tag::after,
 .cr-eye span,
 .gal-eyebrow span,
 .bl-eb span,
