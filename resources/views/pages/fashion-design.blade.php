@@ -6,7 +6,7 @@
 
 @section('content')
 <section class="fd-hero-strip fd-hero-strip--collage" aria-label="Fashion Design Studio">
-    <img src="{{ asset('images/programmes/fashion-hero-collage.jpg') }}" alt="Fashion design student garments and showcase collage at NIF Global Ghatkopar">
+    <img src="{{ asset('images/programmes/fashion-hero-collage.jpg') }}?v={{ filemtime(public_path('images/programmes/fashion-hero-collage.jpg')) }}" alt="Fashion design student garments and showcase collage at NIF Global Ghatkopar">
 </section>
 
 <section class="fd-main">
