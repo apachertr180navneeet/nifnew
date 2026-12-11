@@ -6652,13 +6652,16 @@ main{overflow-x:clip}
 .wc-eyebrow::after,
 .lp-campus-copy .lp-sec-tag::after,
 .programme-sidebar h3:after,
+.fbar p:before,
+.partners-head span,
+.faq-eb span,
 .cr-eye span,
 .gal-eyebrow span,
 .bl-eb span,
 .wu-sec-head span,
 .gl-head-row span,
 .faq-head span,
-.fd-div span{display:none}
+.fd-div span{display:none !important}
 
 /* Unified Typography Scale Across All Pages (Excluding Hero Sections) */
 main section:not(.hero):not(.abp-hero):not(.wu-hero):not(.page-hero) h2{
