@@ -20,7 +20,7 @@
             <ul>
                 <li><a class="{{ request()->routeIs('home') ? 'on' : '' }}" href="{{ route('home') }}">Home</a></li>
                 <li class="has-drop">
-                    <a class="{{ request()->routeIs('about','why-us','blogs') ? 'on' : '' }}" href="{{ route('about') }}">Who We Are ▾</a>
+                    <a class="{{ request()->routeIs('about','why-us','blogs') ? 'on' : '' }}" href="{{ route('about') }}">Who We Are <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
                     <ul class="drop-menu">
                         <li><a class="{{ request()->routeIs('about') ? 'on' : '' }}" href="{{ route('about') }}">About Us</a></li>
                         <li><a class="{{ request()->routeIs('why-us') ? 'on' : '' }}" href="{{ route('why-us') }}">Why Us</a></li>
@@ -28,7 +28,7 @@
                     </ul>
                 </li>
                 <li class="has-drop">
-                    <a class="{{ request()->routeIs('programmes*') ? 'on' : '' }}" href="{{ route('programmes') }}">Programs ▾</a>
+                    <a class="{{ request()->routeIs('programmes*') ? 'on' : '' }}" href="{{ route('programmes') }}">Programs <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
                     <ul class="drop-menu">
                         <li><a class="{{ request()->routeIs('programmes.fashion') ? 'on' : '' }}" href="{{ route('programmes.fashion') }}">Best Fashion Design Institute in Mumbai – NIF Global</a></li>
                         <li><a class="{{ request()->routeIs('programmes.interior') ? 'on' : '' }}" href="{{ route('programmes.interior') }}">Interior Design Institute in Mumbai – NIF Global</a></li>
@@ -43,7 +43,10 @@
                 <li><a class="{{ request()->routeIs('contact') ? 'on' : '' }}" href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
             <div class="nav-actions">
-                <a class="btn nav-cta" href="{{ route('contact') }}">Apply Now</a>
+                <a class="btn nav-cta" href="{{ route('contact') }}">
+                    <span>Apply Now</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
                 <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
                     <span></span><span></span><span></span>
                 </button>
