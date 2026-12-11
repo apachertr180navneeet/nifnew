@@ -248,28 +248,37 @@
     </div>
 </section>
 
-<section class="lp-campus">
-    <div class="wrap lp-campus-grid">
-        <div class="lp-campus-copy">
-            <span class="lp-sec-tag">LIFE AT NIF</span>
-            <h2>Experience<br>Our <em>Campus Life</em></h2>
-            <p>A vibrant campus where creativity, learning and industry come together.</p>
-            <a class="btn lp-outline-btn" href="{{ route('gallery') }}">View Gallery &rarr;</a>
-        </div>
-
-        <div class="lp-campus-collage">
-            <div class="lp-col-main">
-                <img src="{{ asset('images/why-choose/designer-desk.jpg') }}" alt="Students collaborating at NIF Global Ghatkopar design studio">
-            </div>
-            <div class="lp-col-side">
-                <div class="lp-col-tile">
-                    <img src="{{ asset('images/about-page/runway-hero.jpg') }}" alt="NIF Global Fashion Runway Showcase">
+<section id="gallery" class="gal-ref">
+    <img class="gal-tr" src="{{ asset('images/nif-img-18.jpg') }}" alt="" aria-hidden="true">
+    <img class="gal-bl" src="{{ asset('images/nif-img-19.jpg') }}" alt="" aria-hidden="true">
+    <div class="wrap">
+        <div class="gal-eyebrow"><span></span>GALLERY<span></span></div>
+        <h2 class="gal-title">A Glimpse Into <em>Campus Life</em></h2>
+        <p class="gal-sub">Experiential learning, creative exploration and vibrant student life—<br>see what makes NIF Global, Ghatkopar a hub for design talent.</p>
+        <div class="gal-view">
+            <button class="gal-arr l" aria-label="Previous">‹</button>
+            <div class="gal-clip">
+                <div class="gal-track">
+                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/gallery/gallery-04.jpg') }}" alt="NIF Global student designers and models"></figure>
+                    <figure class="gal-item" data-cat="campus"><img src="{{ asset('images/gallery/gallery-08.jpg') }}" alt="NIF Global fashion students group portrait"></figure>
+                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/gallery/fashion-12.jpg') }}" alt="Student Editorial Group Shoot – NIF Global"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/fashion-01.jpg') }}" alt="Fashion Portfolio Shoot – NIF Global Ghatkopar"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/fashion-02.jpg') }}" alt="Fashion Portfolio Shoot – NIF Global Ghatkopar"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/fashion-03.jpg') }}" alt="Fashion Portfolio Shoot – NIF Global Ghatkopar"></figure>
+                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/fashion-04.jpg') }}" alt="Fashion Portfolio Shoot – NIF Global Ghatkopar"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/workshop-02.jpg') }}" alt="Student Presenting Workshop Creation – NIF Global"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/workshop-04.jpg') }}" alt="Interior Design Students Workshop – NIF Global"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/workshop-05.jpg') }}" alt="Faculty and Students Workshop Display – NIF Global"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/event-07.jpg') }}" alt="Students at Festive Event – NIF Global"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/achievement-01.jpg') }}" alt="Student Achievement at NIF Global Ghatkopar"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/achievement-02.jpg') }}" alt="Student Achievement at NIF Global Ghatkopar"></figure>
+                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/achievement-03.jpg') }}" alt="Student Achievement at NIF Global Ghatkopar"></figure>
                 </div>
-                <div class="lp-col-tile">
-                    <img src="{{ asset('images/why-choose/wu-campus-reception.jpg') }}" alt="NIF Global Ghatkopar Campus">
-                </div>
+                <p class="gal-empty">Photos coming soon.</p>
             </div>
+            <button class="gal-arr r" aria-label="Next">›</button>
         </div>
+        <div class="gal-dots"></div>
     </div>
 </section>
 </main>
