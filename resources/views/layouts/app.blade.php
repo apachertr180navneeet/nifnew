@@ -30,6 +30,10 @@
 
     @include('partials.footer')
 
+    @unless(request()->routeIs('contact'))
+        @include('partials.admission-popup')
+    @endunless
+
     <script src="{{ asset('js/main.js') }}?v={{ filemtime(public_path('js/main.js')) }}" defer></script>
     @stack('scripts')
 </body>

@@ -227,3 +227,29 @@ document.querySelectorAll('.fq,.wu-fq').forEach(function(d){d.addEventListener('
         });
     });
 })();
+
+(function(){
+    var popup=document.getElementById('admissionPopup');
+    if(!popup)return;
+    function openPopup(){
+        popup.classList.add('is-open');
+        popup.setAttribute('aria-hidden','false');
+        document.body.classList.add('popup-open');
+    }
+    function closePopup(){
+        popup.classList.remove('is-open');
+        popup.setAttribute('aria-hidden','true');
+        document.body.classList.remove('popup-open');
+    }
+    popup.querySelectorAll('[data-popup-close]').forEach(function(el){
+        el.addEventListener('click',closePopup);
+    });
+    document.addEventListener('keydown',function(e){
+        if(e.key==='Escape'&&popup.classList.contains('is-open')){
+            closePopup();
+        }
+    });
+    var delay=1050;
+    if(document.readyState==='complete'){setTimeout(openPopup,delay);}
+    else{window.addEventListener('load',function(){setTimeout(openPopup,delay);});}
+})();
