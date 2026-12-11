@@ -231,10 +231,15 @@ document.querySelectorAll('.fq,.wu-fq').forEach(function(d){d.addEventListener('
 (function(){
     var popup=document.getElementById('admissionPopup');
     if(!popup)return;
+    var key='nif_admission_popup_shown';
+    try{
+        if(sessionStorage.getItem(key)==='1')return;
+    }catch(e){}
     function openPopup(){
         popup.classList.add('is-open');
         popup.setAttribute('aria-hidden','false');
         document.body.classList.add('popup-open');
+        try{sessionStorage.setItem(key,'1');}catch(e){}
     }
     function closePopup(){
         popup.classList.remove('is-open');
