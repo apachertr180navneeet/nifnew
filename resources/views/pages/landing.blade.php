@@ -6,8 +6,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Admissions Open | NIF Global Ghatkopar – Fashion &amp; Interior Design Institute in Mumbai</title>
     <meta name="description" content="Build a creative career in Fashion Design, Interior Design, Beauty &amp; Design Management at NIF Global Ghatkopar, Mumbai. Enquire now for 2027 admissions.">
-    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v={{ filemtime(public_path('images/favicon.png')) }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
+    @php
+        $siteFavicon = $siteSettings['site_favicon'] ?? 'images/favicon.png';
+        $siteFaviconFull = public_path($siteFavicon);
+        $siteFaviconVer = file_exists($siteFaviconFull) ? '?v=' . filemtime($siteFaviconFull) : '';
+    @endphp
+    <link rel="icon" type="image/png" href="{{ asset($siteFavicon) }}{{ $siteFaviconVer }}">
+    <link rel="apple-touch-icon" href="{{ asset($siteFavicon) }}{{ $siteFaviconVer }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +23,7 @@
 <header class="lp-header">
     <div class="wrap lp-header-inner">
         <a class="lp-logo" href="{{ route('home') }}" aria-label="NIF Global Ghatkopar">
-            <img src="{{ asset('images/nif-logo.jpg') }}" alt="NIF Global Mumbai Ghatkopar">
+            <img src="{{ asset($siteSettings['site_logo'] ?? 'images/nif-logo.jpg') }}" alt="NIF Global Mumbai Ghatkopar">
         </a>
         <a class="lp-call" href="tel:+918433777788">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>

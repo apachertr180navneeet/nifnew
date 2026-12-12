@@ -21,7 +21,7 @@
 
 <div class="adm-tabs" id="settingsTabs" role="tablist">
     <button type="button" class="adm-tab-btn {{ $activeTab === 'general' ? 'is-active' : '' }}" data-tab="general" role="tab" aria-selected="{{ $activeTab === 'general' ? 'true' : 'false' }}">
-        Stats &amp; Home SEO
+        Branding, Stats &amp; Home SEO
     </button>
     <button type="button" class="adm-tab-btn {{ $activeTab === 'contact-details' ? 'is-active' : '' }}" data-tab="contact-details" role="tab" aria-selected="{{ $activeTab === 'contact-details' ? 'true' : 'false' }}">
         Contact Details
@@ -31,12 +31,38 @@
     </button>
 </div>
 
-<form method="POST" action="{{ route('admin.settings.update') }}" class="adm-form">
+<form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data" class="adm-form">
     @csrf
     @method('PUT')
     <input type="hidden" name="active_tab" id="settingsActiveTabInput" value="{{ $activeTab }}">
 
     <div class="adm-tab-pane {{ $activeTab === 'general' ? 'is-active' : '' }}" id="tab-general">
+        <div class="adm-panel">
+            <div class="adm-panel-head">
+                <div>
+                    <h3>Website Logo &amp; Favicon</h3>
+                    <p>Header, Footer, Landing page aur Browser tab par dikhne wala Logo aur Favicon yahan se update karein.</p>
+                </div>
+            </div>
+
+            <div class="adm-form-grid">
+                <div class="adm-field">
+                    <label for="site_logo_file">Website Logo</label>
+                    <div class="adm-preview-box" style="margin-bottom: 10px; max-width: 240px;">
+                        <img src="{{ asset($settings['site_logo'] ?? 'images/nif-logo.jpg') }}" alt="Current Site Logo" style="height: 64px; width: auto; object-fit: contain;">
+                    </div>
+                    <input id="site_logo_file" type="file" name="site_logo_file" accept="image/*">
+                </div>
+                <div class="adm-field">
+                    <label for="site_favicon_file">Favicon Icon</label>
+                    <div class="adm-preview-box" style="margin-bottom: 10px; max-width: 140px;">
+                        <img src="{{ asset($settings['site_favicon'] ?? 'images/favicon.png') }}" alt="Current Favicon" style="height: 48px; width: 48px; object-fit: contain;">
+                    </div>
+                    <input id="site_favicon_file" type="file" name="site_favicon_file" accept=".png,.jpg,.jpeg,.webp,.ico,.svg,image/*">
+                </div>
+            </div>
+        </div>
+
         <div class="adm-panel">
             <div class="adm-panel-head">
                 <div>

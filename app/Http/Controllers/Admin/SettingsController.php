@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -52,6 +54,9 @@ class SettingsController extends Controller
             'home_meta_description' => ['required', 'string', 'max:500'],
             'home_meta_keywords' => ['nullable', 'string', 'max:500'],
 
+            'site_logo_file' => ['nullable', 'image', 'max:4096'],
+            'site_favicon_file' => ['nullable', 'mimes:png,jpg,jpeg,webp,ico,svg', 'max:2048'],
+
             'contact_address' => ['sometimes', 'required', 'string', 'max:1000'],
             'contact_phone_1' => ['sometimes', 'required', 'string', 'max:40'],
             'contact_phone_2' => ['nullable', 'string', 'max:40'],
@@ -68,6 +73,24 @@ class SettingsController extends Controller
             'contact_subtitle' => ['sometimes', 'required', 'string', 'max:500'],
         ]);
 
+        unset($data['site_logo_file'], $data['site_favicon_file']);
+
+        $current = SiteSetting::allAsArray();
+        if ($request->hasFile('site_logo_file')) {
+            $data['site_logo'] = $this->storeUploadedBranding(
+                $request->file('site_logo_file'),
+                $current['site_logo'] ?? null,
+                'logo'
+            );
+        }
+        if ($request->hasFile('site_favicon_file')) {
+            $data['site_favicon'] = $this->storeUploadedBranding(
+                $request->file('site_favicon_file'),
+                $current['site_favicon'] ?? null,
+                'favicon'
+            );
+        }
+
         SiteSetting::setMany($data);
 
         $redirectParams = $request->filled('active_tab')
@@ -77,5 +100,26 @@ class SettingsController extends Controller
         return redirect()
             ->route('admin.settings.edit', $redirectParams)
             ->with('status', 'Site settings updated successfully.');
+    }
+
+    private function storeUploadedBranding(UploadedFile $file, ?string $oldPath, string $prefix): string
+    {
+        $dir = public_path('uploads/settings');
+        if (! File::isDirectory($dir)) {
+            File::makeDirectory($dir, 0755, true);
+        }
+
+        if ($oldPath && Str::startsWith($oldPath, 'uploads/settings/')) {
+            $oldFull = public_path($oldPath);
+            if (File::exists($oldFull)) {
+                File::delete($oldFull);
+            }
+        }
+
+        $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
+        $filename = 'site-'.$prefix.'-'.time().'-'.Str::random(5).'.'.$ext;
+        $file->move($dir, $filename);
+
+        return 'uploads/settings/'.$filename;
     }
 }

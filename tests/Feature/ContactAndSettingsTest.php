@@ -3,8 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Enquiry;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 class ContactAndSettingsTest extends TestCase
@@ -109,5 +112,47 @@ class ContactAndSettingsTest extends TestCase
         $contactPage->assertSee('admissions@nifghatkopar.com', false);
         $contactPage->assertSee('+91 9999-8888-77', false);
         $contactPage->assertSee('New Campus Address, Ghatkopar West, Mumbai 400086', false);
+    }
+
+    public function test_admin_can_upload_dynamic_logo_and_favicon_in_settings(): void
+    {
+        $admin = $this->adminUser();
+
+        $response = $this->actingAs($admin)->put('/admin/settings', [
+            'stat1_value' => '970+',
+            'stat1_label' => 'Students',
+            'stat2_value' => '94%',
+            'stat2_label' => 'Placement',
+            'stat3_value' => '97%',
+            'stat3_label' => 'Satisfaction',
+            'home_meta_title' => 'NIF Global Ghatkopar Home',
+            'home_meta_description' => 'Home SEO description.',
+            'site_logo_file' => UploadedFile::fake()->image('brand-logo.png', 300, 100),
+            'site_favicon_file' => UploadedFile::fake()->image('brand-favicon.png', 64, 64),
+            'active_tab' => 'general',
+        ]);
+
+        $response->assertRedirect('/admin/settings?tab=general');
+
+        $logoPath = SiteSetting::where('key', 'site_logo')->value('value');
+        $faviconPath = SiteSetting::where('key', 'site_favicon')->value('value');
+
+        $this->assertNotNull($logoPath);
+        $this->assertNotNull($faviconPath);
+        $this->assertTrue(File::exists(public_path($logoPath)));
+        $this->assertTrue(File::exists(public_path($faviconPath)));
+
+        $home = $this->get('/');
+        $home->assertOk();
+        $home->assertSee($logoPath, false);
+        $home->assertSee($faviconPath, false);
+
+        $landing = $this->get('/landing');
+        $landing->assertOk();
+        $landing->assertSee($logoPath, false);
+        $landing->assertSee($faviconPath, false);
+
+        File::delete(public_path($logoPath));
+        File::delete(public_path($faviconPath));
     }
 }

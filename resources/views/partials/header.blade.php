@@ -36,7 +36,7 @@
                 </li>
             </ul>
             <a class="logo" href="{{ route('home') }}">
-                <img class="logo-img" src="{{ asset('images/nif-logo.jpg') }}" alt="NIF Global Mumbai Ghatkopar">
+                <img class="logo-img" src="{{ asset($siteSettings['site_logo'] ?? 'images/nif-logo.jpg') }}" alt="NIF Global Mumbai Ghatkopar">
             </a>
             <ul>
                 <li><a class="{{ request()->routeIs('gallery') ? 'on' : '' }}" href="{{ route('gallery') }}">Gallery</a></li>

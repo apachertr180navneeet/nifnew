@@ -3,7 +3,7 @@
     <div class="nf-in">
         <div class="nf-brand">
             <a class="nf-logo" href="{{ route('home') }}">
-                <img class="nf-logo-img" src="{{ asset('images/nif-logo.jpg') }}" alt="NIF Global Mumbai Ghatkopar">
+                <img class="nf-logo-img" src="{{ asset($siteSettings['site_logo'] ?? 'images/nif-logo.jpg') }}" alt="NIF Global Mumbai Ghatkopar">
             </a>
             <i class="nf-bar"></i>
             <p>A premier design institute in Mumbai, Ghatkopar, empowering creative minds with industry-driven learning, expert mentorship and global exposure in Fashion, Interior and Design Management.</p>
