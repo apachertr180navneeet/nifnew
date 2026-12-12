@@ -9,7 +9,7 @@
     <div class="abp-hero-inner">
         <div class="abp-hero-copy">
             <div class="eyebrow">ABOUT US</div>
-            <h1>About<br>NIF Global<br><em>Ghatkopar</em></h1>
+            <h1>About <br>NIF Global <br><em>Ghatkopar</em></h1>
             <p class="abp-hero-sub">Premier Institute for Fashion &amp;<br>Interior Design in Mumbai</p>
             <p class="abp-hero-desc">At NIF Global Ghatkopar, we believe in shaping creative talent for the ever-evolving world of design. We offer industry-relevant education in Fashion Design, Interior Design and Design Management, combining creativity, practical learning and global exposure to build successful careers.</p>
             <a class="abp-btn" href="{{ route('programmes') }}">
