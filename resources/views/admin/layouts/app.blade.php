@@ -31,12 +31,6 @@
             <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">
                 <span>Site Settings</span>
             </a>
-            <span class="adm-nav-soon">Enquiries <small>Soon</small></span>
-            <span class="adm-nav-soon">Programmes <small>Soon</small></span>
-            <span class="adm-nav-soon">Mentors <small>Soon</small></span>
-            <span class="adm-nav-soon">Gallery <small>Soon</small></span>
-            <span class="adm-nav-soon">Blogs <small>Soon</small></span>
-            <span class="adm-nav-soon">FAQs <small>Soon</small></span>
         </nav>
     </aside>
 

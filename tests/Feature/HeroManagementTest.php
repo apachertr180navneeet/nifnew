@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\HeroSection;
 use App\Models\HeroSlide;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -12,7 +13,7 @@ class HeroManagementTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_home_page_displays_dynamic_hero_content_and_slides(): void
+    public function test_home_page_displays_dynamic_hero_content_settings_and_slides(): void
     {
         HeroSection::create([
             'eyebrow' => 'Dynamic Eyebrow',
@@ -22,6 +23,15 @@ class HeroManagementTest extends TestCase
             'primary_cta_url' => '#contact',
             'secondary_cta_text' => 'View Courses',
             'secondary_cta_url' => '#programmes',
+            'stat1_value' => '970+',
+            'stat1_label' => 'Students',
+            'stat2_value' => '94%',
+            'stat2_label' => 'Placement',
+            'stat3_value' => '97%',
+            'stat3_label' => 'Satisfaction',
+        ]);
+
+        SiteSetting::setMany([
             'stat1_value' => '1200+',
             'stat1_label' => 'Graduates',
             'stat2_value' => '98%',
@@ -45,7 +55,7 @@ class HeroManagementTest extends TestCase
             ->assertSee('Test Mentor');
     }
 
-    public function test_admin_can_update_hero_content_and_manage_slides(): void
+    public function test_admin_can_update_hero_content_settings_and_manage_slides(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);
 
@@ -58,6 +68,13 @@ class HeroManagementTest extends TestCase
                 'primary_cta_url' => '/contact',
                 'secondary_cta_text' => 'Courses',
                 'secondary_cta_url' => '/programmes',
+            ])
+            ->assertRedirect(route('admin.hero.edit'));
+
+        $this->assertDatabaseHas('hero_sections', ['heading' => 'Updated Heading']);
+
+        $this->actingAs($admin)
+            ->put(route('admin.settings.update'), [
                 'stat1_value' => '1000+',
                 'stat1_label' => 'Students',
                 'stat2_value' => '95%',
@@ -65,9 +82,9 @@ class HeroManagementTest extends TestCase
                 'stat3_value' => '98%',
                 'stat3_label' => 'Satisfaction',
             ])
-            ->assertRedirect(route('admin.hero.edit'));
+            ->assertRedirect(route('admin.settings.edit'));
 
-        $this->assertDatabaseHas('hero_sections', ['heading' => 'Updated Heading']);
+        $this->assertDatabaseHas('site_settings', ['key' => 'stat1_value', 'value' => '1000+']);
 
         $slide = HeroSlide::create([
             'name' => 'Old Name',

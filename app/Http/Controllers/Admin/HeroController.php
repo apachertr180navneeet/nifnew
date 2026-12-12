@@ -31,19 +31,20 @@ class HeroController extends Controller
             'primary_cta_url' => ['required', 'string', 'max:255'],
             'secondary_cta_text' => ['required', 'string', 'max:100'],
             'secondary_cta_url' => ['required', 'string', 'max:255'],
-            'stat1_value' => ['required', 'string', 'max:40'],
-            'stat1_label' => ['required', 'string', 'max:60'],
-            'stat2_value' => ['required', 'string', 'max:40'],
-            'stat2_label' => ['required', 'string', 'max:60'],
-            'stat3_value' => ['required', 'string', 'max:40'],
-            'stat3_label' => ['required', 'string', 'max:60'],
         ]);
 
         $hero = HeroSection::first();
         if ($hero) {
             $hero->update($data);
         } else {
-            HeroSection::create($data);
+            HeroSection::create($data + [
+                'stat1_value' => '970+',
+                'stat1_label' => 'Students',
+                'stat2_value' => '94%',
+                'stat2_label' => 'Placement',
+                'stat3_value' => '97%',
+                'stat3_label' => 'Satisfaction',
+            ]);
         }
 
         return redirect()->route('admin.hero.edit')->with('status', 'Hero section content updated successfully.');

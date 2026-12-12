@@ -11,8 +11,8 @@
 <div class="adm-panel">
     <div class="adm-panel-head">
         <div>
-            <h3>Hero Content, CTAs &amp; Stats</h3>
-            <p>Home page ke top hero banner ka text, buttons aur 3 stats yahan se update karein.</p>
+            <h3>Hero Content &amp; CTAs</h3>
+            <p>Home page ke top hero banner ka text aur buttons yahan se update karein. Stats <a href="{{ route('admin.settings.edit') }}" style="color: var(--adm-red); font-weight: 600;">Site Settings</a> se manage hote hain.</p>
         </div>
     </div>
 
@@ -54,33 +54,6 @@
             <div class="adm-field">
                 <label for="secondary_cta_url">Secondary Button URL</label>
                 <input id="secondary_cta_url" type="text" name="secondary_cta_url" value="{{ old('secondary_cta_url', $hero?->secondary_cta_url) }}" required>
-            </div>
-        </div>
-
-        <div class="adm-stats-inputs">
-            <div class="adm-field">
-                <label for="stat1_value">Stat 1 Value</label>
-                <input id="stat1_value" type="text" name="stat1_value" value="{{ old('stat1_value', $hero?->stat1_value) }}" required>
-            </div>
-            <div class="adm-field">
-                <label for="stat1_label">Stat 1 Label</label>
-                <input id="stat1_label" type="text" name="stat1_label" value="{{ old('stat1_label', $hero?->stat1_label) }}" required>
-            </div>
-            <div class="adm-field">
-                <label for="stat2_value">Stat 2 Value</label>
-                <input id="stat2_value" type="text" name="stat2_value" value="{{ old('stat2_value', $hero?->stat2_value) }}" required>
-            </div>
-            <div class="adm-field">
-                <label for="stat2_label">Stat 2 Label</label>
-                <input id="stat2_label" type="text" name="stat2_label" value="{{ old('stat2_label', $hero?->stat2_label) }}" required>
-            </div>
-            <div class="adm-field">
-                <label for="stat3_value">Stat 3 Value</label>
-                <input id="stat3_value" type="text" name="stat3_value" value="{{ old('stat3_value', $hero?->stat3_value) }}" required>
-            </div>
-            <div class="adm-field">
-                <label for="stat3_label">Stat 3 Label</label>
-                <input id="stat3_label" type="text" name="stat3_label" value="{{ old('stat3_label', $hero?->stat3_label) }}" required>
             </div>
         </div>
 

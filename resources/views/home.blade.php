@@ -16,15 +16,15 @@
             <div class="hstats">
                 <div>
                     <span class="hstats-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v7"/></svg></span>
-                    <b>{{ $hero?->stat1_value ?? '970+' }}</b><small>{{ $hero?->stat1_label ?? 'Students' }}</small>
+                    <b>{{ $siteSettings['stat1_value'] ?? '970+' }}</b><small>{{ $siteSettings['stat1_label'] ?? 'Students' }}</small>
                 </div>
                 <div>
                     <span class="hstats-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
-                    <b>{{ $hero?->stat2_value ?? '94%' }}</b><small>{{ $hero?->stat2_label ?? 'Placement' }}</small>
+                    <b>{{ $siteSettings['stat2_value'] ?? '94%' }}</b><small>{{ $siteSettings['stat2_label'] ?? 'Placement' }}</small>
                 </div>
                 <div>
                     <span class="hstats-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                    <b>{{ $hero?->stat3_value ?? '97%' }}</b><small>{{ $hero?->stat3_label ?? 'Satisfaction' }}</small>
+                    <b>{{ $siteSettings['stat3_value'] ?? '97%' }}</b><small>{{ $siteSettings['stat3_label'] ?? 'Satisfaction' }}</small>
                 </div>
             </div>
         </div>
