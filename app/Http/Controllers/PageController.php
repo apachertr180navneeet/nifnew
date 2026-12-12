@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AboutContent;
+use App\Models\AboutDirector;
 use App\Models\HeroSection;
 use App\Models\HeroSlide;
 use Illuminate\View\View;
@@ -11,6 +13,7 @@ class PageController extends Controller
     public function home(): View
     {
         $hero = HeroSection::first();
+        $about = AboutContent::first();
         $heroSlides = HeroSlide::where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -22,12 +25,18 @@ class PageController extends Controller
             ])
             ->values();
 
-        return view('home', compact('hero', 'heroSlides'));
+        return view('home', compact('hero', 'about', 'heroSlides'));
     }
 
     public function about(): View
     {
-        return view('pages.about');
+        $about = AboutContent::first();
+        $directors = AboutDirector::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return view('pages.about', compact('about', 'directors'));
     }
 
     public function programmes(): View

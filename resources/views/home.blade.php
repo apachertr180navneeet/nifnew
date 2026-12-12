@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'NIF Global Ghatkopar – Fashion & Interior Design Institute in Mumbai')
+@section('title', $siteSettings['home_meta_title'] ?? 'NIF Global Ghatkopar – Fashion & Interior Design Institute in Mumbai')
+@section('meta_description', $siteSettings['home_meta_description'] ?? 'NIF Global Ghatkopar – Premier Fashion Design, Interior Design, and Design & Retail Management Institute in Mumbai.')
+@if(!empty($siteSettings['home_meta_keywords']))
+    @section('meta_keywords', $siteSettings['home_meta_keywords'])
+@endif
 
 @section('content')
 <section class="hero">
@@ -38,39 +42,39 @@
 <section id="about" class="about-stage-sec">
     <div class="ab-wrap" id="abWrap">
         <div class="ab-stage" id="abStage">
-            <div class="ab-frame ab-f-award"><div class="ab-pic" role="img" aria-label="Award ceremony at NIF"></div></div>
-            <div class="ab-frame ab-f-gov"><div class="ab-pic" role="img" aria-label="With the Governor of Maharashtra"></div></div>
-            <div class="ab-caption"><span>With Shri. Bhagat Singh Koshiyari<br>(Governor of Maharashtra)</span></div>
+            <div class="ab-frame ab-f-award"><div class="ab-pic" role="img" aria-label="Award ceremony at NIF" style="background-image: url('{{ asset($about?->home_award_image ?? 'images/about-award.jpg') }}')"></div></div>
+            <div class="ab-frame ab-f-gov"><div class="ab-pic" role="img" aria-label="With the Governor of Maharashtra" style="background-image: url('{{ asset($about?->home_gov_image ?? 'images/about-governor.jpg') }}')"></div></div>
+            <div class="ab-caption"><span>{{ $about?->home_caption ?? 'With Shri. Bhagat Singh Koshiyari (Governor of Maharashtra)' }}</span></div>
 
-            <div class="ab-eyebrow">ABOUT NIF GLOBAL, <b>MUMBAI GHATKOPAR</b></div>
-            <h2 class="ab-title">Best Fashion &amp;<br>Interior Design Institute<br><em>in Mumbai</em></h2>
-            <p class="ab-lead">A premier design institute in Mumbai, Ghatkopar, empowering creative minds with industry-driven learning, expert mentorship and global exposure in Fashion and Interior Design.</p>
+            <div class="ab-eyebrow">{{ $about?->home_eyebrow ?? 'ABOUT NIF GLOBAL, MUMBAI GHATKOPAR' }}</div>
+            <h2 class="ab-title">{{ $about?->home_title ?? 'Best Fashion & Interior Design Institute in Mumbai' }}</h2>
+            <p class="ab-lead">{{ $about?->home_lead ?? 'A premier design institute in Mumbai, Ghatkopar, empowering creative minds with industry-driven learning, expert mentorship and global exposure in Fashion and Interior Design.' }}</p>
 
             <div class="ab-items">
                 <div class="ab-item ab-i1">
                     <div class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
-                    <h3>Industry-Driven Curriculum</h3>
-                    <p>Learn by doing with real-world projects</p>
+                    <h3>{{ $about?->home_item1_title ?? 'Industry-Driven Curriculum' }}</h3>
+                    <p>{{ $about?->home_item1_desc ?? 'Learn by doing with real-world projects' }}</p>
                 </div>
                 <div class="ab-item ab-i2">
                     <div class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6.5 20v-1.5a5.5 5.5 0 0111 0V20M1.5 18c0-2 1.5-3.5 3.5-3.5M22.5 18c0-2-1.5-3.5-3.5-3.5"/></svg></div>
-                    <h3>Expert Mentorship</h3>
-                    <p>Guidance from renowned industry leaders</p>
+                    <h3>{{ $about?->home_item2_title ?? 'Expert Mentorship' }}</h3>
+                    <p>{{ $about?->home_item2_desc ?? 'Guidance from renowned industry leaders' }}</p>
                 </div>
                 <div class="ab-item ab-i3">
                     <div class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18M5 7.5c4 2 10 2 14 0M5 16.5c4-2 10-2 14 0"/></svg></div>
-                    <h3>Global Exposure</h3>
-                    <p>Showcases, workshops &amp; international platforms</p>
+                    <h3>{{ $about?->home_item3_title ?? 'Global Exposure' }}</h3>
+                    <p>{{ $about?->home_item3_desc ?? 'Showcases, workshops & international platforms' }}</p>
                 </div>
                 <div class="ab-item ab-i4">
                     <div class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3v15M8 21V8l6-3v16M14 21V11h6v10M2 21h20M10 11h2M10 14h2M10 17h2M16 14h2M16 17h2"/></svg></div>
-                    <h3>Modern Design Infrastructure</h3>
-                    <p>Well-equipped studios and creative spaces</p>
+                    <h3>{{ $about?->home_item4_title ?? 'Modern Design Infrastructure' }}</h3>
+                    <p>{{ $about?->home_item4_desc ?? 'Well-equipped studios and creative spaces' }}</p>
                 </div>
             </div>
 
             <a class="ab-cta" href="{{ route('about') }}">
-                Know More About Us
+                {{ $about?->home_cta_text ?? 'Know More About Us' }}
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg>
             </a>
         </div>

@@ -20,6 +20,12 @@ class DashboardController extends Controller
                 'url' => route('admin.hero.edit'),
             ],
             [
+                'title' => 'About Page & Home About',
+                'description' => 'Home About section, About page content, Directors, SEO & URL slug manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.about.edit'),
+            ],
+            [
                 'title' => 'Site Settings',
                 'description' => 'Global stats (Students, Placement, Satisfaction) jo multiple pages par show hote hain.',
                 'status' => 'Active',

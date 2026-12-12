@@ -8,17 +8,17 @@
     <div class="adm-alert adm-alert-error">{{ $errors->first() }}</div>
 @endif
 
-<div class="adm-panel">
-    <div class="adm-panel-head">
-        <div>
-            <h3>Key Institute Stats (Global)</h3>
-            <p>Ye stats multiple pages par reuse ho sakte hain (Home, About, Why Us, Landing).</p>
-        </div>
-    </div>
+<form method="POST" action="{{ route('admin.settings.update') }}" class="adm-form">
+    @csrf
+    @method('PUT')
 
-    <form method="POST" action="{{ route('admin.settings.update') }}" class="adm-form">
-        @csrf
-        @method('PUT')
+    <div class="adm-panel">
+        <div class="adm-panel-head">
+            <div>
+                <h3>Key Institute Stats (Global)</h3>
+                <p>Ye stats multiple pages par reuse ho sakte hain (Home, About, Why Us, Landing).</p>
+            </div>
+        </div>
 
         <div class="adm-stats-inputs">
             <div class="adm-field">
@@ -46,10 +46,36 @@
                 <input id="stat3_label" type="text" name="stat3_label" value="{{ old('stat3_label', $settings['stat3_label'] ?? 'Satisfaction') }}" required>
             </div>
         </div>
+    </div>
+
+    <div class="adm-panel">
+        <div class="adm-panel-head">
+            <div>
+                <h3>Home Page SEO</h3>
+                <p>Home page ka Meta Title, Meta Description aur Meta Keywords yahan se manage karein.</p>
+            </div>
+        </div>
+
+        <div class="adm-form-grid">
+            <div class="adm-field adm-col-2">
+                <label for="home_meta_title">Home Meta Title</label>
+                <input id="home_meta_title" type="text" name="home_meta_title" value="{{ old('home_meta_title', $settings['home_meta_title'] ?? 'NIF Global Ghatkopar – Fashion & Interior Design Institute in Mumbai') }}" required>
+            </div>
+
+            <div class="adm-field adm-col-2">
+                <label for="home_meta_description">Home Meta Description</label>
+                <textarea id="home_meta_description" name="home_meta_description" rows="2" required>{{ old('home_meta_description', $settings['home_meta_description'] ?? 'NIF Global Ghatkopar – Premier Fashion Design, Interior Design, and Design & Retail Management Institute in Mumbai.') }}</textarea>
+            </div>
+
+            <div class="adm-field adm-col-2">
+                <label for="home_meta_keywords">Home Meta Keywords</label>
+                <input id="home_meta_keywords" type="text" name="home_meta_keywords" value="{{ old('home_meta_keywords', $settings['home_meta_keywords'] ?? '') }}" placeholder="e.g. Fashion Design Mumbai, Interior Design Mumbai">
+            </div>
+        </div>
 
         <div class="adm-form-actions">
             <button type="submit" class="adm-btn">Save Settings</button>
         </div>
-    </form>
-</div>
+    </div>
+</form>
 @endsection

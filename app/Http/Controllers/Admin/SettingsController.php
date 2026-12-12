@@ -26,6 +26,9 @@ class SettingsController extends Controller
             'stat2_label' => ['required', 'string', 'max:60'],
             'stat3_value' => ['required', 'string', 'max:40'],
             'stat3_label' => ['required', 'string', 'max:60'],
+            'home_meta_title' => ['required', 'string', 'max:255'],
+            'home_meta_description' => ['required', 'string', 'max:500'],
+            'home_meta_keywords' => ['nullable', 'string', 'max:500'],
         ]);
 
         SiteSetting::setMany($data);

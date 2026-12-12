@@ -81,10 +81,19 @@ class HeroManagementTest extends TestCase
                 'stat2_label' => 'Placement',
                 'stat3_value' => '98%',
                 'stat3_label' => 'Satisfaction',
+                'home_meta_title' => 'Custom Home SEO Title',
+                'home_meta_description' => 'Custom Home SEO Description',
+                'home_meta_keywords' => 'fashion, interior, mumbai',
             ])
             ->assertRedirect(route('admin.settings.edit'));
 
         $this->assertDatabaseHas('site_settings', ['key' => 'stat1_value', 'value' => '1000+']);
+        $this->assertDatabaseHas('site_settings', ['key' => 'home_meta_title', 'value' => 'Custom Home SEO Title']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Custom Home SEO Title', false)
+            ->assertSee('Custom Home SEO Description', false);
 
         $slide = HeroSlide::create([
             'name' => 'Old Name',

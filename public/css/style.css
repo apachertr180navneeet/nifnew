@@ -6606,7 +6606,8 @@ header {
     font-size: 44px;
     line-height: 46px;
     color: #4a0b17;
-    white-space: nowrap;
+    max-width: 500px;
+    white-space: normal;
     z-index: 5
 }
 
