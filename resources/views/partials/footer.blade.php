@@ -1,6 +1,5 @@
 <footer class="nf">
     <div class="nf-arc"></div>
-    <img class="nf-silk" alt="" aria-hidden="true" src="{{ asset('images/nif-img-33.png') }}">
     <div class="nf-in">
         <div class="nf-brand">
             <a class="nf-logo" href="{{ route('home') }}">
@@ -15,11 +14,8 @@
             <ul class="nf-ql">
                 <li><a href="{{ route('home') }}">Home</a></li>
                 <li><a href="{{ route('about') }}">About Us</a></li>
-                <li><a href="{{ route('home') }}#mentors">Mentors</a></li>
                 <li><a href="{{ route('programmes') }}">Programmes</a></li>
-                <li><a href="{{ route('contact') }}">Admission</a></li>
                 <li><a href="{{ route('gallery') }}">Gallery</a></li>
-                <li><a href="{{ route('home') }}#faqs">FAQs</a></li>
                 <li><a href="{{ route('contact') }}">Get in Touch</a></li>
             </ul>
         </div>
