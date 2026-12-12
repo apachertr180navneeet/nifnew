@@ -11220,16 +11220,46 @@ section.fd-hero-strip.fd-hero-strip--collage {
         display: block;
     }
 
-    .abp-hero-copy {
-        order: 1;
-        text-align: center;
+    .abp-hero-inner {
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 14px;
+    }
+
+    .abp-hero-copy {
+        display: contents;
     }
 
     .abp-hero-copy .eyebrow {
+        order: 1;
         justify-content: center;
+        text-align: center;
+    }
+
+    .abp-hero-copy h1 {
+        order: 2;
+        text-align: center;
+    }
+
+    .abp-hero-copy .abp-hero-sub {
+        order: 3;
+        text-align: center;
+    }
+
+    .abp-hero-media {
+        order: 4;
+        width: 100%;
+    }
+
+    .abp-hero-copy .abp-hero-desc {
+        order: 5;
+        text-align: center;
+    }
+
+    .abp-hero-copy .abp-btn {
+        order: 6;
+        align-self: center;
     }
 
     .abp-journey-head,
@@ -11267,6 +11297,12 @@ section.fd-hero-strip.fd-hero-strip--collage {
 
     .abp-why-item {
         align-items: center;
+    }
+
+    .abp-why-items .abp-why-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 6px);
+        justify-self: center;
     }
 
     .wu-hero-copy {
@@ -11316,8 +11352,6 @@ section.fd-hero-strip.fd-hero-strip--collage {
         text-align: center;
     }
 
-    .abp-hero-media,
-    .wu-hero-media,
     .fd-banner-media {
         order: -1;
     }
@@ -11341,6 +11375,27 @@ section.fd-hero-strip.fd-hero-strip--collage {
     }
 
     .abp-mv-photo {
+        margin: 0 auto;
+    }
+
+    .wu-stats-title {
+        text-align: center;
+    }
+
+    .wu-stat-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+    }
+
+    .wu-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .wu-card svg {
         margin: 0 auto;
     }
 }
