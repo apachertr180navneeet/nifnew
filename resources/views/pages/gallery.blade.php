@@ -14,7 +14,8 @@
         </div>
     </div>
     <div class="wu-hero-media">
-        <img src="{{ asset('images/gallery/gallery-hero-collage.jpg') }}?v={{ filemtime(public_path('images/gallery/gallery-hero-collage.jpg')) }}" alt="NIF Global Ghatkopar campus life and student design collage">
+        @php($galleryCollagePath = public_path('images/gallery/gallery-hero-collage.png'))
+        <img src="{{ asset('images/gallery/gallery-hero-collage.png') }}{{ file_exists($galleryCollagePath) ? '?v=' . filemtime($galleryCollagePath) : '' }}" alt="NIF Global Ghatkopar campus life and student design collage">
     </div>
 </section>
 
