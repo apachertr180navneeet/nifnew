@@ -267,8 +267,8 @@
             <p>Be a part of the world of<br>design, fashion &amp; creativity</p>
             <span>NEW YORK<br>FASHION<br>WEEK</span>
             <span>LONDON<br>FASHION<br>WEEK</span>
-            <span class="th">DUBAI<br>FASHION<br>WEEK</span>
-            <span class="th">LAKMÉ<br>FASHION<br>WEEK</span>
+            <span>DUBAI<br>FASHION<br>WEEK</span>
+            <span>LAKMÉ<br>FASHION<br>WEEK</span>
         </div>
     </div>
 </div>
@@ -285,6 +285,7 @@
             <div class="partner-pill"><b>LST</b><small>London School of Trends</small></div>
             <div class="partner-pill"><b>NYFW</b><small>Global Showcase</small></div>
             <div class="partner-pill"><b>LFW</b><small>London Fashion Week</small></div>
+            <div class="partner-pill"><b>DFW</b><small>Dubai Fashion Week</small></div>
             <div class="partner-pill"><b>Lakmé</b><small>Fashion Week</small></div>
             <div class="partner-pill"><b>NIF Global</b><small>Academic Network</small></div>
         </div>
@@ -453,7 +454,7 @@
             </details>
             <details class="fq">
                 <summary><span class="fq-ic"></span>Where is NIF Global, Ghatkopar located?</summary>
-                <p>We are at Sanghvi Square, Ghatkopar West, Mumbai — 2 min walking distance from Ghatkopar West Metro Station.</p>
+                <p>We are at Sanghvi Square, Ghatkopar West, Mumbai — 2 min walking distance from Ghatkopar West Metro and local train station.</p>
             </details>
             <details class="fq">
                 <summary><span class="fq-ic"></span>Who can apply for design courses in Mumbai at NIF Global?</summary>

@@ -830,9 +830,11 @@ footer li {
 }
 
 .fbar span {
-    font-family: Impact, "Arial Narrow", sans-serif;
-    font-size: 1.6rem;
-    line-height: 1;
+    font-family: Outfit, sans-serif;
+    font-weight: 500;
+    letter-spacing: .04em;
+    font-size: 1.45rem;
+    line-height: 1.08;
     border-left: 1px solid #fff4;
     padding-left: 36px
 }
@@ -5989,7 +5991,7 @@ header {
 
 .partners-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 14px;
     align-items: stretch
 }
@@ -6033,6 +6035,12 @@ header {
     .partners-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr))
     }
+
+    .partners-grid .partner-pill:last-child:nth-child(3n+1) {
+        grid-column: 1 / -1;
+        width: calc(33.333% - 10px);
+        justify-self: center
+    }
 }
 
 @media(max-width:600px) {
@@ -6051,6 +6059,12 @@ header {
     .partners-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px
+    }
+
+    .partners-grid .partner-pill:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 5px);
+        justify-self: center
     }
 
     .partner-pill {

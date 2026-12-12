@@ -71,7 +71,7 @@
         <span class="lp-featured-label">As <em>Featured In</em></span>
         <div class="lp-featured-logos">
             <span>LAKMÉ<br><small>FASHION WEEK</small></span>
-            <span><strong>LONDON</strong><br><small>FASHION WEEK</small></span>
+            <span>LONDON<br><small>FASHION WEEK</small></span>
             <span>NEW YORK<br><small>FASHION WEEK</small></span>
             <span>DUBAI<br><small>FASHION WEEK</small></span>
             <span class="lp-vogue">VOGUE</span>
@@ -103,7 +103,7 @@
         </div>
         <div class="lp-hl-item">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            <span>2 Min Walk from Ghatkopar West Metro Station</span>
+            <span>2 Min Walk from Ghatkopar West Metro &amp; Local Train Station</span>
         </div>
         <div class="lp-hl-item">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>

@@ -3,7 +3,7 @@
     <div class="admission-popup-card">
         <button type="button" class="admission-popup-close" data-popup-close aria-label="Close admission popup">&times;</button>
         <div class="admission-popup-media">
-            <img src="{{ asset('images/admission-popup-2027.jpg') }}" alt="NIF Global Mumbai Ghatkopar – Admission Open 2027 Fashion and Interior Design Degree Programs">
+            <img src="{{ asset('images/admission-popup-2027.jpg') }}?v={{ filemtime(public_path('images/admission-popup-2027.jpg')) }}" alt="NIF Global Mumbai Ghatkopar – Admission Open 2027 Fashion and Interior Design Degree Programs">
         </div>
         <div class="admission-popup-actions">
             <a class="btn admission-popup-call" href="tel:+918433777788">

@@ -1,12 +1,12 @@
-const P={f:[["1 Year – Foundation Certificate","Class 10th or equivalent"],["1 Year – Advanced Certificate","Foundation Certificate in Fashion Design"],["1 Year – Specialization Certificate","Advanced Certificate in Fashion Design"],["1 Year – Super Specialization Certificate","Specialization Certificate in Fashion Design"],["1 Year – Post Graduate Certificate","Graduate"],["1 Year – Post Graduate Specialization Certificate","Post Graduation Certificate in Fashion Design"],["4 Years – B. Des","Class 12th or equivalent"],["3 Years – B. Voc","Class 12th or equivalent"],["2 Years – M. Voc","Graduate or equivalent"]]};
+const P={f:[["4 Year Super Specialization Program","Class 10th or equivalent"],["3 Year Specialization Program","Class 10th or equivalent"],["2 Year Advanced Program","Class 10th or equivalent"],["1 Year Foundation Program","Class 10th or equivalent"],["2 Year Post Graduate Program","Class 10th or equivalent"],["4 Years – B. Des","Class 10th or equivalent"],["3 Years – B. Voc","Class 10th or equivalent"],["2 Years – M. Voc","Class 10th or equivalent"]]};
 P.i=P.f.map(([a,b])=>[a,b.replace("Fashion","Interior")]);
 const tb=document.getElementById("tb"),tbCert=document.getElementById("tbCert"),tbDeg=document.getElementById("tbDeg");
 if(tb||tbCert||tbDeg){
 const rows=arr=>arr.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
 const show=k=>{
 if(tb)tb.innerHTML=rows(P[k]);
-if(tbCert)tbCert.innerHTML=rows(P[k].slice(0,6));
-if(tbDeg)tbDeg.innerHTML=rows(P[k].slice(6));
+if(tbCert)tbCert.innerHTML=rows(P[k].slice(0,5));
+if(tbDeg)tbDeg.innerHTML=rows(P[k].slice(5));
 };
 show("f");
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));show(t.dataset.t)});
