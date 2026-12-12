@@ -223,32 +223,32 @@
             <div class="wc-cards">
                 <article class="wc-card wc-c1">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>
-                    <h3>Hands-on<br>Learning</h3>
+                    <h3>Hands-on <br>Learning</h3>
                     <p>Real-world projects, live assignments and expert mentorship.</p>
                 </article>
                 <article class="wc-card wc-c2">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l5-3v16M9 21V10h8v11M3 21h18M12 13h2M12 16h2"/></svg>
-                    <h3>State-of-the-Art<br>Infrastructure</h3>
+                    <h3>State-of-the-Art <br>Infrastructure</h3>
                     <p>Modern design labs with latest tools and software for fashion, interior and beauty design.</p>
                 </article>
                 <article class="wc-card wc-c3">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>
-                    <h3>Career-Oriented<br>Focus</h3>
+                    <h3>Career-Oriented <br>Focus</h3>
                     <p>Resume-building, placement support and guidance for a successful career.</p>
                 </article>
                 <article class="wc-card wc-c4">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
-                    <h3>Global<br>Exposure</h3>
+                    <h3>Global <br>Exposure</h3>
                     <p>International industry visits, internships and networking opportunities.</p>
                 </article>
                 <article class="wc-card wc-c5">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7M3 11v4c0 1.4 2.7 2.5 6 2.5M15 12c3 0 6 1 6 2.5v4c0 1.4-2.7 2.5-6 2.5s-6-1.1-6-2.5v-4"/></svg>
-                    <h3>Flexible<br>Payment Options</h3>
+                    <h3>Flexible <br>Payment Options</h3>
                     <p>Easy EMI and 0% interest plans for hassle-free learning.</p>
                 </article>
                 <article class="wc-card wc-c6">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>
-                    <h3>Proven<br>Success Record</h3>
+                    <h3>Proven <br>Success Record</h3>
                     <p>Our alumni work with top design houses, leading architecture firms and renowned beauty brands.</p>
                 </article>
             </div>

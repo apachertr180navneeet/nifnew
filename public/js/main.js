@@ -258,3 +258,59 @@ document.querySelectorAll('.fq,.wu-fq').forEach(function(d){d.addEventListener('
     if(document.readyState==='complete'){setTimeout(openPopup,delay);}
     else{window.addEventListener('load',function(){setTimeout(openPopup,delay);});}
 })();
+
+(function(){
+    var mq=window.matchMedia('(max-width: 760px)');
+
+    function initMobileSlider(trackSelector,cardSelector,intervalMs){
+        var track=document.querySelector(trackSelector);
+        if(!track)return;
+        var cards=track.querySelectorAll(cardSelector);
+        if(cards.length<2)return;
+        var timer=null,resumeTimer=null,idx=0;
+
+        function goTo(i){
+            idx=(i+cards.length)%cards.length;
+            var left=cards[idx].offsetLeft-track.offsetLeft;
+            track.scrollTo({left:left,behavior:'smooth'});
+        }
+
+        function start(){
+            clearInterval(timer);
+            if(!mq.matches)return;
+            timer=setInterval(function(){goTo(idx+1);},intervalMs||3200);
+        }
+
+        function pause(){
+            clearInterval(timer);
+            clearTimeout(resumeTimer);
+        }
+
+        function scheduleResume(){
+            clearTimeout(resumeTimer);
+            resumeTimer=setTimeout(start,4000);
+        }
+
+        track.addEventListener('touchstart',pause,{passive:true});
+        track.addEventListener('touchend',scheduleResume,{passive:true});
+        track.addEventListener('pointerdown',pause,{passive:true});
+        track.addEventListener('pointerup',scheduleResume,{passive:true});
+        track.addEventListener('scroll',function(){
+            if(!mq.matches)return;
+            var sl=track.scrollLeft+track.offsetLeft;
+            var best=0,bestDist=Infinity;
+            for(var j=0;j<cards.length;j++){
+                var d=Math.abs(cards[j].offsetLeft-sl);
+                if(d<bestDist){bestDist=d;best=j;}
+            }
+            idx=best;
+        },{passive:true});
+
+        if(mq.addEventListener)mq.addEventListener('change',start);
+        else if(mq.addListener)mq.addListener(start);
+        start();
+    }
+
+    initMobileSlider('.wc-cards','.wc-card',3200);
+    initMobileSlider('.programme-cards','.programme-card',3400);
+})();

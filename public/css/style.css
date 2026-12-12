@@ -4529,6 +4529,14 @@ body {
         padding: 20px 0 32px
     }
 
+    .hero .grid {
+        gap: 20px
+    }
+
+    .hero .slider {
+        order: -1
+    }
+
     .hk {
         font-size: .66rem;
         margin-bottom: 8px !important
@@ -4821,6 +4829,10 @@ body {
         margin: 0 16px
     }
 
+    .mentors-reference .mentor-portraits {
+        order: -1
+    }
+
     .mentor-highlights {
         padding: 12px 0;
         margin-bottom: 16px
@@ -4949,10 +4961,17 @@ body {
         padding: 28px 0 0
     }
 
+    .faq-left {
+        display: flex;
+        flex-direction: column
+    }
+
     .faq-art {
+        order: -1;
         max-height: 200px;
         object-fit: contain;
-        margin-top: 10px
+        margin-top: 0;
+        margin-bottom: 12px
     }
 
     .faq-list {
@@ -6391,8 +6410,8 @@ header {
         height: 190px;
         border-radius: 18px;
         border: 2px solid var(--gold);
-        order: 6;
-        margin-top: 4px;
+        order: -1;
+        margin-top: 0;
         box-shadow: 0 10px 22px rgba(42, 10, 38, .14)
     }
 
@@ -6946,7 +6965,7 @@ header {
         border: 2px solid #d4af6e;
         overflow: hidden;
         box-shadow: 0 14px 28px -16px rgba(42, 10, 38, .35);
-        order: 6
+        order: -3
     }
 
     .ab-f-award .ab-pic {
@@ -6968,7 +6987,7 @@ header {
         border: 2px solid #d4af6e;
         overflow: hidden;
         box-shadow: 0 14px 28px -16px rgba(42, 10, 38, .35);
-        order: 7
+        order: -2
     }
 
     .ab-f-gov .ab-pic {
@@ -6989,7 +7008,7 @@ header {
         padding: 10px 14px;
         border-radius: 12px;
         margin-top: -6px;
-        order: 8
+        order: -1
     }
 
     .ab-caption span {
@@ -9604,8 +9623,26 @@ main section:not(.hero):not(.abp-hero):not(.wu-hero):not(.page-hero) :is(.eyebro
 /* Home Page Mobile Responsiveness Audit Fixes */
 @media(max-width:760px) {
     .programme-cards {
-        grid-template-columns: 1fr;
-        gap: 16px
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px;
+        padding: 2px 2px 10px;
+        width: 100%
+    }
+
+    .programme-cards::-webkit-scrollbar {
+        display: none
+    }
+
+    .programme-cards .programme-card {
+        flex: 0 0 86%;
+        min-width: 0;
+        scroll-snap-align: start
     }
 
     .tabs {
@@ -9694,10 +9731,38 @@ main section:not(.hero):not(.abp-hero):not(.wu-hero):not(.page-hero) :is(.eyebro
     }
 }
 
-@media(max-width:480px) {
+@media(max-width:760px) {
     .wc-cards {
-        grid-template-columns: 1fr;
-        gap: 10px
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 12px;
+        padding: 2px 2px 8px;
+        width: 100%
+    }
+
+    .wc-cards::-webkit-scrollbar {
+        display: none
+    }
+
+    .wc-cards .wc-card {
+        flex: 0 0 84%;
+        min-width: 0;
+        scroll-snap-align: start
+    }
+
+    .wc-cards .wc-card h3 br {
+        display: none
+    }
+}
+
+@media(max-width:480px) {
+    .wc-cards .wc-card {
+        flex: 0 0 86%
     }
 
     .mentor-highlights {
@@ -10851,8 +10916,14 @@ section.fd-hero-strip.fd-hero-strip--collage {
 }
 
 @media(max-width:760px) {
-    .fd-hero-strip--collage {
+    section.fd-hero-strip.fd-hero-strip--collage {
         height: auto;
         padding: 0;
+    }
+
+    .fd-hero-strip--collage img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
     }
 }
