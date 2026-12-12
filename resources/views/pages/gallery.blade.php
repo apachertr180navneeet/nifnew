@@ -15,6 +15,10 @@
     </div>
 </section>
 
+<section class="fd-hero-strip fd-hero-strip--collage" aria-label="Gallery Collage">
+    <img src="{{ asset('images/gallery/gallery-hero-collage.jpg') }}?v={{ filemtime(public_path('images/gallery/gallery-hero-collage.jpg')) }}" alt="NIF Global Ghatkopar campus life and student design collage">
+</section>
+
 <section class="gl-sec">
     <div class="wrap">
         <div class="gl-head">
