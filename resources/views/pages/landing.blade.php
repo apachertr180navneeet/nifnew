@@ -6,6 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Admissions Open | NIF Global Ghatkopar – Fashion &amp; Interior Design Institute in Mumbai</title>
     <meta name="description" content="Build a creative career in Fashion Design, Interior Design, Beauty &amp; Design Management at NIF Global Ghatkopar, Mumbai. Enquire now for 2027 admissions.">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v={{ filemtime(public_path('images/favicon.png')) }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
