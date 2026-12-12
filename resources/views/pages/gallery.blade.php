@@ -13,9 +13,6 @@
             <p>Moments of creativity, learning and industry exposure — from fashion showcases and workshops to campus life and student achievements.</p>
         </div>
     </div>
-    <div class="wu-hero-media">
-        <img src="{{ asset('images/why-choose/designer-desk.jpg') }}" alt="Fashion design student sketching at NIF Global Ghatkopar studio">
-    </div>
 </section>
 
 <section class="gl-sec">

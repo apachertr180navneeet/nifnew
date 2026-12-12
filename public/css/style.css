@@ -11216,6 +11216,25 @@ section.fd-hero-strip.fd-hero-strip--collage {
     }
 }
 
+.gl-hero {
+    min-height: auto;
+}
+
+.gl-hero .wu-hero-inner {
+    grid-template-columns: 1fr;
+    max-width: 820px;
+    text-align: center;
+}
+
+.gl-hero .wu-hero-copy .eyebrow {
+    justify-content: center;
+}
+
+.gl-hero .wu-hero-copy p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .sticky-cta-bar {
     display: none;
     position: fixed;
