@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AboutController as AdminAboutController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\PageController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Models\AboutContent;
+use App\Models\BlogSetting;
 use App\Models\GallerySetting;
 use App\Models\LandingSetting;
 use App\Models\ProgrammeSetting;
@@ -32,6 +34,7 @@ $fashionSlug = 'best-fashion-design-institute-in-mumbai';
 $interiorSlug = 'interior-design-institute-in-mumbai';
 $whyUsSlug = 'why-us';
 $gallerySlug = 'gallery';
+$blogsSlug = 'blogs';
 $contactSlug = 'contact';
 $landingSlug = 'landing';
 try {
@@ -52,6 +55,9 @@ try {
     if (Schema::hasTable('gallery_settings')) {
         $gallerySlug = GallerySetting::query()->value('slug') ?: 'gallery';
     }
+    if (Schema::hasTable('blog_settings')) {
+        $blogsSlug = BlogSetting::query()->value('slug') ?: 'blogs';
+    }
     if (Schema::hasTable('site_settings')) {
         $contactSlug = SiteSetting::query()->where('key', 'contact_slug')->value('value') ?: 'contact';
     }
@@ -65,11 +71,12 @@ try {
     $interiorSlug = 'interior-design-institute-in-mumbai';
     $whyUsSlug = 'why-us';
     $gallerySlug = 'gallery';
+    $blogsSlug = 'blogs';
     $contactSlug = 'contact';
     $landingSlug = 'landing';
 }
 
-Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug, $whyUsSlug, $gallerySlug, $contactSlug, $landingSlug) {
+Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug, $whyUsSlug, $gallerySlug, $blogsSlug, $contactSlug, $landingSlug) {
     Route::get('/', 'home')->name('home');
     Route::get('/'.$aboutSlug, 'about')->name('about');
     if ($aboutSlug !== 'about') {
@@ -95,7 +102,12 @@ Route::controller(PageController::class)->group(function () use ($aboutSlug, $pr
     if ($gallerySlug !== 'gallery') {
         Route::redirect('/gallery', '/'.$gallerySlug, 301);
     }
-    Route::get('/blogs', 'blogs')->name('blogs');
+    Route::get('/'.$blogsSlug, 'blogs')->name('blogs');
+    Route::get('/'.$blogsSlug.'/{slug}', 'blogShow')->name('blogs.show');
+    if ($blogsSlug !== 'blogs') {
+        Route::redirect('/blogs', '/'.$blogsSlug, 301);
+        Route::get('/blogs/{slug}', fn (string $slug) => redirect('/'.$blogsSlug.'/'.$slug, 301));
+    }
     Route::get('/'.$contactSlug, 'contact')->name('contact');
     if ($contactSlug !== 'contact') {
         Route::redirect('/contact', '/'.$contactSlug, 301);
@@ -192,5 +204,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/faqs/{faq}/edit', [AdminFaqController::class, 'edit'])->name('faqs.edit');
         Route::put('/faqs/{faq}', [AdminFaqController::class, 'update'])->name('faqs.update');
         Route::delete('/faqs/{faq}', [AdminFaqController::class, 'destroy'])->name('faqs.destroy');
+
+        Route::get('/blogs', [AdminBlogController::class, 'index'])->name('blogs.index');
+        Route::put('/blogs/settings', [AdminBlogController::class, 'updateSettings'])->name('blogs.settings');
+        Route::get('/blogs/create', [AdminBlogController::class, 'create'])->name('blogs.create');
+        Route::post('/blogs', [AdminBlogController::class, 'store'])->name('blogs.store');
+        Route::get('/blogs/{blog}/edit', [AdminBlogController::class, 'edit'])->name('blogs.edit');
+        Route::put('/blogs/{blog}', [AdminBlogController::class, 'update'])->name('blogs.update');
+        Route::delete('/blogs/{blog}', [AdminBlogController::class, 'destroy'])->name('blogs.destroy');
     });
 });

@@ -368,49 +368,40 @@
     <div class="bl-in">
         <div class="bl-head">
             <div>
-                <div class="bl-eb">OUR BLOGS<span></span></div>
-                <h2>Latest Articles &amp; <em>Insights</em></h2>
-                <p>Explore design trends, career tips, admission guides and more from the world of Fashion, Interior and Design Management.</p>
+                <div class="bl-eb">{{ $blogSetting?->home_eyebrow ?? 'OUR BLOGS' }}<span></span></div>
+                <h2>{!! $blogSetting?->home_title ?? 'Latest Articles &amp; <em>Insights</em>' !!}</h2>
+                <p>{{ $blogSetting?->home_subtitle ?? 'Explore design trends, career tips, admission guides and more from the world of Fashion, Interior and Design Management.' }}</p>
             </div>
-            <a class="bl-all" href="{{ route('blogs') }}">View All Blogs</a>
+            <a class="bl-all" href="{{ route('blogs') }}">{{ $blogSetting?->home_btn_text ?? 'View All Blogs' }}</a>
         </div>
         <div class="bl-grid">
-            <article class="bl-card">
-                <div class="bl-ph">
-                    <img src="{{ asset('images/nif-img-26.jpg') }}" alt="Fashion Design">
-                    <span class="bl-tag">FASHION DESIGN</span>
-                </div>
-                <div class="bl-body">
-                    <h3>Top Fashion Design Colleges in Mumbai: Courses, Fees &amp; Admissions</h3>
-                    <i></i>
-                    <p>A complete guide to the top fashion design colleges in Mumbai, including NIF Global, courses offered, fees, placements and more.</p>
-                    <a href="#blog">Read More →</a>
-                </div>
-            </article>
-            <article class="bl-card">
-                <div class="bl-ph">
-                    <img src="{{ asset('images/nif-img-27.jpg') }}" alt="Interior Design">
-                    <span class="bl-tag">INTERIOR DESIGN</span>
-                </div>
-                <div class="bl-body">
-                    <h3>Best Interior Design Course in Ghatkopar: Diploma vs Degree</h3>
-                    <i></i>
-                    <p>Diploma or degree — which interior design course is right for you? Compare, explore and pick the best path for your career goals.</p>
-                    <a href="#blog">Read More →</a>
-                </div>
-            </article>
-            <article class="bl-card">
-                <div class="bl-ph">
-                    <img src="{{ asset('images/nif-img-28.jpg') }}" alt="Design Management">
-                    <span class="bl-tag">DESIGN MANAGEMENT</span>
-                </div>
-                <div class="bl-body">
-                    <h3>What is Design Management? Career Scope, Courses and Opportunities</h3>
-                    <i></i>
-                    <p>Discover how design management blends creativity with business, and explore the career opportunities it opens up in today’s design industry.</p>
-                    <a href="#blog">Read More →</a>
-                </div>
-            </article>
+            @forelse(($homeBlogs ?? collect()) as $post)
+                <article class="bl-card">
+                    <div class="bl-ph">
+                        <img src="{{ asset($post->image_path) }}" alt="{{ $post->title }}">
+                        <span class="bl-tag">{{ $post->category_label }}</span>
+                    </div>
+                    <div class="bl-body">
+                        <h3>{{ $post->title }}</h3>
+                        <i></i>
+                        <p>{{ $post->excerpt }}</p>
+                        <a href="{{ route('blogs.show', $post->slug) }}">Read More →</a>
+                    </div>
+                </article>
+            @empty
+                <article class="bl-card">
+                    <div class="bl-ph">
+                        <img src="{{ asset('images/nif-img-26.jpg') }}" alt="Fashion Design">
+                        <span class="bl-tag">FASHION DESIGN</span>
+                    </div>
+                    <div class="bl-body">
+                        <h3>Top Fashion Design Colleges in Mumbai: Courses, Fees &amp; Admissions</h3>
+                        <i></i>
+                        <p>A complete guide to the top fashion design colleges in Mumbai, including NIF Global, courses offered, fees, placements and more.</p>
+                        <a href="{{ route('blogs') }}">Read More →</a>
+                    </div>
+                </article>
+            @endforelse
         </div>
         <div class="bl-dots"><b class="on"></b><b></b><b></b></div>
     </div>

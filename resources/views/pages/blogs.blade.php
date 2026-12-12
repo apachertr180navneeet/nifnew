@@ -1,37 +1,42 @@
 @extends('layouts.app')
 
-@section('title', 'The Design Journal – Blogs | NIF Global Ghatkopar')
-@section('meta_description', 'Insights, trends, tips and stories from the world of Fashion, Interior and Design at NIF Global Ghatkopar.')
+@section('title', $blogSetting?->meta_title ?: 'The Design Journal – Blogs | NIF Global Ghatkopar')
+@section('meta_description', $blogSetting?->meta_description ?: 'Insights, trends, tips and stories from the world of Fashion, Interior and Design at NIF Global Ghatkopar.')
+@if (!empty($blogSetting?->meta_keywords))
+    @section('meta_keywords', $blogSetting->meta_keywords)
+@endif
 @section('header_class', 'header-dark')
 
 @section('content')
 <section class="wu-hero ct-hero blp-hero">
     <div class="wu-hero-inner">
         <div class="wu-hero-copy">
-            <div class="eyebrow">BLOGS</div>
-            <h1>The Design<br><em>Journal</em></h1>
-            <p>Insights, trends, tips and stories from the world of Fashion, Interior and Design.</p>
+            <div class="eyebrow">{{ $blogSetting?->page_eyebrow ?? 'BLOGS' }}</div>
+            <h1>{!! $blogSetting?->page_title ?? 'The Design<br><em>Journal</em>' !!}</h1>
+            <p>{{ $blogSetting?->page_subtitle ?? 'Insights, trends, tips and stories from the world of Fashion, Interior and Design.' }}</p>
         </div>
     </div>
     <div class="wu-hero-media">
-        <img src="{{ asset('images/programmes/fashion-hero-flatlay.jpg') }}" alt="Fashion design journal sketches, burgundy velvet swatches and measuring tape">
+        <img src="{{ asset($blogSetting?->page_hero_image ?? 'images/programmes/fashion-hero-flatlay.jpg') }}" alt="Fashion design journal sketches, burgundy velvet swatches and measuring tape">
     </div>
 </section>
 
 <section class="blp-main">
     <div class="wrap">
-        <article class="blp-featured">
-            <div class="blp-feat-img">
-                <span class="blp-feat-badge">FEATURED</span>
-                <img src="{{ asset('images/why-choose/wu-hero-studio.jpg') }}" alt="Top Fashion Design Colleges in Mumbai">
-            </div>
-            <div class="blp-feat-body">
-                <span class="blp-cat">FASHION DESIGN</span>
-                <h2>Top Fashion Design Colleges in Mumbai:<br><em>Courses, Fees &amp; Placements</em></h2>
-                <p>Explore the best fashion design colleges in Mumbai, including course options, fee structure, admission process and placement opportunities to kickstart your creative career.</p>
-                <a class="blp-feat-btn" href="{{ route('programmes.fashion') }}">Read Full Article →</a>
-            </div>
-        </article>
+        @if($featuredBlog)
+            <article class="blp-featured">
+                <div class="blp-feat-img">
+                    <span class="blp-feat-badge">FEATURED</span>
+                    <img src="{{ asset($featuredBlog->image_path) }}" alt="{{ $featuredBlog->title }}">
+                </div>
+                <div class="blp-feat-body">
+                    <span class="blp-cat">{{ $featuredBlog->category_label }}</span>
+                    <h2>{{ $featuredBlog->title }}</h2>
+                    <p>{{ $featuredBlog->excerpt }}</p>
+                    <a class="blp-feat-btn" href="{{ route('blogs.show', $featuredBlog->slug) }}">Read Full Article →</a>
+                </div>
+            </article>
+        @endif
 
         <div class="gl-tabs blp-tabs" id="blpTabs" role="tablist" aria-label="Blog categories">
             <button type="button" class="on" data-f="all" role="tab" aria-selected="true">
@@ -49,124 +54,28 @@
         </div>
 
         <div class="blp-grid" id="blpGrid">
-            <article class="blp-card" data-cat="fashion">
-                <div class="blp-card-img">
-                    <img src="{{ asset('images/why-choose/designer-desk.jpg') }}" alt="How to Build a Fashion Design Portfolio That Stands Out">
-                </div>
-                <div class="blp-card-body">
-                    <span class="blp-cat">FASHION DESIGN</span>
-                    <h3>How to Build a Fashion Design Portfolio That Stands Out</h3>
-                    <p>A step-by-step guide to creating a strong industry-ready fashion design portfolio.</p>
-                    <div class="blp-card-foot">
-                        <span>
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                            Jan 18, 2025
-                        </span>
-                        <a href="{{ route('programmes.fashion') }}">Read More →</a>
+            @forelse(($blogs ?? collect()) as $post)
+                <article class="blp-card" data-cat="{{ $post->category }}">
+                    <div class="blp-card-img">
+                        <img src="{{ asset($post->image_path) }}" alt="{{ $post->title }}" loading="lazy">
                     </div>
-                </div>
-            </article>
-
-            <article class="blp-card" data-cat="interior">
-                <div class="blp-card-img">
-                    <img src="{{ asset('images/nif-img-07.jpg') }}" alt="Top Interior Design Trends for Modern Homes in 2025">
-                </div>
-                <div class="blp-card-body">
-                    <span class="blp-cat">INTERIOR DESIGN</span>
-                    <h3>Top Interior Design Trends for Modern Homes in 2025</h3>
-                    <p>Discover the latest interior design trends, colour palettes and space ideas for 2025.</p>
-                    <div class="blp-card-foot">
-                        <span>
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                            Jan 10, 2025
-                        </span>
-                        <a href="{{ route('programmes.interior') }}">Read More →</a>
+                    <div class="blp-card-body">
+                        <span class="blp-cat">{{ $post->category_label }}</span>
+                        <h3>{{ $post->title }}</h3>
+                        <p>{{ $post->excerpt }}</p>
+                        <div class="blp-card-foot">
+                            <span>
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                {{ $post->published_at?->format('M d, Y') ?? $post->created_at?->format('M d, Y') }}
+                            </span>
+                            <a href="{{ route('blogs.show', $post->slug) }}">Read More →</a>
+                        </div>
                     </div>
-                </div>
-            </article>
-
-            <article class="blp-card" data-cat="career fashion">
-                <div class="blp-card-img">
-                    <img src="{{ asset('images/about-page/runway-hero.jpg') }}" alt="Exploring Career Opportunities in Fashion Design">
-                </div>
-                <div class="blp-card-body">
-                    <span class="blp-cat">CAREER &amp; INDUSTRY</span>
-                    <h3>Exploring Career Opportunities in Fashion Design</h3>
-                    <p>From apparel and styling to merchandising and design management — discover diverse career paths in fashion.</p>
-                    <div class="blp-card-foot">
-                        <span>
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                            Jan 05, 2025
-                        </span>
-                        <a href="{{ route('programmes.fashion') }}">Read More →</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="blp-card" data-cat="retail">
-                <div class="blp-card-img">
-                    <img src="{{ asset('images/nif-img-08.jpg') }}" alt="The Growing Scope of Design & Retail Management">
-                </div>
-                <div class="blp-card-body">
-                    <span class="blp-cat">DESIGN &amp; RETAIL</span>
-                    <h3>The Growing Scope of Design &amp; Retail Management</h3>
-                    <p>Learn how design and retail management bridges creativity and business in today’s fashion and lifestyle industry.</p>
-                    <div class="blp-card-foot">
-                        <span>
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                            Dec 28, 2024
-                        </span>
-                        <a href="{{ route('programmes') }}">Read More →</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="blp-card" data-cat="student">
-                <div class="blp-card-img">
-                    <img src="{{ asset('images/nif-img-22.jpg') }}" alt="A Day in the Life of a Design Student at NIF Global, Ghatkopar">
-                </div>
-                <div class="blp-card-body">
-                    <span class="blp-cat">STUDENT LIFE</span>
-                    <h3>A Day in the Life of a Design Student at NIF Global, Ghatkopar</h3>
-                    <p>Get a glimpse of the learning, creativity and hands-on experiences at our Mumbai campus.</p>
-                    <div class="blp-card-foot">
-                        <span>
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                            Dec 20, 2024
-                        </span>
-                        <a href="{{ route('gallery') }}">Read More →</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="blp-card" data-cat="career student">
-                <div class="blp-card-img">
-                    <img src="{{ asset('images/programmes/interior-studio-drafting.jpg') }}" alt="How to Prepare for a Successful Design Career">
-                </div>
-                <div class="blp-card-body">
-                    <span class="blp-cat">TIPS &amp; GUIDES</span>
-                    <h3>How to Prepare for a Successful Design Career</h3>
-                    <p>Essential skills, tools and mindset tips to help you build a rewarding career in design.</p>
-                    <div class="blp-card-foot">
-                        <span>
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                            Dec 12, 2024
-                        </span>
-                        <a href="{{ route('contact') }}">Read More →</a>
-                    </div>
-                </div>
-            </article>
+                </article>
+            @empty
+                <p style="grid-column:1/-1;text-align:center;padding:32px 0;color:#6c5c63;">Blog articles will appear here soon.</p>
+            @endforelse
         </div>
-
-        <nav class="blp-pages" aria-label="Blog pagination">
-            <span class="blp-pg-arr" aria-hidden="true">‹</span>
-            <span class="blp-pg on">1</span>
-            <a class="blp-pg" href="#blpGrid">2</a>
-            <a class="blp-pg" href="#blpGrid">3</a>
-            <span class="blp-pg-dots">…</span>
-            <a class="blp-pg" href="#blpGrid">5</a>
-            <a class="blp-pg-arr" href="#blpGrid" aria-label="Next page">›</a>
-        </nav>
 
         <div class="blp-news">
             <div class="blp-news-title">

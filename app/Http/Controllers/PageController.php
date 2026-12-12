@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\AboutContent;
 use App\Models\AboutDirector;
+use App\Models\Blog;
+use App\Models\BlogSetting;
 use App\Models\Faq;
 use App\Models\GalleryItem;
 use App\Models\GallerySetting;
@@ -35,6 +37,13 @@ class PageController extends Controller
         $mentorSetting = MentorSetting::first();
         $mentors = Mentor::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
         $faqs = Faq::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+        $blogSetting = BlogSetting::first();
+        $homeBlogs = Blog::where('is_active', true)
+            ->where('show_on_home', true)
+            ->orderBy('sort_order')
+            ->orderByDesc('published_at')
+            ->limit(3)
+            ->get();
         $gallerySetting = GallerySetting::first();
         $homeGalleryItems = GalleryItem::where('is_active', true)
             ->where('show_on_home', true)
@@ -52,7 +61,7 @@ class PageController extends Controller
             ])
             ->values();
 
-        return view('home', compact('hero', 'about', 'programmeSetting', 'programmeCards', 'programmeCourses', 'whyUs', 'partnerSetting', 'mentorSetting', 'mentors', 'faqs', 'gallerySetting', 'homeGalleryItems', 'heroSlides'));
+        return view('home', compact('hero', 'about', 'programmeSetting', 'programmeCards', 'programmeCourses', 'whyUs', 'partnerSetting', 'mentorSetting', 'mentors', 'faqs', 'blogSetting', 'homeBlogs', 'gallerySetting', 'homeGalleryItems', 'heroSlides'));
     }
 
     public function about(): View
@@ -136,7 +145,35 @@ class PageController extends Controller
 
     public function blogs(): View
     {
-        return view('pages.blogs');
+        $blogSetting = BlogSetting::first();
+        $featuredBlog = Blog::where('is_active', true)
+            ->where('is_featured', true)
+            ->orderBy('sort_order')
+            ->orderByDesc('published_at')
+            ->first();
+
+        $blogs = Blog::where('is_active', true)
+            ->when($featuredBlog, fn ($q) => $q->where('id', '!=', $featuredBlog->id))
+            ->orderBy('sort_order')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get();
+
+        return view('pages.blogs', compact('blogSetting', 'featuredBlog', 'blogs'));
+    }
+
+    public function blogShow(string $slug): View
+    {
+        $blogSetting = BlogSetting::first();
+        $blog = Blog::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        $relatedBlogs = Blog::where('is_active', true)
+            ->where('id', '!=', $blog->id)
+            ->orderBy('sort_order')
+            ->orderByDesc('published_at')
+            ->limit(3)
+            ->get();
+
+        return view('pages.blog-show', compact('blogSetting', 'blog', 'relatedBlogs'));
     }
 
     public function contact(): View

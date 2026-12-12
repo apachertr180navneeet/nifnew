@@ -62,6 +62,12 @@ class DashboardController extends Controller
                 'url' => route('admin.settings.edit'),
             ],
             [
+                'title' => 'Blogs & Design Journal',
+                'description' => 'Blog articles (CKEditor), SEO slugs & meta details manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.blogs.index'),
+            ],
+            [
                 'title' => 'FAQs',
                 'description' => 'Home page ke Frequently Asked Questions aur Section Header manage karein.',
                 'status' => 'Active',

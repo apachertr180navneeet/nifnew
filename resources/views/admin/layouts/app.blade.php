@@ -46,6 +46,9 @@
             <a href="{{ route('admin.gallery.edit') }}" class="{{ request()->routeIs('admin.gallery.*') ? 'is-active' : '' }}">
                 <span>Gallery</span>
             </a>
+            <a href="{{ route('admin.blogs.index') }}" class="{{ request()->routeIs('admin.blogs.*') ? 'is-active' : '' }}">
+                <span>Blogs</span>
+            </a>
             <a href="{{ route('admin.faqs.index') }}" class="{{ request()->routeIs('admin.faqs.*') ? 'is-active' : '' }}">
                 <span>FAQs</span>
             </a>
