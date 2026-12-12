@@ -6,30 +6,30 @@
 <section class="hero">
     <div class="wrap grid">
         <div>
-            <p class="hk">Best Fashion &amp; Interior Design Institute in Mumbai – NIF Global Ghatkopar</p>
-            <h1 class="hh">Turn Your Creativity into a Powerful Career Path</h1>
-            <p>Experience NIF Global Ghatkopar, where Interior &amp; Fashion Design, Beauty, and Business Excellence meet.</p>
+            <p class="hk">{{ $hero?->eyebrow ?? 'Best Fashion & Interior Design Institute in Mumbai – NIF Global Ghatkopar' }}</p>
+            <h1 class="hh">{{ $hero?->heading ?? 'Turn Your Creativity into a Powerful Career Path' }}</h1>
+            <p>{{ $hero?->subtitle ?? 'Experience NIF Global Ghatkopar, where Interior & Fashion Design, Beauty, and Business Excellence meet.' }}</p>
             <div class="hero-cta">
-                <a class="btn" href="#contact">Admission Open 2027 →</a>
-                <a class="btn ghost" href="#programmes">Explore Programs</a>
+                <a class="btn" href="{{ $hero?->primary_cta_url ?? '#contact' }}">{{ $hero?->primary_cta_text ?? 'Admission Open 2027 →' }}</a>
+                <a class="btn ghost" href="{{ $hero?->secondary_cta_url ?? '#programmes' }}">{{ $hero?->secondary_cta_text ?? 'Explore Programs' }}</a>
             </div>
             <div class="hstats">
                 <div>
                     <span class="hstats-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v7"/></svg></span>
-                    <b>970+</b><small>Students</small>
+                    <b>{{ $hero?->stat1_value ?? '970+' }}</b><small>{{ $hero?->stat1_label ?? 'Students' }}</small>
                 </div>
                 <div>
                     <span class="hstats-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
-                    <b>94%</b><small>Placement</small>
+                    <b>{{ $hero?->stat2_value ?? '94%' }}</b><small>{{ $hero?->stat2_label ?? 'Placement' }}</small>
                 </div>
                 <div>
                     <span class="hstats-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                    <b>97%</b><small>Satisfaction</small>
+                    <b>{{ $hero?->stat3_value ?? '97%' }}</b><small>{{ $hero?->stat3_label ?? 'Satisfaction' }}</small>
                 </div>
             </div>
         </div>
         <div class="slider">
-            <div class="pyr" id="pyr"></div>
+            <div class="pyr" id="pyr" data-slides='@json($heroSlides ?? [])'></div>
             <div class="hdots" id="hDots"></div>
         </div>
     </div>

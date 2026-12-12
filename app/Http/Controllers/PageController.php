@@ -2,13 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HeroSection;
+use App\Models\HeroSlide;
 use Illuminate\View\View;
 
 class PageController extends Controller
 {
     public function home(): View
     {
-        return view('home');
+        $hero = HeroSection::first();
+        $heroSlides = HeroSlide::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (HeroSlide $slide) => [
+                $slide->name,
+                $slide->role,
+                asset($slide->image_path),
+            ])
+            ->values();
+
+        return view('home', compact('hero', 'heroSlides'));
     }
 
     public function about(): View

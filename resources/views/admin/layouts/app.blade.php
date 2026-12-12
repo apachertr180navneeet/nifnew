@@ -25,6 +25,12 @@
             <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}">
                 <span>Dashboard</span>
             </a>
+            <a href="{{ route('admin.hero.edit') }}" class="{{ request()->routeIs('admin.hero.*') ? 'is-active' : '' }}">
+                <span>Hero Section</span>
+            </a>
+            <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">
+                <span>Site Settings</span>
+            </a>
             <span class="adm-nav-soon">Enquiries <small>Soon</small></span>
             <span class="adm-nav-soon">Programmes <small>Soon</small></span>
             <span class="adm-nav-soon">Mentors <small>Soon</small></span>

@@ -1,0 +1,97 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\HeroSection;
+use App\Models\HeroSlide;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class HeroManagementTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_home_page_displays_dynamic_hero_content_and_slides(): void
+    {
+        HeroSection::create([
+            'eyebrow' => 'Dynamic Eyebrow',
+            'heading' => 'Dynamic Hero Heading',
+            'subtitle' => 'Dynamic Subtitle Copy',
+            'primary_cta_text' => 'Apply Today',
+            'primary_cta_url' => '#contact',
+            'secondary_cta_text' => 'View Courses',
+            'secondary_cta_url' => '#programmes',
+            'stat1_value' => '1200+',
+            'stat1_label' => 'Graduates',
+            'stat2_value' => '98%',
+            'stat2_label' => 'Placement',
+            'stat3_value' => '99%',
+            'stat3_label' => 'Rating',
+        ]);
+
+        HeroSlide::create([
+            'name' => 'Test Mentor',
+            'role' => 'Creative Director',
+            'image_path' => 'images/mentors/manish-malhotra.jpg',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Dynamic Hero Heading')
+            ->assertSee('1200+')
+            ->assertSee('Test Mentor');
+    }
+
+    public function test_admin_can_update_hero_content_and_manage_slides(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)
+            ->put(route('admin.hero.update'), [
+                'eyebrow' => 'Updated Eyebrow',
+                'heading' => 'Updated Heading',
+                'subtitle' => 'Updated Subtitle',
+                'primary_cta_text' => 'Join Now',
+                'primary_cta_url' => '/contact',
+                'secondary_cta_text' => 'Courses',
+                'secondary_cta_url' => '/programmes',
+                'stat1_value' => '1000+',
+                'stat1_label' => 'Students',
+                'stat2_value' => '95%',
+                'stat2_label' => 'Placement',
+                'stat3_value' => '98%',
+                'stat3_label' => 'Satisfaction',
+            ])
+            ->assertRedirect(route('admin.hero.edit'));
+
+        $this->assertDatabaseHas('hero_sections', ['heading' => 'Updated Heading']);
+
+        $slide = HeroSlide::create([
+            'name' => 'Old Name',
+            'role' => 'Old Role',
+            'image_path' => 'images/mentors/gauri-khan.jpg',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->put(route('admin.hero.slides.update', $slide), [
+                'name' => 'New Name',
+                'role' => 'New Role',
+                'sort_order' => 2,
+                'is_active' => '1',
+            ])
+            ->assertRedirect(route('admin.hero.edit'));
+
+        $this->assertDatabaseHas('hero_slides', ['id' => $slide->id, 'name' => 'New Name', 'sort_order' => 2]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.hero.slides.destroy', $slide))
+            ->assertRedirect(route('admin.hero.edit'));
+
+        $this->assertDatabaseMissing('hero_slides', ['id' => $slide->id]);
+    }
+}

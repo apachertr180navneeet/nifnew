@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\HeroController as AdminHeroController;
+use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\PageController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
@@ -27,5 +29,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['auth', EnsureUserIsAdmin::class])->group(function () {
         Route::get('/', fn () => redirect()->route('admin.dashboard'))->name('index');
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('/hero', [AdminHeroController::class, 'edit'])->name('hero.edit');
+        Route::put('/hero', [AdminHeroController::class, 'updateContent'])->name('hero.update');
+        Route::post('/hero/slides', [AdminHeroController::class, 'storeSlide'])->name('hero.slides.store');
+        Route::put('/hero/slides/{slide}', [AdminHeroController::class, 'updateSlide'])->name('hero.slides.update');
+        Route::delete('/hero/slides/{slide}', [AdminHeroController::class, 'destroySlide'])->name('hero.slides.destroy');
+
+        Route::get('/settings', [AdminSettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [AdminSettingsController::class, 'update'])->name('settings.update');
     });
 });

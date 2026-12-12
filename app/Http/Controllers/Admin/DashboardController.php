@@ -3,39 +3,48 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\HeroSlide;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     public function index(): View
     {
+        $heroSlidesCount = HeroSlide::where('is_active', true)->count();
+
         $modules = [
+            [
+                'title' => 'Hero Section & Slider',
+                'description' => 'Home page hero heading, CTA buttons aur mentor slider cards manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.hero.edit'),
+            ],
+            [
+                'title' => 'Site Settings',
+                'description' => 'Global stats (Students, Placement, Satisfaction) jo multiple pages par show hote hain.',
+                'status' => 'Active',
+                'url' => route('admin.settings.edit'),
+            ],
             [
                 'title' => 'Enquiries & Leads',
                 'description' => 'Home, Contact aur Landing page forms ki enquiries manage karein.',
                 'status' => 'Next Step',
-                'active' => false,
+                'url' => null,
             ],
             [
                 'title' => 'Programmes',
                 'description' => 'Certificate & Degree courses aur eligibility table update karein.',
                 'status' => 'Planned',
-                'active' => false,
-            ],
-            [
-                'title' => 'Mentors & Testimonials',
-                'description' => 'Celebrity mentors aur student testimonials manage karein.',
-                'status' => 'Planned',
-                'active' => false,
+                'url' => null,
             ],
             [
                 'title' => 'Gallery & Blogs',
                 'description' => 'Campus gallery photos aur blog articles publish karein.',
                 'status' => 'Planned',
-                'active' => false,
+                'url' => null,
             ],
         ];
 
-        return view('admin.dashboard', compact('modules'));
+        return view('admin.dashboard', compact('modules', 'heroSlidesCount'));
     }
 }

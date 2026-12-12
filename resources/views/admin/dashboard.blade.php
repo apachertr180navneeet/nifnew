@@ -21,8 +21,8 @@
         <b>0</b>
     </div>
     <div class="adm-stat-card">
-        <span>Programmes</span>
-        <b>8</b>
+        <span>Hero Slides</span>
+        <b>{{ $heroSlidesCount }}</b>
     </div>
     <div class="adm-stat-card">
         <span>Admin Status</span>
@@ -36,9 +36,12 @@
         <div class="adm-module-card">
             <div class="adm-module-top">
                 <h4>{{ $module['title'] }}</h4>
-                <span class="adm-badge">{{ $module['status'] }}</span>
+                <span class="adm-badge {{ $module['status'] === 'Active' ? 'is-live' : '' }}">{{ $module['status'] }}</span>
             </div>
             <p>{{ $module['description'] }}</p>
+            @if(!empty($module['url']))
+                <a href="{{ $module['url'] }}" class="adm-module-link">Manage &rarr;</a>
+            @endif
         </div>
     @endforeach
 </div>

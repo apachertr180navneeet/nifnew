@@ -12,14 +12,15 @@ show("f");
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));show(t.dataset.t)});
 }
 const M=[["Ananya Panday","Actor & Style Influencer","images/mentors/ananya-panday.jpg?v=2"],["Gauri Khan","Interior Designer & Creative Entrepreneur","images/mentors/gauri-khan.jpg"],["Manish Malhotra","Fashion Designer & Couturier","images/mentors/manish-malhotra.jpg"],["Twinkle Khanna","Author, Designer & Creative Entrepreneur","images/mentors/twinkle-khanna.jpg"],["Ashley Rebello","Renowned Costume Designer","images/mentors/ashley-rebello.jpg"],["Bharat Dorris","Celebrity Hair & Makeup Artists","images/mentors/bharat-dorris.jpg"]];
-const H=M.map(m=>[m[0],m[1],m[2]]);H[1][1]="Celebrity Interior Designer";let hi=0;
+let H=M.map(m=>[m[0],m[1],m[2]]);H[1][1]="Celebrity Interior Designer";let hi=0;
 const hd=document.getElementById("hDots");const py=document.getElementById("pyr");
-if(hd&&py){
+if(py&&py.dataset.slides){try{const parsed=JSON.parse(py.dataset.slides);if(Array.isArray(parsed)&&parsed.length){H=parsed;}}catch(e){}}
+if(hd&&py&&H.length){
 hd.innerHTML=H.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join("");
 py.innerHTML=H.map(h=>`<div class="pc"><img alt="${h[0]}" src="${h[2]}"><div class="cap"><b>${h[0]}</b><small>${h[1]}</small></div></div>`).join("");
 const hs=i=>{hi=i;const n=H.length;[...py.children].forEach((c,j)=>{const o=(j-i+n)%n;c.className="pc "+(o==0?"p0":o==1?"pr":o==n-1?"pl":"pb")});[...hd.children].forEach((d,j)=>d.classList.toggle("on",j==i))};
 [...py.children].forEach((c,j)=>c.onclick=()=>hs(j));
-[...hd.children].forEach((d,i)=>d.onclick=()=>hs(i));hs(1);setInterval(()=>hs((hi+1)%H.length),4000);
+[...hd.children].forEach((d,i)=>d.onclick=()=>hs(i));hs(H.length>1?1:0);setInterval(()=>hs((hi+1)%H.length),4000);
 }
 
 (function(){var s=document.getElementById('gallery');if(!s)return;var t=s.querySelector('.gal-track'),d=s.querySelector('.gal-dots'),e=s.querySelector('.gal-empty'),i=0,timer;
