@@ -217,7 +217,7 @@
             <div class="wc-img wc-img-3" role="img" aria-label="Designer sketching at a desk"></div>
 
             <div class="wc-eyebrow">WHY CHOOSE</div>
-            <h2 class="wc-title">Why Choose<br>NIF Global,<br><em>Ghatkopar?</em></h2>
+            <h2 class="wc-title">Why Choose <br>NIF Global, <br><em>Ghatkopar?</em></h2>
             <p class="wc-lead">A premier design institute shaping the future of Fashion, Interior, and Beauty Design with industry exposure, expert mentorship and career-focused learning.</p>
 
             <div class="wc-cards">
@@ -296,7 +296,7 @@
     <div class="wrap mentor-layout">
         <div class="mentor-intro">
             <div class="eyebrow">Our Mentors</div>
-            <h2>Mentors At<br>NIF Global<br><em>Ghatkopar</em></h2>
+            <h2>Mentors At <br>NIF Global <br><em>Ghatkopar</em></h2>
             <p>Learn from a distinguished panel of industry leaders, designers and creative experts who bring real-world insights, global exposure and hands-on guidance to your journey in Fashion and Interior Design.</p>
             <div class="mentor-highlights">
                 <div>

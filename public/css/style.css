@@ -10926,4 +10926,86 @@ section.fd-hero-strip.fd-hero-strip--collage {
         height: auto;
         object-fit: contain;
     }
+
+    .hero .grid>div {
+        text-align: center;
+    }
+
+    .hero .hk {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    .hero-cta {
+        justify-content: center;
+    }
+
+    .ab-eyebrow {
+        align-self: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .ab-title,
+    .ab-lead {
+        text-align: center;
+    }
+
+    .programme-intro {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .wc-eyebrow {
+        align-self: center;
+        justify-content: center;
+    }
+
+    .wc-title,
+    .wc-lead {
+        width: 100%;
+        text-align: center;
+    }
+
+    .wc-title br {
+        display: none;
+    }
+
+    .wc-cta {
+        align-self: center;
+    }
+
+    .mentor-intro {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .mentor-intro h2 {
+        width: 100%;
+    }
+
+    .mentor-intro h2 br {
+        display: none;
+    }
+
+    .faq-left {
+        text-align: center;
+        align-items: center;
+    }
+
+    .faq-eb {
+        justify-content: center;
+    }
+
+    .contact-ref .cr-copy .cr-eye,
+    .contact-ref .cr-copy h2,
+    .contact-ref .cr-copy p {
+        text-align: center;
+        justify-content: center;
+    }
 }
