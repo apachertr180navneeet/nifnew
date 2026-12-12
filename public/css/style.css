@@ -11305,14 +11305,49 @@ section.fd-hero-strip.fd-hero-strip--collage {
         justify-self: center;
     }
 
-    .wu-hero-copy {
-        text-align: center;
+    .wu-hero {
         display: flex;
         flex-direction: column;
         align-items: center;
+        padding: 26px 18px 28px;
+        gap: 14px;
     }
 
-    .wu-hero-copy .eyebrow,
+    .wu-hero-inner {
+        display: contents;
+    }
+
+    .wu-hero-copy {
+        display: contents;
+    }
+
+    .wu-hero-copy .eyebrow {
+        order: 1;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .wu-hero-copy h1 {
+        order: 2;
+        text-align: center;
+    }
+
+    .wu-hero-media {
+        order: 3;
+        width: 100%;
+        margin: 4px auto;
+    }
+
+    .wu-hero-copy p {
+        order: 4;
+        text-align: center;
+    }
+
+    .wu-hero-copy .wu-btn {
+        order: 5;
+        align-self: center;
+    }
+
     .inner-sec .eyebrow {
         justify-content: center;
     }
@@ -11382,11 +11417,23 @@ section.fd-hero-strip.fd-hero-strip--collage {
         text-align: center;
     }
 
+    .wu-stats-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+    }
+
     .wu-stat-row {
         flex-direction: column;
         align-items: center;
         text-align: center;
         gap: 6px;
+    }
+
+    .wu-stat-row:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 6px);
+        justify-self: center;
     }
 
     .wu-card {
