@@ -8726,10 +8726,6 @@ header.header-dark {
 }
 
 @media(max-width:1024px) {
-    .gl-grid {
-        columns: 2
-    }
-
     .gl-head-row span {
         width: 60px
     }
@@ -11216,23 +11212,34 @@ section.fd-hero-strip.fd-hero-strip--collage {
     }
 }
 
-.gl-hero {
-    min-height: auto;
+.gl-hero .wu-hero-media {
+    top: 0;
+    bottom: 0;
+    width: 56%;
+    border-radius: 0;
+    border-left: 0;
+    box-shadow: none;
+    background: transparent;
 }
 
-.gl-hero .wu-hero-inner {
-    grid-template-columns: 1fr;
-    max-width: 820px;
-    text-align: center;
+.gl-hero .wu-hero-media img {
+    object-fit: contain;
+    object-position: center center;
+    background: transparent;
 }
 
-.gl-hero .wu-hero-copy .eyebrow {
-    justify-content: center;
-}
+@media(max-width:1024px) {
+    .gl-hero .wu-hero-media {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 0;
+    }
 
-.gl-hero .wu-hero-copy p {
-    margin-left: auto;
-    margin-right: auto;
+    .gl-hero .wu-hero-media img {
+        height: auto;
+    }
 }
 
 .sticky-cta-bar {
