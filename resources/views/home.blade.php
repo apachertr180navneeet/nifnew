@@ -231,14 +231,30 @@
     </div>
 </section>
 
+@php
+    $homeExposureItems = $partnerSetting?->exposure_items ?? [
+        'NEW YORK FASHION WEEK',
+        'LONDON FASHION WEEK',
+        'DUBAI FASHION WEEK',
+        'LAKMÉ FASHION WEEK',
+    ];
+    $homePartnerItems = $partnerSetting?->partners_items ?? [
+        ['title' => 'NSDC & Govt. of Maharashtra', 'subtitle' => 'Skill India Approved & Affiliated'],
+        ['title' => 'LST', 'subtitle' => 'London School of Trends'],
+        ['title' => 'NYFW', 'subtitle' => 'Global Showcase'],
+        ['title' => 'LFW', 'subtitle' => 'London Fashion Week'],
+        ['title' => 'DFW', 'subtitle' => 'Dubai Fashion Week'],
+        ['title' => 'Lakmé', 'subtitle' => 'Fashion Week'],
+        ['title' => 'NIF Global', 'subtitle' => 'Academic Network'],
+    ];
+@endphp
 <div id="exposure" class="fwk">
     <div class="wrap">
         <div class="fbar">
-            <p>Be a part of the world of<br>design, fashion &amp; creativity</p>
-            <span>NEW YORK<br>FASHION<br>WEEK</span>
-            <span>LONDON<br>FASHION<br>WEEK</span>
-            <span>DUBAI<br>FASHION<br>WEEK</span>
-            <span>LAKMÉ<br>FASHION<br>WEEK</span>
+            <p>{!! nl2br(e($partnerSetting?->exposure_tagline ?? "Be a part of the world of\ndesign, fashion & creativity")) !!}</p>
+            @foreach($homeExposureItems as $expItem)
+                <span>{!! str_replace(' ', '<br>', e($expItem)) !!}</span>
+            @endforeach
         </div>
     </div>
 </div>
@@ -247,17 +263,18 @@
     <div class="wrap">
         <div class="partners-head">
             <span></span>
-            <h3>Our Partners &amp; Associations</h3>
+            <h3>{{ $partnerSetting?->partners_heading ?? 'Our Partners & Associations' }}</h3>
             <span></span>
         </div>
         <div class="partners-grid">
-            <div class="partner-pill"><b>NSDC &amp; Govt. of Maharashtra</b><small>Skill India Approved &amp; Affiliated</small></div>
-            <div class="partner-pill"><b>LST</b><small>London School of Trends</small></div>
-            <div class="partner-pill"><b>NYFW</b><small>Global Showcase</small></div>
-            <div class="partner-pill"><b>LFW</b><small>London Fashion Week</small></div>
-            <div class="partner-pill"><b>DFW</b><small>Dubai Fashion Week</small></div>
-            <div class="partner-pill"><b>Lakmé</b><small>Fashion Week</small></div>
-            <div class="partner-pill"><b>NIF Global</b><small>Academic Network</small></div>
+            @foreach($homePartnerItems as $partner)
+                <div class="partner-pill">
+                    <b>{{ $partner['title'] ?? '' }}</b>
+                    @if(!empty($partner['subtitle']))
+                        <small>{{ $partner['subtitle'] }}</small>
+                    @endif
+                </div>
+            @endforeach
         </div>
     </div>
 </section>
@@ -266,54 +283,48 @@
     <img class="mentor-backdrop" src="{{ asset('images/nif-img-11.jpg') }}" alt="" aria-hidden="true">
     <div class="wrap mentor-layout">
         <div class="mentor-intro">
-            <div class="eyebrow">Our Mentors</div>
-            <h2>Mentors At <br>NIF Global <br><em>Ghatkopar</em></h2>
-            <p>Learn from a distinguished panel of industry leaders, designers and creative experts who bring real-world insights, global exposure and hands-on guidance to your journey in Fashion and Interior Design.</p>
+            <div class="eyebrow">{{ $mentorSetting?->eyebrow ?? 'Our Mentors' }}</div>
+            <h2>{!! $mentorSetting?->heading ?? 'Mentors At <br>NIF Global <br><em>Ghatkopar</em>' !!}</h2>
+            <p>{{ $mentorSetting?->description ?? 'Learn from a distinguished panel of industry leaders, designers and creative experts who bring real-world insights, global exposure and hands-on guidance to your journey in Fashion and Interior Design.' }}</p>
             <div class="mentor-highlights">
                 <div>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm5 3v7c3 2 7 2 10 0v-7M22 8v9"/></svg>
-                    <span>Industry<br>Experts</span>
+                    <span>{!! str_replace(' ', '<br>', e($mentorSetting?->highlight_1 ?? 'Industry Experts')) !!}</span>
                 </div>
                 <div>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M7 21v-6a5 5 0 0 1 10 0v6M4 7a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M2 21v-5m20 5v-5"/></svg>
-                    <span>Creative<br>Leadership</span>
+                    <span>{!! str_replace(' ', '<br>', e($mentorSetting?->highlight_2 ?? 'Creative Leadership')) !!}</span>
                 </div>
                 <div>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/></svg>
-                    <span>Global<br>Exposure</span>
+                    <span>{!! str_replace(' ', '<br>', e($mentorSetting?->highlight_3 ?? 'Global Exposure')) !!}</span>
                 </div>
             </div>
-            <a class="btn mentor-meet" href="#mentor-portraits">Meet Our Mentors</a>
+            <a class="btn mentor-meet" href="{{ $mentorSetting?->cta_url ?? '#mentor-portraits' }}">{{ $mentorSetting?->cta_text ?? 'Meet Our Mentors' }}</a>
         </div>
         <div class="mentor-portraits" id="mentor-portraits">
-            <figure class="mentor-portrait">
-                <img src="{{ asset('images/nif-img-12.jpg') }}" alt="Ananya Panday — Actor &amp; Style Influencer" loading="eager">
-                <figcaption class="mentor-caption">Ananya Panday — Actor &amp; Style Influencer</figcaption>
-            </figure>
-            <figure class="mentor-portrait">
-                <img src="{{ asset('images/nif-img-13.jpg') }}" alt="Gauri Khan — Interior Designer &amp; Creative Entrepreneur" loading="eager">
-                <figcaption class="mentor-caption">Gauri Khan — Interior Designer &amp; Creative Entrepreneur</figcaption>
-            </figure>
-            <figure class="mentor-portrait">
-                <img src="{{ asset('images/nif-img-14.jpg') }}" alt="Manish Malhotra — Fashion Designer &amp; Couturier" loading="eager">
-                <figcaption class="mentor-caption">Manish Malhotra — Fashion Designer &amp; Couturier</figcaption>
-            </figure>
-            <figure class="mentor-portrait">
-                <img src="{{ asset('images/nif-img-15.jpg') }}" alt="Twinkle Khanna — Author, Designer &amp; Creative Entrepreneur" loading="eager">
-                <figcaption class="mentor-caption">Twinkle Khanna — Author, Designer &amp; Creative Entrepreneur</figcaption>
-            </figure>
-            <figure class="mentor-portrait">
-                <img src="{{ asset('images/nif-img-16.jpg') }}" alt="Ashley Rebello — Renowned Costume Designer" loading="eager">
-                <figcaption class="mentor-caption">Ashley Rebello — Renowned Costume Designer</figcaption>
-            </figure>
-            <figure class="mentor-portrait mentor-portrait--card">
-                <div class="mentor-card-text">
-                    <strong>BHARAT<br>DORRIS</strong>
-                    <i></i>
-                    <span>Celebrity Hair &amp; Makeup Artists</span>
-                </div>
-                <img src="{{ asset('images/mentors/bharat-dorris.jpg') }}" alt="Bharat Dorris — Celebrity Hair &amp; Makeup Artists" loading="eager">
-            </figure>
+            @forelse(($mentors ?? collect()) as $mentor)
+                @if(\Illuminate\Support\Str::contains($mentor->image_path, 'bharat-dorris'))
+                    <figure class="mentor-portrait mentor-portrait--card">
+                        <div class="mentor-card-text">
+                            <strong>{!! str_replace(' ', '<br>', e(strtoupper($mentor->name))) !!}</strong>
+                            <i></i>
+                            <span>{{ $mentor->role }}</span>
+                        </div>
+                        <img src="{{ asset($mentor->image_path) }}" alt="{{ $mentor->name }} — {{ $mentor->role }}" loading="eager">
+                    </figure>
+                @else
+                    <figure class="mentor-portrait">
+                        <img src="{{ asset($mentor->image_path) }}" alt="{{ $mentor->name }} — {{ $mentor->role }}" loading="eager">
+                        <figcaption class="mentor-caption">{{ $mentor->name }} — {{ $mentor->role }}</figcaption>
+                    </figure>
+                @endif
+            @empty
+                <figure class="mentor-portrait">
+                    <img src="{{ asset('images/nif-img-12.jpg') }}" alt="Ananya Panday — Actor &amp; Style Influencer" loading="eager">
+                    <figcaption class="mentor-caption">Ananya Panday — Actor &amp; Style Influencer</figcaption>
+                </figure>
+            @endforelse
         </div>
     </div>
 </section>
@@ -410,40 +421,23 @@
     <img class="faq-tr" src="{{ asset('images/nif-img-30.jpg') }}" alt="" aria-hidden="true">
     <div class="faq-in">
         <div class="faq-left">
-            <div class="faq-eb">FAQS<span></span></div>
-            <h2>Frequently<br><em>Asked Questions</em></h2>
-            <p>Find quick answers to the most common questions about NIF Global, Ghatkopar.</p>
+            <div class="faq-eb">{{ $siteSettings['faq_eyebrow'] ?? 'FAQS' }}<span></span></div>
+            <h2>{!! $siteSettings['faq_heading'] ?? 'Frequently<br><em>Asked Questions</em>' !!}</h2>
+            <p>{{ $siteSettings['faq_subtitle'] ?? 'Find quick answers to the most common questions about NIF Global, Ghatkopar.' }}</p>
             <img class="faq-art" src="{{ asset('images/nif-img-31.jpg') }}" alt="NIF Global students at work">
         </div>
         <div class="faq-list">
-            <details class="fq" open>
-                <summary><span class="fq-ic"></span>Is NIF Global Ghatkopar a recognised design institute in Mumbai?</summary>
-                <p>Yes. NIF Global Ghatkopar is part of the NIF Global network, approved by NSDC / Skill India and affiliated with Govt. of Maharashtra. The institute offers structured design education in Fashion and Interior Design. Our courses are designed to match industry requirements and prepare students for real-world careers.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>What design courses are offered at NIF Global, Ghatkopar?</summary>
-                <p>We offer Fashion Design, Interior Design and Design &amp; Retail Management programmes — from 1-year foundation and diploma courses to B.Des, B.Voc and M.Voc degrees.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>Is NIF Global among the top design colleges in Mumbai?</summary>
-                <p>NIF Global is known for industry-focused learning, celebrity mentors, fashion week exposure and strong placement support, making it a preferred choice for design students in Mumbai.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>Where is NIF Global, Ghatkopar located?</summary>
-                <p>We are at Sanghvi Square, Ghatkopar West, Mumbai — 2 min walking distance from Ghatkopar West Metro and local train station.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>Who can apply for design courses in Mumbai at NIF Global?</summary>
-                <p>Students who have completed 10th or 12th (depending on the programme), graduates and working professionals with a passion for design can apply.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>Why choose NIF Global for design education in Mumbai?</summary>
-                <p>Hands-on learning, modern studios, industry mentors, fashion week exposure, flexible payment options and placement assistance.</p>
-            </details>
-            <details class="fq">
-                <summary><span class="fq-ic"></span>Is this the official website of NIF Global, Ghatkopar?</summary>
-                <p>Yes, this is the official website of NIF Global, Ghatkopar centre.</p>
-            </details>
+            @forelse(($faqs ?? collect()) as $idx => $faqItem)
+                <details class="fq" {{ $idx === 0 ? 'open' : '' }}>
+                    <summary><span class="fq-ic"></span>{{ $faqItem->question }}</summary>
+                    <p>{{ $faqItem->answer }}</p>
+                </details>
+            @empty
+                <details class="fq" open>
+                    <summary><span class="fq-ic"></span>Is NIF Global Ghatkopar a recognised design institute in Mumbai?</summary>
+                    <p>Yes. NIF Global Ghatkopar is part of the NIF Global network, approved by NSDC / Skill India and affiliated with Govt. of Maharashtra.</p>
+                </details>
+            @endforelse
         </div>
     </div>
 </section>

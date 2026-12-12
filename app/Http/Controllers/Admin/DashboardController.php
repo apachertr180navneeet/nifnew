@@ -38,6 +38,18 @@ class DashboardController extends Controller
                 'url' => route('admin.why-us.edit'),
             ],
             [
+                'title' => 'Mentors',
+                'description' => 'Home page ke Celebrity & Industry Mentors aur section intro manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.mentors.edit'),
+            ],
+            [
+                'title' => 'Partners & Global Exposure',
+                'description' => 'Home page ka Fashion Weeks exposure bar aur Partners & Associations cards manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.partners.edit'),
+            ],
+            [
                 'title' => 'Gallery & Home Showcase',
                 'description' => 'Home Gallery showcase, Gallery page photos, categories & SEO URL manage karein.',
                 'status' => 'Active',
@@ -48,6 +60,12 @@ class DashboardController extends Controller
                 'description' => 'Global stats (Students, Placement, Satisfaction) jo multiple pages par show hote hain.',
                 'status' => 'Active',
                 'url' => route('admin.settings.edit'),
+            ],
+            [
+                'title' => 'FAQs',
+                'description' => 'Home page ke Frequently Asked Questions aur Section Header manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.faqs.index'),
             ],
             [
                 'title' => 'Landing Page',

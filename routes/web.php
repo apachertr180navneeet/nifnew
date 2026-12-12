@@ -4,9 +4,12 @@ use App\Http\Controllers\Admin\AboutController as AdminAboutController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
 use App\Http\Controllers\Admin\LandingController as AdminLandingController;
+use App\Http\Controllers\Admin\MentorController as AdminMentorController;
+use App\Http\Controllers\Admin\PartnerController as AdminPartnerController;
 use App\Http\Controllers\Admin\ProgrammeController as AdminProgrammeController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Admin\WhyUsController as AdminWhyUsController;
@@ -170,5 +173,24 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/landing', [AdminLandingController::class, 'edit'])->name('landing.edit');
         Route::put('/landing', [AdminLandingController::class, 'update'])->name('landing.update');
+
+        Route::get('/partners', [AdminPartnerController::class, 'edit'])->name('partners.edit');
+        Route::put('/partners', [AdminPartnerController::class, 'update'])->name('partners.update');
+
+        Route::get('/mentors', [AdminMentorController::class, 'edit'])->name('mentors.edit');
+        Route::put('/mentors', [AdminMentorController::class, 'update'])->name('mentors.update');
+        Route::get('/mentors/create', [AdminMentorController::class, 'create'])->name('mentors.create');
+        Route::post('/mentors', [AdminMentorController::class, 'store'])->name('mentors.store');
+        Route::get('/mentors/{mentor}/edit', [AdminMentorController::class, 'editMentor'])->name('mentors.items.edit');
+        Route::put('/mentors/{mentor}', [AdminMentorController::class, 'updateMentor'])->name('mentors.items.update');
+        Route::delete('/mentors/{mentor}', [AdminMentorController::class, 'destroyMentor'])->name('mentors.items.destroy');
+
+        Route::get('/faqs', [AdminFaqController::class, 'index'])->name('faqs.index');
+        Route::put('/faqs/section', [AdminFaqController::class, 'updateSection'])->name('faqs.section');
+        Route::get('/faqs/create', [AdminFaqController::class, 'create'])->name('faqs.create');
+        Route::post('/faqs', [AdminFaqController::class, 'store'])->name('faqs.store');
+        Route::get('/faqs/{faq}/edit', [AdminFaqController::class, 'edit'])->name('faqs.edit');
+        Route::put('/faqs/{faq}', [AdminFaqController::class, 'update'])->name('faqs.update');
+        Route::delete('/faqs/{faq}', [AdminFaqController::class, 'destroy'])->name('faqs.destroy');
     });
 });
