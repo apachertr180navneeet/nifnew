@@ -37,6 +37,9 @@
             <a href="{{ route('admin.why-us.edit') }}" class="{{ request()->routeIs('admin.why-us.*') ? 'is-active' : '' }}">
                 <span>Why Choose</span>
             </a>
+            <a href="{{ route('admin.gallery.edit') }}" class="{{ request()->routeIs('admin.gallery.*') ? 'is-active' : '' }}">
+                <span>Gallery</span>
+            </a>
             <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">
                 <span>Site Settings</span>
             </a>

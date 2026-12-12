@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AboutController as AdminAboutController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
 use App\Http\Controllers\Admin\ProgrammeController as AdminProgrammeController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Admin\WhyUsController as AdminWhyUsController;
 use App\Http\Controllers\PageController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Models\AboutContent;
+use App\Models\GallerySetting;
 use App\Models\ProgrammeSetting;
 use App\Models\ProgrammeSpecialisation;
 use App\Models\WhyUsSetting;
@@ -21,6 +23,7 @@ $programmesSlug = 'programmes';
 $fashionSlug = 'best-fashion-design-institute-in-mumbai';
 $interiorSlug = 'interior-design-institute-in-mumbai';
 $whyUsSlug = 'why-us';
+$gallerySlug = 'gallery';
 try {
     if (Schema::hasTable('about_contents')) {
         $aboutSlug = AboutContent::query()->value('slug') ?: 'about';
@@ -36,15 +39,19 @@ try {
     if (Schema::hasTable('why_us_settings')) {
         $whyUsSlug = WhyUsSetting::query()->value('slug') ?: 'why-us';
     }
+    if (Schema::hasTable('gallery_settings')) {
+        $gallerySlug = GallerySetting::query()->value('slug') ?: 'gallery';
+    }
 } catch (\Throwable) {
     $aboutSlug = 'about';
     $programmesSlug = 'programmes';
     $fashionSlug = 'best-fashion-design-institute-in-mumbai';
     $interiorSlug = 'interior-design-institute-in-mumbai';
     $whyUsSlug = 'why-us';
+    $gallerySlug = 'gallery';
 }
 
-Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug, $whyUsSlug) {
+Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug, $whyUsSlug, $gallerySlug) {
     Route::get('/', 'home')->name('home');
     Route::get('/'.$aboutSlug, 'about')->name('about');
     if ($aboutSlug !== 'about') {
@@ -66,7 +73,10 @@ Route::controller(PageController::class)->group(function () use ($aboutSlug, $pr
     if ($whyUsSlug !== 'why-us') {
         Route::redirect('/why-us', '/'.$whyUsSlug, 301);
     }
-    Route::get('/gallery', 'gallery')->name('gallery');
+    Route::get('/'.$gallerySlug, 'gallery')->name('gallery');
+    if ($gallerySlug !== 'gallery') {
+        Route::redirect('/gallery', '/'.$gallerySlug, 301);
+    }
     Route::get('/blogs', 'blogs')->name('blogs');
     Route::get('/contact', 'contact')->name('contact');
     Route::get('/landing', 'landing')->name('landing');
@@ -122,5 +132,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/why-us/highlights/{highlight}/edit', [AdminWhyUsController::class, 'editHighlight'])->name('why-us.highlights.edit');
         Route::put('/why-us/highlights/{highlight}', [AdminWhyUsController::class, 'updateHighlight'])->name('why-us.highlights.update');
         Route::delete('/why-us/highlights/{highlight}', [AdminWhyUsController::class, 'destroyHighlight'])->name('why-us.highlights.destroy');
+
+        Route::get('/gallery', [AdminGalleryController::class, 'edit'])->name('gallery.edit');
+        Route::put('/gallery', [AdminGalleryController::class, 'update'])->name('gallery.update');
+        Route::get('/gallery/items/create', [AdminGalleryController::class, 'createItem'])->name('gallery.items.create');
+        Route::post('/gallery/items', [AdminGalleryController::class, 'storeItem'])->name('gallery.items.store');
+        Route::get('/gallery/items/{item}/edit', [AdminGalleryController::class, 'editItem'])->name('gallery.items.edit');
+        Route::put('/gallery/items/{item}', [AdminGalleryController::class, 'updateItem'])->name('gallery.items.update');
+        Route::delete('/gallery/items/{item}', [AdminGalleryController::class, 'destroyItem'])->name('gallery.items.destroy');
     });
 });

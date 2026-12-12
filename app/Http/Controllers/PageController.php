@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\AboutContent;
 use App\Models\AboutDirector;
+use App\Models\GalleryItem;
+use App\Models\GallerySetting;
 use App\Models\HeroSection;
 use App\Models\HeroSlide;
 use App\Models\ProgrammeCard;
@@ -24,6 +26,12 @@ class PageController extends Controller
         $programmeCards = ProgrammeCard::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
         $programmeCourses = $this->formattedCoursesPayload();
         $whyUs = WhyUsSetting::first();
+        $gallerySetting = GallerySetting::first();
+        $homeGalleryItems = GalleryItem::where('is_active', true)
+            ->where('show_on_home', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
         $heroSlides = HeroSlide::where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -35,7 +43,7 @@ class PageController extends Controller
             ])
             ->values();
 
-        return view('home', compact('hero', 'about', 'programmeSetting', 'programmeCards', 'programmeCourses', 'whyUs', 'heroSlides'));
+        return view('home', compact('hero', 'about', 'programmeSetting', 'programmeCards', 'programmeCourses', 'whyUs', 'gallerySetting', 'homeGalleryItems', 'heroSlides'));
     }
 
     public function about(): View
@@ -108,7 +116,13 @@ class PageController extends Controller
 
     public function gallery(): View
     {
-        return view('pages.gallery');
+        $gallerySetting = GallerySetting::first();
+        $galleryItems = GalleryItem::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return view('pages.gallery', compact('gallerySetting', 'galleryItems'));
     }
 
     public function blogs(): View

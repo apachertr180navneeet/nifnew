@@ -38,6 +38,12 @@ class DashboardController extends Controller
                 'url' => route('admin.why-us.edit'),
             ],
             [
+                'title' => 'Gallery & Home Showcase',
+                'description' => 'Home Gallery showcase, Gallery page photos, categories & SEO URL manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.gallery.edit'),
+            ],
+            [
                 'title' => 'Site Settings',
                 'description' => 'Global stats (Students, Placement, Satisfaction) jo multiple pages par show hote hain.',
                 'status' => 'Active',

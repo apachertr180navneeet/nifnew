@@ -322,28 +322,34 @@
     <img class="gal-tr" src="{{ asset('images/nif-img-18.jpg') }}" alt="" aria-hidden="true">
     <img class="gal-bl" src="{{ asset('images/nif-img-19.jpg') }}" alt="" aria-hidden="true">
     <div class="wrap">
-        <div class="gal-eyebrow"><span></span>GALLERY<span></span></div>
-        <h2 class="gal-title">A Glimpse Into <em>Campus Life</em></h2>
-        <p class="gal-sub">Experiential learning, creative exploration and vibrant student life—<br>see what makes NIF Global, Ghatkopar a hub for design talent.</p>
+        <div class="gal-eyebrow"><span></span>{{ $gallerySetting?->home_eyebrow ?? 'GALLERY' }}<span></span></div>
+        <h2 class="gal-title">{!! $gallerySetting?->home_title ?? 'A Glimpse Into <em>Campus Life</em>' !!}</h2>
+        <p class="gal-sub">{!! nl2br(e($gallerySetting?->home_subtitle ?? "Experiential learning, creative exploration and vibrant student life—\nsee what makes NIF Global, Ghatkopar a hub for design talent.")) !!}</p>
         <div class="gal-view">
             <button class="gal-arr l" aria-label="Previous">‹</button>
             <div class="gal-clip">
                 <div class="gal-track">
-                    <figure class="gal-item" data-cat="fashion events"><img src="{{ asset('images/gallery/gallery-01.jpg') }}" alt="NIF Global student design showcase"></figure>
-                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-03.jpg') }}" alt="Traditional jewellery and saree styling showcase"></figure>
-                    <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/gallery/gallery-04.jpg') }}" alt="NIF Global student designers and models"></figure>
-                    <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/gallery-05.jpg') }}" alt="Fashion design presentation at NIF Global Ghatkopar"></figure>
-                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-06.jpg') }}" alt="Editorial styling shoot at NIF Global"></figure>
-                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-07.jpg') }}" alt="Couture gown display at NIF Global"></figure>
-                    <figure class="gal-item" data-cat="campus"><img src="{{ asset('images/gallery/gallery-08.jpg') }}" alt="NIF Global fashion students group portrait"></figure>
-                    <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-09.jpg') }}" alt="Handcrafted pearl and kundan bangle design"></figure>
+                    @forelse (($homeGalleryItems ?? collect()) as $gItem)
+                        <figure class="gal-item" data-cat="{{ $gItem->category }}">
+                            <img src="{{ asset($gItem->image_path) }}" alt="{{ $gItem->alt_text ?: $gItem->title }}">
+                        </figure>
+                    @empty
+                        <figure class="gal-item" data-cat="fashion events"><img src="{{ asset('images/gallery/gallery-01.jpg') }}" alt="NIF Global student design showcase"></figure>
+                        <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-03.jpg') }}" alt="Traditional jewellery and saree styling showcase"></figure>
+                        <figure class="gal-item" data-cat="fashion campus"><img src="{{ asset('images/gallery/gallery-04.jpg') }}" alt="NIF Global student designers and models"></figure>
+                        <figure class="gal-item" data-cat="campus events"><img src="{{ asset('images/gallery/gallery-05.jpg') }}" alt="Fashion design presentation at NIF Global Ghatkopar"></figure>
+                        <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-06.jpg') }}" alt="Editorial styling shoot at NIF Global"></figure>
+                        <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-07.jpg') }}" alt="Couture gown display at NIF Global"></figure>
+                        <figure class="gal-item" data-cat="campus"><img src="{{ asset('images/gallery/gallery-08.jpg') }}" alt="NIF Global fashion students group portrait"></figure>
+                        <figure class="gal-item" data-cat="fashion"><img src="{{ asset('images/gallery/gallery-09.jpg') }}" alt="Handcrafted pearl and kundan bangle design"></figure>
+                    @endforelse
                 </div>
                 <p class="gal-empty">Photos coming soon.</p>
             </div>
             <button class="gal-arr r" aria-label="Next">›</button>
         </div>
         <div class="gal-dots"></div>
-        <a href="{{ route('gallery') }}" class="gal-btn">View Full Gallery</a>
+        <a href="{{ route('gallery') }}" class="gal-btn">{{ $gallerySetting?->home_btn_text ?? 'View Full Gallery' }}</a>
     </div>
 </section>
 
