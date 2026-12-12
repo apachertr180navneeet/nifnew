@@ -95,6 +95,16 @@ class HeroManagementTest extends TestCase
         ]);
 
         $this->actingAs($admin)
+            ->get(route('admin.hero.slides.create'))
+            ->assertOk()
+            ->assertSee('Create New Hero Slide');
+
+        $this->actingAs($admin)
+            ->get(route('admin.hero.slides.edit', $slide))
+            ->assertOk()
+            ->assertSee('Old Name');
+
+        $this->actingAs($admin)
             ->put(route('admin.hero.slides.update', $slide), [
                 'name' => 'New Name',
                 'role' => 'New Role',

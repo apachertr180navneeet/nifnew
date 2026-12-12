@@ -32,7 +32,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/hero', [AdminHeroController::class, 'edit'])->name('hero.edit');
         Route::put('/hero', [AdminHeroController::class, 'updateContent'])->name('hero.update');
+        Route::get('/hero/slides/create', [AdminHeroController::class, 'createSlide'])->name('hero.slides.create');
         Route::post('/hero/slides', [AdminHeroController::class, 'storeSlide'])->name('hero.slides.store');
+        Route::get('/hero/slides/{slide}/edit', [AdminHeroController::class, 'editSlide'])->name('hero.slides.edit');
         Route::put('/hero/slides/{slide}', [AdminHeroController::class, 'updateSlide'])->name('hero.slides.update');
         Route::delete('/hero/slides/{slide}', [AdminHeroController::class, 'destroySlide'])->name('hero.slides.destroy');
 

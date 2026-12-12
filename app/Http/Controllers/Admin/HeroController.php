@@ -50,6 +50,24 @@ class HeroController extends Controller
         return redirect()->route('admin.hero.edit')->with('status', 'Hero section content updated successfully.');
     }
 
+    public function createSlide(): View
+    {
+        $nextOrder = (HeroSlide::max('sort_order') ?? 0) + 1;
+
+        return view('admin.hero.slide-form', [
+            'slide' => null,
+            'nextOrder' => $nextOrder,
+        ]);
+    }
+
+    public function editSlide(HeroSlide $slide): View
+    {
+        return view('admin.hero.slide-form', [
+            'slide' => $slide,
+            'nextOrder' => $slide->sort_order,
+        ]);
+    }
+
     public function storeSlide(Request $request): RedirectResponse
     {
         $data = $request->validate([

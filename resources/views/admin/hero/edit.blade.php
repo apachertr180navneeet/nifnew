@@ -64,93 +64,58 @@
 </div>
 
 <div class="adm-panel">
-    <div class="adm-panel-head">
-        <div>
-            <h3>Add New Hero Slide</h3>
-            <p>Hero slider me naya mentor / highlight card add karein.</p>
-        </div>
-    </div>
-
-    <form method="POST" action="{{ route('admin.hero.slides.store') }}" enctype="multipart/form-data" class="adm-form">
-        @csrf
-        <div class="adm-form-grid">
-            <div class="adm-field">
-                <label for="new_name">Name</label>
-                <input id="new_name" type="text" name="name" placeholder="e.g. Manish Malhotra" required>
-            </div>
-            <div class="adm-field">
-                <label for="new_role">Subtitle / Role</label>
-                <input id="new_role" type="text" name="role" placeholder="e.g. Fashion Designer & Couturier" required>
-            </div>
-            <div class="adm-field">
-                <label for="new_image">Image</label>
-                <input id="new_image" type="file" name="image" accept="image/*" required class="adm-file-input">
-            </div>
-            <div class="adm-field">
-                <label for="new_order">Sort Order</label>
-                <input id="new_order" type="number" name="sort_order" value="{{ ($slides->max('sort_order') ?? 0) + 1 }}" min="0">
-            </div>
-        </div>
-        <div class="adm-form-actions">
-            <label class="adm-check">
-                <input type="checkbox" name="is_active" value="1" checked>
-                <span>Active</span>
-            </label>
-            <button type="submit" class="adm-btn">Add Slide</button>
-        </div>
-    </form>
-</div>
-
-<div class="adm-panel">
-    <div class="adm-panel-head">
+    <div class="adm-panel-head adm-panel-head-row">
         <div>
             <h3>Hero Slides ({{ $slides->count() }})</h3>
-            <p>Existing slides edit, reorder, active/inactive ya delete karein.</p>
+            <p>Slider cards list — naya slide add karne ke liye "+ Add Slide" par click karein, ya kisi slide ko edit/delete karein.</p>
         </div>
+        <a href="{{ route('admin.hero.slides.create') }}" class="adm-btn adm-btn-sm">+ Add New Slide</a>
     </div>
 
-    <div class="adm-slides-list">
-        @forelse($slides as $slide)
-            <div class="adm-slide-row">
-                <img src="{{ asset($slide->image_path) }}" alt="{{ $slide->name }}" class="adm-slide-thumb">
-
-                <form method="POST" action="{{ route('admin.hero.slides.update', $slide) }}" enctype="multipart/form-data" class="adm-slide-form">
-                    @csrf
-                    @method('PUT')
-                    <div class="adm-field">
-                        <label>Name</label>
-                        <input type="text" name="name" value="{{ $slide->name }}" required>
-                    </div>
-                    <div class="adm-field">
-                        <label>Role</label>
-                        <input type="text" name="role" value="{{ $slide->role }}" required>
-                    </div>
-                    <div class="adm-field">
-                        <label>Order</label>
-                        <input type="number" name="sort_order" value="{{ $slide->sort_order }}" min="0">
-                    </div>
-                    <div class="adm-field">
-                        <label>Replace Image (optional)</label>
-                        <input type="file" name="image" accept="image/*" class="adm-file-input">
-                    </div>
-                    <div class="adm-slide-btns">
-                        <label class="adm-check">
-                            <input type="checkbox" name="is_active" value="1" {{ $slide->is_active ? 'checked' : '' }}>
-                            <span>Active</span>
-                        </label>
-                        <button type="submit" class="adm-btn adm-btn-sm">Update</button>
-                    </div>
-                </form>
-
-                <form method="POST" action="{{ route('admin.hero.slides.destroy', $slide) }}" onsubmit="return confirm('Delete this slide?');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="adm-btn-danger">Delete</button>
-                </form>
-            </div>
-        @empty
-            <p class="adm-empty">No hero slides added yet.</p>
-        @endforelse
-    </div>
+    @if($slides->isEmpty())
+        <p class="adm-empty">No hero slides added yet.</p>
+    @else
+        <div class="adm-table-wrap">
+            <table class="adm-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Role / Subtitle</th>
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th class="adm-th-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($slides as $slide)
+                        <tr>
+                            <td>
+                                <img src="{{ asset($slide->image_path) }}" alt="{{ $slide->name }}" class="adm-table-thumb">
+                            </td>
+                            <td><strong>{{ $slide->name }}</strong></td>
+                            <td>{{ $slide->role }}</td>
+                            <td>{{ $slide->sort_order }}</td>
+                            <td>
+                                <span class="adm-badge {{ $slide->is_active ? 'is-live' : '' }}">
+                                    {{ $slide->is_active ? 'Active' : 'Inactive' }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="adm-table-actions">
+                                    <a href="{{ route('admin.hero.slides.edit', $slide) }}" class="adm-btn-outline">Edit</a>
+                                    <form method="POST" action="{{ route('admin.hero.slides.destroy', $slide) }}" onsubmit="return confirm('Delete this slide?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="adm-btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
 </div>
 @endsection
