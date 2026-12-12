@@ -11221,6 +11221,7 @@ section.fd-hero-strip.fd-hero-strip--collage {
     }
 
     .abp-hero-copy {
+        order: 1;
         text-align: center;
         display: flex;
         flex-direction: column;
