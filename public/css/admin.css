@@ -701,6 +701,78 @@ a {
     margin-top: 16px;
 }
 
+.adm-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 14px;
+    border: 1px solid var(--adm-border);
+}
+
+.adm-tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--adm-mute);
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s, color .2s;
+}
+
+.adm-tab-btn:hover {
+    background: var(--adm-cream);
+    color: var(--adm-plum);
+}
+
+.adm-tab-btn.is-active {
+    background: linear-gradient(135deg, #9e1b32, #6f0f24);
+    color: #fff;
+}
+
+.adm-tab-count {
+    font-size: .72rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .08);
+}
+
+.adm-tab-btn.is-active .adm-tab-count {
+    background: rgba(255, 255, 255, .2);
+    color: #fff;
+}
+
+.adm-tab-pane {
+    display: none;
+}
+
+.adm-tab-pane.is-active {
+    display: block;
+}
+
+.adm-sub-section-title {
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--adm-red);
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-sub-section-title:first-child {
+    margin-top: 0;
+}
+
 .adm-module-card p {
     font-size: .88rem;
     color: var(--adm-mute);
