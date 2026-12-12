@@ -52,8 +52,8 @@ class DashboardController extends Controller
             [
                 'title' => 'Enquiries & Leads',
                 'description' => 'Home, Contact aur Landing page forms ki enquiries manage karein.',
-                'status' => 'Next Step',
-                'url' => null,
+                'status' => 'Active',
+                'url' => route('admin.enquiries.index'),
             ],
             [
                 'title' => 'Programmes',
