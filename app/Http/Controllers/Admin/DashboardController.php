@@ -26,6 +26,12 @@ class DashboardController extends Controller
                 'url' => route('admin.about.edit'),
             ],
             [
+                'title' => 'Programmes & Courses',
+                'description' => 'Home Programmes cards, Certificate/Degree table, Programmes page & SEO manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.programmes.edit'),
+            ],
+            [
                 'title' => 'Site Settings',
                 'description' => 'Global stats (Students, Placement, Satisfaction) jo multiple pages par show hote hain.',
                 'status' => 'Active',

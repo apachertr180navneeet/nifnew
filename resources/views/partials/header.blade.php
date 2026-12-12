@@ -30,8 +30,8 @@
                 <li class="has-drop">
                     <a class="{{ request()->routeIs('programmes*') ? 'on' : '' }}" href="{{ route('programmes') }}">Programs <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
                     <ul class="drop-menu">
-                        <li><a class="{{ request()->routeIs('programmes.fashion') ? 'on' : '' }}" href="{{ route('programmes.fashion') }}">Best Fashion Design Institute in Mumbai – NIF Global</a></li>
-                        <li><a class="{{ request()->routeIs('programmes.interior') ? 'on' : '' }}" href="{{ route('programmes.interior') }}">Interior Design Institute in Mumbai – NIF Global</a></li>
+                        <li><a class="{{ request()->routeIs('programmes.fashion') ? 'on' : '' }}" href="{{ route('programmes.fashion') }}">{{ $navSpecialisations['fashion']->menu_label ?? 'Best Fashion Design Institute in Mumbai – NIF Global' }}</a></li>
+                        <li><a class="{{ request()->routeIs('programmes.interior') ? 'on' : '' }}" href="{{ route('programmes.interior') }}">{{ $navSpecialisations['interior']->menu_label ?? 'Interior Design Institute in Mumbai – NIF Global' }}</a></li>
                     </ul>
                 </li>
             </ul>
@@ -72,8 +72,8 @@
                         <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-label="Toggle Programs submenu">▾</button>
                     </div>
                     <ul class="mobile-sub">
-                        <li><a href="{{ route('programmes.fashion') }}">Best Fashion Design Institute in Mumbai – NIF Global</a></li>
-                        <li><a href="{{ route('programmes.interior') }}">Interior Design Institute in Mumbai – NIF Global</a></li>
+                        <li><a href="{{ route('programmes.fashion') }}">{{ $navSpecialisations['fashion']->menu_label ?? 'Best Fashion Design Institute in Mumbai – NIF Global' }}</a></li>
+                        <li><a href="{{ route('programmes.interior') }}">{{ $navSpecialisations['interior']->menu_label ?? 'Interior Design Institute in Mumbai – NIF Global' }}</a></li>
                     </ul>
                 </li>
                 <li><a href="{{ route('gallery') }}">Gallery</a></li>

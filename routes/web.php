@@ -4,31 +4,57 @@ use App\Http\Controllers\Admin\AboutController as AdminAboutController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
+use App\Http\Controllers\Admin\ProgrammeController as AdminProgrammeController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\PageController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Models\AboutContent;
+use App\Models\ProgrammeSetting;
+use App\Models\ProgrammeSpecialisation;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
 $aboutSlug = 'about';
+$programmesSlug = 'programmes';
+$fashionSlug = 'best-fashion-design-institute-in-mumbai';
+$interiorSlug = 'interior-design-institute-in-mumbai';
 try {
     if (Schema::hasTable('about_contents')) {
         $aboutSlug = AboutContent::query()->value('slug') ?: 'about';
     }
+    if (Schema::hasTable('programme_settings')) {
+        $programmesSlug = ProgrammeSetting::query()->value('slug') ?: 'programmes';
+    }
+    if (Schema::hasTable('programme_specialisations')) {
+        $specSlugs = ProgrammeSpecialisation::query()->pluck('slug', 'key');
+        $fashionSlug = $specSlugs['fashion'] ?? $fashionSlug;
+        $interiorSlug = $specSlugs['interior'] ?? $interiorSlug;
+    }
 } catch (\Throwable) {
     $aboutSlug = 'about';
+    $programmesSlug = 'programmes';
+    $fashionSlug = 'best-fashion-design-institute-in-mumbai';
+    $interiorSlug = 'interior-design-institute-in-mumbai';
 }
 
-Route::controller(PageController::class)->group(function () use ($aboutSlug) {
+Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug) {
     Route::get('/', 'home')->name('home');
     Route::get('/'.$aboutSlug, 'about')->name('about');
     if ($aboutSlug !== 'about') {
         Route::redirect('/about', '/'.$aboutSlug, 301);
     }
-    Route::get('/programmes', 'programmes')->name('programmes');
-    Route::get('/best-fashion-design-institute-in-mumbai', 'fashionDesign')->name('programmes.fashion');
-    Route::get('/interior-design-institute-in-mumbai', 'interiorDesign')->name('programmes.interior');
+    Route::get('/'.$programmesSlug, 'programmes')->name('programmes');
+    if ($programmesSlug !== 'programmes') {
+        Route::redirect('/programmes', '/'.$programmesSlug, 301);
+    }
+    Route::get('/'.$fashionSlug, 'fashionDesign')->name('programmes.fashion');
+    if ($fashionSlug !== 'best-fashion-design-institute-in-mumbai') {
+        Route::redirect('/best-fashion-design-institute-in-mumbai', '/'.$fashionSlug, 301);
+    }
+    Route::get('/'.$interiorSlug, 'interiorDesign')->name('programmes.interior');
+    if ($interiorSlug !== 'interior-design-institute-in-mumbai') {
+        Route::redirect('/interior-design-institute-in-mumbai', '/'.$interiorSlug, 301);
+    }
     Route::get('/why-us', 'whyUs')->name('why-us');
     Route::get('/gallery', 'gallery')->name('gallery');
     Route::get('/blogs', 'blogs')->name('blogs');
@@ -63,5 +89,20 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/about/directors/{director}/edit', [AdminAboutController::class, 'editDirector'])->name('about.directors.edit');
         Route::put('/about/directors/{director}', [AdminAboutController::class, 'updateDirector'])->name('about.directors.update');
         Route::delete('/about/directors/{director}', [AdminAboutController::class, 'destroyDirector'])->name('about.directors.destroy');
+
+        Route::get('/programmes', [AdminProgrammeController::class, 'edit'])->name('programmes.edit');
+        Route::put('/programmes', [AdminProgrammeController::class, 'updateSetting'])->name('programmes.update');
+        Route::get('/programmes/cards/create', [AdminProgrammeController::class, 'createCard'])->name('programmes.cards.create');
+        Route::post('/programmes/cards', [AdminProgrammeController::class, 'storeCard'])->name('programmes.cards.store');
+        Route::get('/programmes/cards/{card}/edit', [AdminProgrammeController::class, 'editCard'])->name('programmes.cards.edit');
+        Route::put('/programmes/cards/{card}', [AdminProgrammeController::class, 'updateCard'])->name('programmes.cards.update');
+        Route::delete('/programmes/cards/{card}', [AdminProgrammeController::class, 'destroyCard'])->name('programmes.cards.destroy');
+        Route::get('/programmes/courses/create', [AdminProgrammeController::class, 'createCourse'])->name('programmes.courses.create');
+        Route::post('/programmes/courses', [AdminProgrammeController::class, 'storeCourse'])->name('programmes.courses.store');
+        Route::get('/programmes/courses/{course}/edit', [AdminProgrammeController::class, 'editCourse'])->name('programmes.courses.edit');
+        Route::put('/programmes/courses/{course}', [AdminProgrammeController::class, 'updateCourse'])->name('programmes.courses.update');
+        Route::delete('/programmes/courses/{course}', [AdminProgrammeController::class, 'destroyCourse'])->name('programmes.courses.destroy');
+        Route::get('/programmes/pages/{specialisation}/edit', [AdminProgrammeController::class, 'editSpecialisation'])->name('programmes.specialisations.edit');
+        Route::put('/programmes/pages/{specialisation}', [AdminProgrammeController::class, 'updateSpecialisation'])->name('programmes.specialisations.update');
     });
 });

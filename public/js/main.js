@@ -1,9 +1,19 @@
 const P={f:[["4 Year Super Specialization Program","Class 10th or equivalent"],["3 Year Specialization Program","Class 10th or equivalent"],["2 Year Advanced Program","Class 10th or equivalent"],["1 Year Foundation Program","Class 10th or equivalent"],["2 Year Post Graduate Program","Class 10th or equivalent"],["4 Years – B. Des","Class 10th or equivalent"],["3 Years – B. Voc","Class 10th or equivalent"],["2 Years – M. Voc","Class 10th or equivalent"]]};
 P.i=P.f.map(([a,b])=>[a,b.replace("Fashion","Interior")]);
 const tb=document.getElementById("tb"),tbCert=document.getElementById("tbCert"),tbDeg=document.getElementById("tbDeg");
+const pArea=document.querySelector(".programme-table-area");
+let dbCourses=null;
+if(pArea&&pArea.dataset.courses){try{const parsed=JSON.parse(pArea.dataset.courses);if(parsed&&parsed.f&&(parsed.f.cert.length||parsed.f.deg.length||parsed.i.cert.length||parsed.i.deg.length)){dbCourses=parsed;}}catch(e){}}
 if(tb||tbCert||tbDeg){
 const rows=arr=>arr.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
 const show=k=>{
+if(dbCourses&&dbCourses[k]){
+const cert=dbCourses[k].cert||[],deg=dbCourses[k].deg||[];
+if(tb)tb.innerHTML=rows(cert.concat(deg));
+if(tbCert)tbCert.innerHTML=rows(cert);
+if(tbDeg)tbDeg.innerHTML=rows(deg);
+return;
+}
 if(tb)tb.innerHTML=rows(P[k]);
 if(tbCert)tbCert.innerHTML=rows(P[k].slice(0,5));
 if(tbDeg)tbDeg.innerHTML=rows(P[k].slice(5));

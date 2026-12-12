@@ -31,6 +31,9 @@
             <a href="{{ route('admin.about.edit') }}" class="{{ request()->routeIs('admin.about.*') ? 'is-active' : '' }}">
                 <span>About &amp; SEO</span>
             </a>
+            <a href="{{ route('admin.programmes.edit') }}" class="{{ request()->routeIs('admin.programmes.*') ? 'is-active' : '' }}">
+                <span>Programmes</span>
+            </a>
             <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">
                 <span>Site Settings</span>
             </a>

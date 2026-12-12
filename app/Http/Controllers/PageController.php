@@ -6,6 +6,10 @@ use App\Models\AboutContent;
 use App\Models\AboutDirector;
 use App\Models\HeroSection;
 use App\Models\HeroSlide;
+use App\Models\ProgrammeCard;
+use App\Models\ProgrammeCourse;
+use App\Models\ProgrammeSetting;
+use App\Models\ProgrammeSpecialisation;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -14,6 +18,9 @@ class PageController extends Controller
     {
         $hero = HeroSection::first();
         $about = AboutContent::first();
+        $programmeSetting = ProgrammeSetting::first();
+        $programmeCards = ProgrammeCard::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+        $programmeCourses = $this->formattedCoursesPayload();
         $heroSlides = HeroSlide::where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -25,7 +32,7 @@ class PageController extends Controller
             ])
             ->values();
 
-        return view('home', compact('hero', 'about', 'heroSlides'));
+        return view('home', compact('hero', 'about', 'programmeSetting', 'programmeCards', 'programmeCourses', 'heroSlides'));
     }
 
     public function about(): View
@@ -41,17 +48,48 @@ class PageController extends Controller
 
     public function programmes(): View
     {
-        return view('pages.programmes');
+        $programmeSetting = ProgrammeSetting::first();
+        $programmeCards = ProgrammeCard::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+        $programmeCourses = $this->formattedCoursesPayload();
+
+        return view('pages.programmes', compact('programmeSetting', 'programmeCards', 'programmeCourses'));
+    }
+
+    private function formattedCoursesPayload(): array
+    {
+        $courses = ProgrammeCourse::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $payload = ['f' => ['cert' => [], 'deg' => []], 'i' => ['cert' => [], 'deg' => []]];
+        foreach ($courses as $course) {
+            $catKey = $course->category === 'interior' ? 'i' : 'f';
+            $grpKey = $course->group_type === 'degree' ? 'deg' : 'cert';
+            $payload[$catKey][$grpKey][] = [$course->title, $course->eligibility];
+        }
+
+        return $payload;
     }
 
     public function fashionDesign(): View
     {
-        return view('pages.fashion-design');
+        $spec = ProgrammeSpecialisation::where('key', 'fashion')->first();
+        if (! $spec) {
+            return view('pages.fashion-design');
+        }
+
+        return view('pages.specialisation', compact('spec'));
     }
 
     public function interiorDesign(): View
     {
-        return view('pages.interior-design');
+        $spec = ProgrammeSpecialisation::where('key', 'interior')->first();
+        if (! $spec) {
+            return view('pages.interior-design');
+        }
+
+        return view('pages.specialisation', compact('spec'));
     }
 
     public function whyUs(): View

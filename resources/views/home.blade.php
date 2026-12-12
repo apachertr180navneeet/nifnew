@@ -88,73 +88,44 @@
     <div class="wrap">
         <div class="programme-top">
             <div class="programme-intro">
-                <div class="eyebrow">Explore Our</div>
-                <h2>Programmes</h2>
-                <p>Industry-relevant programmes in Fashion, Interior Design and Design Management.</p>
-                <a href="#programme-details" class="btn">Explore All Programmes</a>
+                <div class="eyebrow">{{ $programmeSetting?->home_eyebrow ?? 'Explore Our' }}</div>
+                <h2>{{ $programmeSetting?->home_heading ?? 'Programmes' }}</h2>
+                <p>{{ $programmeSetting?->home_subtitle ?? 'Industry-relevant programmes in Fashion, Interior Design and Design Management.' }}</p>
+                <a href="{{ $programmeSetting?->home_cta_url ?? '#programme-details' }}" class="btn">{{ $programmeSetting?->home_cta_text ?? 'Explore All Programmes' }}</a>
             </div>
             <div class="programme-cards">
-                <article class="programme-card">
-                    <img class="programme-photo" src="{{ asset('images/nif-img-06.jpg') }}" alt="Fashion Design">
-                    <div class="programme-card-copy">
-                        <h3>
-                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Zm0 0L8 5m6-2 2 2"/></svg></span>
-                            Fashion<br>Design
-                        </h3>
-                        <div class="programme-card-bottom">
-                            <p>From concept to collection — learn fashion with a global perspective.</p>
-                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Fashion Design"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                @php
+                    $cardIcons = [
+                        'fashion' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Zm0 0L8 5m6-2 2 2"/></svg>',
+                        'interior' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M5 11H3v8h18v-8h-2M5 15h14M6 19v3m12-3v3"/></svg>',
+                        'management' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg>',
+                        'beauty' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3zM5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17zm14-1l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>',
+                    ];
+                @endphp
+                @foreach(($programmeCards ?? []) as $card)
+                    <article class="programme-card">
+                        <img class="programme-photo" src="{{ asset($card->image_path) }}" alt="{{ $card->title }}">
+                        <div class="programme-card-copy">
+                            <h3>
+                                <span>{!! $cardIcons[$card->icon_key] ?? $cardIcons['fashion'] !!}</span>
+                                {{ $card->title }}
+                            </h3>
+                            <div class="programme-card-bottom">
+                                <p>{{ $card->description }}</p>
+                                <a href="{{ $card->link_url }}" class="programme-arrow" aria-label="Explore {{ $card->title }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                            </div>
                         </div>
-                    </div>
-                </article>
-                <article class="programme-card">
-                    <img class="programme-photo" src="{{ asset('images/nif-img-07.jpg') }}" alt="Interior Design">
-                    <div class="programme-card-copy">
-                        <h3>
-                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M5 11H3v8h18v-8h-2M5 15h14M6 19v3m12-3v3"/></svg></span>
-                            Interior<br>Design
-                        </h3>
-                        <div class="programme-card-bottom">
-                            <p>Design functional, aesthetic and modern spaces for real-world needs.</p>
-                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Interior Design"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-                        </div>
-                    </div>
-                </article>
-                <article class="programme-card">
-                    <img class="programme-photo" src="{{ asset('images/nif-img-08.jpg') }}" alt="Design and Retail Management">
-                    <div class="programme-card-copy">
-                        <h3>
-                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg></span>
-                            Design &amp; Retail<br>Management
-                        </h3>
-                        <div class="programme-card-bottom">
-                            <p>Blend creativity with business and build a career in the design industry.</p>
-                            <a href="#programme-details" class="programme-arrow" aria-label="Explore Design and Retail Management"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-                        </div>
-                    </div>
-                </article>
-                <article class="programme-card">
-                    <img class="programme-photo" src="{{ asset('images/programmes/school-of-beauty.jpg') }}" alt="School of Beauty">
-                    <div class="programme-card-copy">
-                        <h3>
-                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3zM5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17zm14-1l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg></span>
-                            School of<br>Beauty
-                        </h3>
-                        <div class="programme-card-bottom">
-                            <p>Master makeup artistry, hair design and beauty management with hands-on studio training.</p>
-                            <a href="#programme-details" class="programme-arrow" aria-label="Explore School of Beauty"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-                        </div>
-                    </div>
-                </article>
+                    </article>
+                @endforeach
             </div>
         </div>
 
         <div id="programme-details" class="programme-details">
             <aside class="programme-sidebar">
-                <h3>Our <br>Programmes <br>In Detail</h3>
+                <h3>{{ $programmeSetting?->detail_title ?? 'Our Programmes In Detail' }}</h3>
                 <img src="{{ asset('images/nif-img-09.png') }}" alt="Fashion illustration of a flowing red gown">
             </aside>
-            <div class="programme-table-area">
+            <div class="programme-table-area" data-courses='@json($programmeCourses ?? [])'>
                 <div class="tabs" role="tablist" aria-label="Programme category">
                     <button class="tab on" data-t="f" role="tab" aria-selected="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Zm0 0L8 5m6-2 2 2"/></svg>
@@ -201,8 +172,8 @@
                 </div>
                 <div class="programme-note">
                     <span class="programme-seal">♙</span>
-                    <b>All courses are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra.</b>
-                    <span>In addition to the above, the student will continue to get NIF Global / LST Certificates.</span>
+                    <b>{{ $programmeSetting?->note_bold ?? 'All courses are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra.' }}</b>
+                    <span>{{ $programmeSetting?->note_text ?? 'In addition to the above, the student will continue to get NIF Global / LST Certificates.' }}</span>
                 </div>
             </div>
         </div>

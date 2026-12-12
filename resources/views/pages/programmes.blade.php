@@ -1,47 +1,36 @@
 @extends('layouts.app')
 
-@section('title', 'Programmes – NIF Global Ghatkopar')
-@section('meta_description', 'Explore Fashion Design, Interior Design, and Design & Retail Management programmes at NIF Global Ghatkopar — certificate, diploma, B.Des, B.Voc, and M.Voc.')
+@section('title', $programmeSetting?->meta_title ?? 'Programmes – NIF Global Ghatkopar')
+@section('meta_description', $programmeSetting?->meta_description ?? 'Explore Fashion Design, Interior Design, and Design & Retail Management programmes at NIF Global Ghatkopar — certificate, diploma, B.Des, B.Voc, and M.Voc.')
+@if(!empty($programmeSetting?->meta_keywords))
+    @section('meta_keywords', $programmeSetting->meta_keywords)
+@endif
 
 @section('content')
 @include('partials.page-hero', [
-    'breadcrumb' => 'Programmes',
-    'heading' => 'Our Design <em>Programmes</em>',
-    'subtitle' => 'Industry-relevant certificate, diploma, undergraduate, and postgraduate programmes in Fashion, Interior Design, and Design Management.'
+    'breadcrumb' => $programmeSetting?->page_breadcrumb ?? 'Programmes',
+    'heading' => $programmeSetting?->page_heading ?? 'Our Design Programmes',
+    'subtitle' => $programmeSetting?->page_subtitle ?? 'Industry-relevant certificate, diploma, undergraduate, and postgraduate programmes in Fashion, Interior Design, and Design Management.'
 ])
 
 <section class="inner-sec">
     <div class="wrap">
-        <div class="eyebrow">Core Specialisations</div>
-        <h2>Choose Your Creative <em>Path</em></h2>
+        <div class="eyebrow">{{ $programmeSetting?->page_cards_eyebrow ?? 'Core Specialisations' }}</div>
+        <h2>{{ $programmeSetting?->page_cards_heading ?? 'Choose Your Creative Path' }}</h2>
         <div class="inner-cards-3">
-            <article class="inner-card">
-                <img src="{{ asset('images/nif-img-06.jpg') }}" alt="Fashion Design">
-                <div class="inner-card-body">
-                    <span class="inner-card-tag">Fashion</span>
-                    <h3>Fashion Design</h3>
-                    <p>Master illustration, pattern making, draping, textile science, garment construction, and runway collection development.</p>
-                    <a class="btn" href="#programme-details">View Eligibility →</a>
-                </div>
-            </article>
-            <article class="inner-card">
-                <img src="{{ asset('images/nif-img-07.jpg') }}" alt="Interior Design">
-                <div class="inner-card-body">
-                    <span class="inner-card-tag">Interior</span>
-                    <h3>Interior Design</h3>
-                    <p>Learn spatial planning, AutoCAD, 3D visualization, lighting, materials, and residential &amp; commercial interior execution.</p>
-                    <a class="btn" href="#programme-details">View Eligibility →</a>
-                </div>
-            </article>
-            <article class="inner-card">
-                <img src="{{ asset('images/nif-img-08.jpg') }}" alt="Design & Retail Management">
-                <div class="inner-card-body">
-                    <span class="inner-card-tag">Management</span>
-                    <h3>Design &amp; Retail Management</h3>
-                    <p>Combine creative direction with luxury retail, visual merchandising, fashion marketing, and brand strategy.</p>
-                    <a class="btn" href="{{ route('contact') }}">Enquire Now →</a>
-                </div>
-            </article>
+            @foreach(($programmeCards ?? []) as $card)
+                <article class="inner-card">
+                    <img src="{{ asset($card->image_path) }}" alt="{{ $card->title }}">
+                    <div class="inner-card-body">
+                        @if($card->tag)
+                            <span class="inner-card-tag">{{ $card->tag }}</span>
+                        @endif
+                        <h3>{{ $card->title }}</h3>
+                        <p>{{ $card->description }}</p>
+                        <a class="btn" href="{{ $card->link_url }}">Explore &rarr;</a>
+                    </div>
+                </article>
+            @endforeach
         </div>
     </div>
 </section>
@@ -50,10 +39,10 @@
     <div class="wrap">
         <div id="programme-details" class="programme-details">
             <aside class="programme-sidebar">
-                <h3>Our<br>Programmes<br>In Detail</h3>
+                <h3>{{ $programmeSetting?->detail_title ?? 'Our Programmes In Detail' }}</h3>
                 <img src="{{ asset('images/nif-img-09.png') }}" alt="Fashion illustration of a flowing red gown">
             </aside>
-            <div class="programme-table-area">
+            <div class="programme-table-area" data-courses='@json($programmeCourses ?? [])'>
                 <div class="tabs" role="tablist" aria-label="Programme category">
                     <button class="tab on" data-t="f" role="tab" aria-selected="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Zm0 0L8 5m6-2 2 2"/></svg>
@@ -77,8 +66,8 @@
                 </div>
                 <div class="programme-note">
                     <span class="programme-seal">♙</span>
-                    <b>All courses are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra.</b>
-                    <span>In addition to the above, the student will continue to get NIF Global / LST Certificates.</span>
+                    <b>{{ $programmeSetting?->note_bold ?? 'All courses are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra.' }}</b>
+                    <span>{{ $programmeSetting?->note_text ?? 'In addition to the above, the student will continue to get NIF Global / LST Certificates.' }}</span>
                 </div>
             </div>
         </div>
@@ -89,10 +78,10 @@
     <div class="wrap">
         <div class="cta-strip">
             <div>
-                <h2>Need Help Selecting the Right Course?</h2>
-                <p>Speak with our academic counsellors for personalised guidance on fees, EMI options, and 2027 admissions.</p>
+                <h2>{{ $programmeSetting?->cta_heading ?? 'Need Help Selecting the Right Course?' }}</h2>
+                <p>{{ $programmeSetting?->cta_text ?? 'Speak with our academic counsellors for personalised guidance on fees, EMI options, and 2027 admissions.' }}</p>
             </div>
-            <a class="btn" href="{{ route('contact') }}">Book Counselling</a>
+            <a class="btn" href="{{ $programmeSetting?->cta_btn_url ?? route('contact') }}">{{ $programmeSetting?->cta_btn_text ?? 'Book Counselling' }}</a>
         </div>
     </div>
 </section>
