@@ -8532,30 +8532,44 @@ header.header-dark {
     }
 
     .fd-pathways {
-        grid-template-columns: 1fr
+        grid-template-columns: repeat(2, minmax(0, 1fr))
     }
 
-    .fd-path-item {
-        border-right: 0;
+    .fd-pathways .fd-path-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        padding: 14px 10px;
+        border-right: 1px solid #dcc5c0;
         border-bottom: 1px solid #dcc5c0
     }
 
-    .fd-path-item:last-child {
+    .fd-pathways .fd-path-item:nth-child(2n) {
+        border-right: 0
+    }
+
+    .fd-pathways .fd-path-item:nth-last-child(-n+2) {
         border-bottom: 0
     }
 
     .fd-pillars {
-        grid-template-columns: 1fr
+        grid-template-columns: repeat(2, minmax(0, 1fr))
     }
 
     .fd-pillar {
-        border-right: 0;
+        border-right: 1px solid #dcc1c6;
         border-bottom: 1px solid #dcc1c6;
-        padding: 8px 12px;
-        justify-content: flex-start
+        padding: 12px 8px;
+        justify-content: center;
+        text-align: center
     }
 
-    .fd-pillar:last-child {
+    .fd-pillar:nth-child(2n) {
+        border-right: 0
+    }
+
+    .fd-pillar:nth-last-child(-n+2) {
         border-bottom: 0
     }
 
@@ -10899,7 +10913,7 @@ body:has(.wu-hero) header.header-dark::after {
 
 section.fd-hero-strip.fd-hero-strip--collage {
     width: 100%;
-    height: 500px;
+    height: auto;
     padding: 0;
     background: none;
 }
@@ -10907,8 +10921,8 @@ section.fd-hero-strip.fd-hero-strip--collage {
 .fd-hero-strip--collage img {
     width: 100%;
     max-width: none;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     object-position: center center;
     display: block;
     border-radius: 0;
@@ -11444,6 +11458,15 @@ section.fd-hero-strip.fd-hero-strip--collage {
 
     .wu-card svg {
         margin: 0 auto;
+    }
+
+    .fd-head h1 br {
+        display: none;
+    }
+
+    .fd-head h1 {
+        font-size: clamp(0.92rem, 4.1vw, 1.45rem);
+        white-space: nowrap;
     }
 }
 

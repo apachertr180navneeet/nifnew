@@ -6,13 +6,13 @@
 
 @section('content')
 <section class="fd-hero-strip fd-hero-strip--collage" aria-label="Fashion Design Studio">
-    <img src="{{ asset('images/programmes/fashion-hero-collage.jpg') }}?v={{ filemtime(public_path('images/programmes/fashion-hero-collage.jpg')) }}" alt="Fashion design student garments and showcase collage at NIF Global Ghatkopar">
+    <img src="{{ asset('images/programmes/NIF_Fashion_Design_1920x500.jpg.jpeg') }}?v={{ filemtime(public_path('images/programmes/NIF_Fashion_Design_1920x500.jpg.jpeg')) }}" alt="Fashion design student garments and showcase collage at NIF Global Ghatkopar">
 </section>
 
 <section class="fd-main">
     <div class="wrap">
         <div class="fd-head">
-            <h1>Best Fashion Design Institute in<br><em>Mumbai</em></h1>
+            <h1>Best Fashion Design Institute in <br><em>Mumbai</em></h1>
             <div class="fd-div"><span></span><i></i><span></span></div>
         </div>
 
