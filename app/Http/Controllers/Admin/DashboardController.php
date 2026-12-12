@@ -32,6 +32,12 @@ class DashboardController extends Controller
                 'url' => route('admin.programmes.edit'),
             ],
             [
+                'title' => 'Why Choose / Why Us',
+                'description' => 'Home Why Choose section, Why Us page highlights, stats, FAQs & SEO manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.why-us.edit'),
+            ],
+            [
                 'title' => 'Site Settings',
                 'description' => 'Global stats (Students, Placement, Satisfaction) jo multiple pages par show hote hain.',
                 'status' => 'Active',

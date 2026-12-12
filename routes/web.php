@@ -6,11 +6,13 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
 use App\Http\Controllers\Admin\ProgrammeController as AdminProgrammeController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
+use App\Http\Controllers\Admin\WhyUsController as AdminWhyUsController;
 use App\Http\Controllers\PageController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Models\AboutContent;
 use App\Models\ProgrammeSetting;
 use App\Models\ProgrammeSpecialisation;
+use App\Models\WhyUsSetting;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
@@ -18,6 +20,7 @@ $aboutSlug = 'about';
 $programmesSlug = 'programmes';
 $fashionSlug = 'best-fashion-design-institute-in-mumbai';
 $interiorSlug = 'interior-design-institute-in-mumbai';
+$whyUsSlug = 'why-us';
 try {
     if (Schema::hasTable('about_contents')) {
         $aboutSlug = AboutContent::query()->value('slug') ?: 'about';
@@ -30,14 +33,18 @@ try {
         $fashionSlug = $specSlugs['fashion'] ?? $fashionSlug;
         $interiorSlug = $specSlugs['interior'] ?? $interiorSlug;
     }
+    if (Schema::hasTable('why_us_settings')) {
+        $whyUsSlug = WhyUsSetting::query()->value('slug') ?: 'why-us';
+    }
 } catch (\Throwable) {
     $aboutSlug = 'about';
     $programmesSlug = 'programmes';
     $fashionSlug = 'best-fashion-design-institute-in-mumbai';
     $interiorSlug = 'interior-design-institute-in-mumbai';
+    $whyUsSlug = 'why-us';
 }
 
-Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug) {
+Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug, $whyUsSlug) {
     Route::get('/', 'home')->name('home');
     Route::get('/'.$aboutSlug, 'about')->name('about');
     if ($aboutSlug !== 'about') {
@@ -55,7 +62,10 @@ Route::controller(PageController::class)->group(function () use ($aboutSlug, $pr
     if ($interiorSlug !== 'interior-design-institute-in-mumbai') {
         Route::redirect('/interior-design-institute-in-mumbai', '/'.$interiorSlug, 301);
     }
-    Route::get('/why-us', 'whyUs')->name('why-us');
+    Route::get('/'.$whyUsSlug, 'whyUs')->name('why-us');
+    if ($whyUsSlug !== 'why-us') {
+        Route::redirect('/why-us', '/'.$whyUsSlug, 301);
+    }
     Route::get('/gallery', 'gallery')->name('gallery');
     Route::get('/blogs', 'blogs')->name('blogs');
     Route::get('/contact', 'contact')->name('contact');
@@ -104,5 +114,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/programmes/courses/{course}', [AdminProgrammeController::class, 'destroyCourse'])->name('programmes.courses.destroy');
         Route::get('/programmes/pages/{specialisation}/edit', [AdminProgrammeController::class, 'editSpecialisation'])->name('programmes.specialisations.edit');
         Route::put('/programmes/pages/{specialisation}', [AdminProgrammeController::class, 'updateSpecialisation'])->name('programmes.specialisations.update');
+
+        Route::get('/why-us', [AdminWhyUsController::class, 'edit'])->name('why-us.edit');
+        Route::put('/why-us', [AdminWhyUsController::class, 'update'])->name('why-us.update');
+        Route::get('/why-us/highlights/create', [AdminWhyUsController::class, 'createHighlight'])->name('why-us.highlights.create');
+        Route::post('/why-us/highlights', [AdminWhyUsController::class, 'storeHighlight'])->name('why-us.highlights.store');
+        Route::get('/why-us/highlights/{highlight}/edit', [AdminWhyUsController::class, 'editHighlight'])->name('why-us.highlights.edit');
+        Route::put('/why-us/highlights/{highlight}', [AdminWhyUsController::class, 'updateHighlight'])->name('why-us.highlights.update');
+        Route::delete('/why-us/highlights/{highlight}', [AdminWhyUsController::class, 'destroyHighlight'])->name('why-us.highlights.destroy');
     });
 });

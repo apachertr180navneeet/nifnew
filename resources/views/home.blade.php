@@ -191,45 +191,40 @@
             <div class="wc-img wc-img-2" role="img" aria-label="Gown sketch with paint palette"></div>
             <div class="wc-img wc-img-3" role="img" aria-label="Designer sketching at a desk"></div>
 
-            <div class="wc-eyebrow">WHY CHOOSE</div>
-            <h2 class="wc-title">Why Choose <br>NIF Global, <br><em>Ghatkopar?</em></h2>
-            <p class="wc-lead">A premier design institute shaping the future of Fashion, Interior, and Beauty Design with industry exposure, expert mentorship and career-focused learning.</p>
+            <div class="wc-eyebrow">{{ $whyUs?->home_eyebrow ?? 'WHY CHOOSE' }}</div>
+            <h2 class="wc-title">{{ $whyUs?->home_title ?? 'Why Choose NIF Global, Ghatkopar?' }}</h2>
+            <p class="wc-lead">{{ $whyUs?->home_lead ?? 'A premier design institute shaping the future of Fashion, Interior, and Beauty Design with industry exposure, expert mentorship and career-focused learning.' }}</p>
 
+            @php
+                $wcIcons = [
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>',
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l5-3v16M9 21V10h8v11M3 21h18M12 13h2M12 16h2"/></svg>',
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>',
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7M3 11v4c0 1.4 2.7 2.5 6 2.5M15 12c3 0 6 1 6 2.5v4c0 1.4-2.7 2.5-6 2.5s-6-1.1-6-2.5v-4"/></svg>',
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>',
+                ];
+                $wcCards = $whyUs?->home_cards ?? [
+                    ['title' => 'Hands-on Learning', 'desc' => 'Real-world projects, live assignments and expert mentorship.'],
+                    ['title' => 'State-of-the-Art Infrastructure', 'desc' => 'Modern design labs with latest tools and software for fashion, interior and beauty design.'],
+                    ['title' => 'Career-Oriented Focus', 'desc' => 'Resume-building, placement support and guidance for a successful career.'],
+                    ['title' => 'Global Exposure', 'desc' => 'International industry visits, internships and networking opportunities.'],
+                    ['title' => 'Flexible Payment Options', 'desc' => 'Easy EMI and 0% interest plans for hassle-free learning.'],
+                    ['title' => 'Proven Success Record', 'desc' => 'Our alumni work with top design houses, leading architecture firms and renowned beauty brands.'],
+                ];
+            @endphp
             <div class="wc-cards">
-                <article class="wc-card wc-c1">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>
-                    <h3>Hands-on <br>Learning</h3>
-                    <p>Real-world projects, live assignments and expert mentorship.</p>
-                </article>
-                <article class="wc-card wc-c2">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l5-3v16M9 21V10h8v11M3 21h18M12 13h2M12 16h2"/></svg>
-                    <h3>State-of-the-Art <br>Infrastructure</h3>
-                    <p>Modern design labs with latest tools and software for fashion, interior and beauty design.</p>
-                </article>
-                <article class="wc-card wc-c3">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>
-                    <h3>Career-Oriented <br>Focus</h3>
-                    <p>Resume-building, placement support and guidance for a successful career.</p>
-                </article>
-                <article class="wc-card wc-c4">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
-                    <h3>Global <br>Exposure</h3>
-                    <p>International industry visits, internships and networking opportunities.</p>
-                </article>
-                <article class="wc-card wc-c5">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7M3 11v4c0 1.4 2.7 2.5 6 2.5M15 12c3 0 6 1 6 2.5v4c0 1.4-2.7 2.5-6 2.5s-6-1.1-6-2.5v-4"/></svg>
-                    <h3>Flexible <br>Payment Options</h3>
-                    <p>Easy EMI and 0% interest plans for hassle-free learning.</p>
-                </article>
-                <article class="wc-card wc-c6">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>
-                    <h3>Proven <br>Success Record</h3>
-                    <p>Our alumni work with top design houses, leading architecture firms and renowned beauty brands.</p>
-                </article>
+                @foreach($wcCards as $idx => $wcCard)
+                    <article class="wc-card wc-c{{ $idx + 1 }}">
+                        {!! $wcIcons[$idx] ?? $wcIcons[0] !!}
+                        <h3>{{ $wcCard['title'] ?? '' }}</h3>
+                        <p>{{ $wcCard['desc'] ?? '' }}</p>
+                    </article>
+                @endforeach
             </div>
 
-            <a class="wc-cta" href="{{ route('contact') }}">
-                Explore More Reasons
+            <a class="wc-cta" href="{{ $whyUs?->home_cta_url ?? route('contact') }}">
+                {{ $whyUs?->home_cta_text ?? 'Explore More Reasons' }}
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
             </a>
         </div>

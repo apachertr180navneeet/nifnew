@@ -6224,7 +6224,8 @@ header {
     font-size: 48px;
     line-height: 50px;
     color: #4a0b17;
-    white-space: nowrap;
+    max-width: 520px;
+    white-space: normal;
     z-index: 3
 }
 

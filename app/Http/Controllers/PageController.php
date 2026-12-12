@@ -10,6 +10,8 @@ use App\Models\ProgrammeCard;
 use App\Models\ProgrammeCourse;
 use App\Models\ProgrammeSetting;
 use App\Models\ProgrammeSpecialisation;
+use App\Models\WhyUsHighlight;
+use App\Models\WhyUsSetting;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -21,6 +23,7 @@ class PageController extends Controller
         $programmeSetting = ProgrammeSetting::first();
         $programmeCards = ProgrammeCard::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
         $programmeCourses = $this->formattedCoursesPayload();
+        $whyUs = WhyUsSetting::first();
         $heroSlides = HeroSlide::where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -32,7 +35,7 @@ class PageController extends Controller
             ])
             ->values();
 
-        return view('home', compact('hero', 'about', 'programmeSetting', 'programmeCards', 'programmeCourses', 'heroSlides'));
+        return view('home', compact('hero', 'about', 'programmeSetting', 'programmeCards', 'programmeCourses', 'whyUs', 'heroSlides'));
     }
 
     public function about(): View
@@ -94,7 +97,13 @@ class PageController extends Controller
 
     public function whyUs(): View
     {
-        return view('pages.why-us');
+        $whyUs = WhyUsSetting::first();
+        $highlights = WhyUsHighlight::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return view('pages.why-us', compact('whyUs', 'highlights'));
     }
 
     public function gallery(): View
