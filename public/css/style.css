@@ -10977,14 +10977,16 @@ section.fd-hero-strip.fd-hero-strip--collage {
 
 @media(max-width:760px) {
     section.fd-hero-strip.fd-hero-strip--collage {
-        height: auto;
+        height: 31.25vw;
+        min-height: 118px;
         padding: 0;
     }
 
     .fd-hero-strip--collage img {
         width: 100%;
-        height: auto;
-        object-fit: contain;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
     }
 
     .hero .grid>div {
@@ -11458,15 +11460,6 @@ section.fd-hero-strip.fd-hero-strip--collage {
 
     .wu-card svg {
         margin: 0 auto;
-    }
-
-    .fd-head h1 br {
-        display: none;
-    }
-
-    .fd-head h1 {
-        font-size: clamp(0.92rem, 4.1vw, 1.45rem);
-        white-space: nowrap;
     }
 }
 

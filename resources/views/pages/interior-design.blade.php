@@ -12,7 +12,7 @@
 <section class="fd-main">
     <div class="wrap">
         <div class="fd-head">
-            <h1>Best Interior Design Institute in <br><em>Mumbai</em></h1>
+            <h1>Best Interior Design Institute in<br><em>Mumbai</em></h1>
             <div class="fd-div"><span></span><i></i><span></span></div>
         </div>
 
