@@ -66,15 +66,33 @@
     </div>
 </section>
 
-<section class="lp-featured">
-    <div class="wrap lp-featured-row">
-        <span class="lp-featured-label">As <em>Featured In</em></span>
-        <div class="lp-featured-logos">
-            <span>LAKMÉ<br><small>FASHION WEEK</small></span>
-            <span>LONDON<br><small>FASHION WEEK</small></span>
-            <span>NEW YORK<br><small>FASHION WEEK</small></span>
-            <span>DUBAI<br><small>FASHION WEEK</small></span>
-            <span class="lp-vogue">VOGUE</span>
+<div id="exposure" class="fwk">
+    <div class="wrap">
+        <div class="fbar">
+            <p>Be a part of the world of<br>design, fashion &amp; creativity</p>
+            <span>NEW YORK<br>FASHION<br>WEEK</span>
+            <span>LONDON<br>FASHION<br>WEEK</span>
+            <span>DUBAI<br>FASHION<br>WEEK</span>
+            <span>LAKMÉ<br>FASHION<br>WEEK</span>
+        </div>
+    </div>
+</div>
+
+<section id="partners" class="partners-sec" aria-label="Our Partners">
+    <div class="wrap">
+        <div class="partners-head">
+            <span></span>
+            <h3>Our Partners &amp; Associations</h3>
+            <span></span>
+        </div>
+        <div class="partners-grid">
+            <div class="partner-pill"><b>NSDC &amp; Govt. of Maharashtra</b><small>Skill India Approved &amp; Affiliated</small></div>
+            <div class="partner-pill"><b>LST</b><small>London School of Trends</small></div>
+            <div class="partner-pill"><b>NYFW</b><small>Global Showcase</small></div>
+            <div class="partner-pill"><b>LFW</b><small>London Fashion Week</small></div>
+            <div class="partner-pill"><b>DFW</b><small>Dubai Fashion Week</small></div>
+            <div class="partner-pill"><b>Lakmé</b><small>Fashion Week</small></div>
+            <div class="partner-pill"><b>NIF Global</b><small>Academic Network</small></div>
         </div>
     </div>
 </section>
@@ -300,17 +318,85 @@
 
 @include('partials.sticky-cta')
 
+<div class="admission-popup lp-enquire-popup" id="lpEnquirePopup" role="dialog" aria-modal="true" aria-label="Enquire Now" aria-hidden="true">
+    <div class="admission-popup-backdrop" data-lp-popup-close></div>
+    <div class="lp-enquire-card lp-enquire-popup-card">
+        <button type="button" class="admission-popup-close" data-lp-popup-close aria-label="Close enquire popup">&times;</button>
+        <h2>Enquire Now</h2>
+        <form class="lp-enquire-form" id="lpPopupEnquireForm">
+            <div class="lp-field">
+                <input type="text" name="name" placeholder="Name" aria-label="Name" required>
+            </div>
+            <div class="lp-field">
+                <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+            </div>
+            <div class="lp-field lp-phone-field">
+                <span class="lp-phone-prefix" aria-hidden="true">🇮🇳 ▾</span>
+                <input type="tel" name="phone" placeholder="Phone" aria-label="Phone" pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+            <div class="lp-field">
+                <select name="course" aria-label="Select Course" required>
+                    <option value="" selected disabled>Select Course</option>
+                    <option value="Fashion Design">Fashion Design</option>
+                    <option value="Interior Design">Interior Design</option>
+                    <option value="School of Beauty">School of Beauty</option>
+                    <option value="Design & Retail Management">Design &amp; Retail Management</option>
+                    <option value="B.Des / B.Voc / M.Voc / BBA">B.Des / B.Voc / M.Voc / BBA</option>
+                </select>
+            </div>
+            <button type="submit" class="btn lp-submit-btn">Submit</button>
+            <p class="lp-form-msg" id="lpPopupFormMsg" hidden></p>
+        </form>
+    </div>
+</div>
+
 <script src="{{ asset('js/main.js') }}?v={{ filemtime(public_path('js/main.js')) }}" defer></script>
 <script>
 (function(){
     var f=document.getElementById('lpEnquireForm'),msg=document.getElementById('lpFormMsg');
-    if(!f||!msg)return;
-    f.addEventListener('submit',function(e){
-        e.preventDefault();
-        msg.textContent='Thank you! Our admissions counsellor will contact you shortly.';
-        msg.hidden=false;
-        f.reset();
-    });
+    if(f&&msg){
+        f.addEventListener('submit',function(e){
+            e.preventDefault();
+            msg.textContent='Thank you! Our admissions counsellor will contact you shortly.';
+            msg.hidden=false;
+            f.reset();
+        });
+    }
+
+    var popup=document.getElementById('lpEnquirePopup');
+    var pf=document.getElementById('lpPopupEnquireForm'),pmsg=document.getElementById('lpPopupFormMsg');
+    if(popup){
+        function openLpPopup(){
+            popup.classList.add('is-open');
+            popup.setAttribute('aria-hidden','false');
+            document.body.classList.add('popup-open');
+        }
+        function closeLpPopup(){
+            popup.classList.remove('is-open');
+            popup.setAttribute('aria-hidden','true');
+            document.body.classList.remove('popup-open');
+        }
+        popup.querySelectorAll('[data-lp-popup-close]').forEach(function(el){
+            el.addEventListener('click',closeLpPopup);
+        });
+        document.addEventListener('keydown',function(e){
+            if(e.key==='Escape'&&popup.classList.contains('is-open')){
+                closeLpPopup();
+            }
+        });
+        if(pf&&pmsg){
+            pf.addEventListener('submit',function(e){
+                e.preventDefault();
+                pmsg.textContent='Thank you! Our admissions counsellor will contact you shortly.';
+                pmsg.hidden=false;
+                pf.reset();
+                setTimeout(closeLpPopup,1800);
+            });
+        }
+        var delay=800;
+        if(document.readyState==='complete'){setTimeout(openLpPopup,delay);}
+        else{window.addEventListener('load',function(){setTimeout(openLpPopup,delay);});}
+    }
 })();
 </script>
 </body>

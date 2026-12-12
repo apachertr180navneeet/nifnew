@@ -10534,6 +10534,47 @@ footer.lp-footer {
         min-height: auto
     }
 
+    .lp-hero-copy {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center
+    }
+
+    .lp-hero-btn,
+    .lp-submit-btn {
+        margin-left: auto;
+        margin-right: auto;
+        justify-content: center
+    }
+
+    .lp-enquire-card h2,
+    .lp-featured-row,
+    .lp-mentors-copy,
+    .lp-footer-row {
+        text-align: center
+    }
+
+    .lp-prog-head {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px
+    }
+
+    .lp-mentors-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center
+    }
+
+    .lp-featured-logos span:last-child:nth-child(odd),
+    .lp-mentor-cards .lp-mentor-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 6px);
+        justify-self: center
+    }
+
     .lp-hero-overlay {
         background: linear-gradient(180deg, rgba(35, 6, 18, .84) 0%, rgba(35, 6, 18, .78) 100%)
     }
@@ -11561,4 +11602,12 @@ body.popup-open .sticky-cta-bar {
         padding: 10px 12px;
         font-size: .88rem;
     }
+}
+
+.lp-enquire-popup-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 400px;
+    animation: popupIn .28s ease;
 }
