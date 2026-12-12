@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
+use App\Http\Controllers\Admin\LandingController as AdminLandingController;
 use App\Http\Controllers\Admin\ProgrammeController as AdminProgrammeController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Admin\WhyUsController as AdminWhyUsController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Models\AboutContent;
 use App\Models\GallerySetting;
+use App\Models\LandingSetting;
 use App\Models\ProgrammeSetting;
 use App\Models\ProgrammeSpecialisation;
 use App\Models\SiteSetting;
@@ -28,6 +30,7 @@ $interiorSlug = 'interior-design-institute-in-mumbai';
 $whyUsSlug = 'why-us';
 $gallerySlug = 'gallery';
 $contactSlug = 'contact';
+$landingSlug = 'landing';
 try {
     if (Schema::hasTable('about_contents')) {
         $aboutSlug = AboutContent::query()->value('slug') ?: 'about';
@@ -49,6 +52,9 @@ try {
     if (Schema::hasTable('site_settings')) {
         $contactSlug = SiteSetting::query()->where('key', 'contact_slug')->value('value') ?: 'contact';
     }
+    if (Schema::hasTable('landing_settings')) {
+        $landingSlug = LandingSetting::query()->value('slug') ?: 'landing';
+    }
 } catch (\Throwable) {
     $aboutSlug = 'about';
     $programmesSlug = 'programmes';
@@ -57,9 +63,10 @@ try {
     $whyUsSlug = 'why-us';
     $gallerySlug = 'gallery';
     $contactSlug = 'contact';
+    $landingSlug = 'landing';
 }
 
-Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug, $whyUsSlug, $gallerySlug, $contactSlug) {
+Route::controller(PageController::class)->group(function () use ($aboutSlug, $programmesSlug, $fashionSlug, $interiorSlug, $whyUsSlug, $gallerySlug, $contactSlug, $landingSlug) {
     Route::get('/', 'home')->name('home');
     Route::get('/'.$aboutSlug, 'about')->name('about');
     if ($aboutSlug !== 'about') {
@@ -90,7 +97,10 @@ Route::controller(PageController::class)->group(function () use ($aboutSlug, $pr
     if ($contactSlug !== 'contact') {
         Route::redirect('/contact', '/'.$contactSlug, 301);
     }
-    Route::get('/landing', 'landing')->name('landing');
+    Route::get('/'.$landingSlug, 'landing')->name('landing');
+    if ($landingSlug !== 'landing') {
+        Route::redirect('/landing', '/'.$landingSlug, 301);
+    }
 });
 
 Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
@@ -157,5 +167,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/enquiries', [AdminEnquiryController::class, 'index'])->name('enquiries.index');
         Route::patch('/enquiries/{enquiry}/status', [AdminEnquiryController::class, 'updateStatus'])->name('enquiries.status');
         Route::delete('/enquiries/{enquiry}', [AdminEnquiryController::class, 'destroy'])->name('enquiries.destroy');
+
+        Route::get('/landing', [AdminLandingController::class, 'edit'])->name('landing.edit');
+        Route::put('/landing', [AdminLandingController::class, 'update'])->name('landing.update');
     });
 });

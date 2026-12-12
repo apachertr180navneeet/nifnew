@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Enquiry;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class EnquiryController extends Controller
 {
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $data = $request->validate([
             'source' => ['nullable', 'string', 'max:40'],
@@ -29,8 +30,17 @@ class EnquiryController extends Controller
             'status' => 'new',
         ]);
 
+        $successMessage = 'Thank you! Our admissions counsellor will contact you shortly.';
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => $successMessage,
+            ]);
+        }
+
         return redirect()
             ->to(url()->previous() . '#contactForm')
-            ->with('contact_success', 'Thank you! Your enquiry has been submitted. Our team will contact you shortly.');
+            ->with('contact_success', $successMessage);
     }
 }

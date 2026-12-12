@@ -50,6 +50,12 @@ class DashboardController extends Controller
                 'url' => route('admin.settings.edit'),
             ],
             [
+                'title' => 'Landing Page',
+                'description' => 'Landing page hero, partners, highlights, programmes, mentors & SEO manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.landing.edit'),
+            ],
+            [
                 'title' => 'Enquiries & Leads',
                 'description' => 'Home, Contact aur Landing page forms ki enquiries manage karein.',
                 'status' => 'Active',

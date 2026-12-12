@@ -8,6 +8,7 @@ use App\Models\GalleryItem;
 use App\Models\GallerySetting;
 use App\Models\HeroSection;
 use App\Models\HeroSlide;
+use App\Models\LandingSetting;
 use App\Models\ProgrammeCard;
 use App\Models\ProgrammeCourse;
 use App\Models\ProgrammeSetting;
@@ -137,6 +138,14 @@ class PageController extends Controller
 
     public function landing(): View
     {
-        return view('pages.landing');
+        $landing = LandingSetting::first();
+        $gallerySetting = GallerySetting::first();
+        $galleryItems = GalleryItem::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->limit(14)
+            ->get();
+
+        return view('pages.landing', compact('landing', 'gallerySetting', 'galleryItems'));
     }
 }
