@@ -314,3 +314,24 @@ document.querySelectorAll('.fq,.wu-fq').forEach(function(d){d.addEventListener('
     initMobileSlider('.wc-cards','.wc-card',3200);
     initMobileSlider('.programme-cards','.programme-card',3400);
 })();
+
+(function(){
+    var bar=document.getElementById('stickyCtaBar');
+    if(!bar)return;
+    var ticking=false;
+    function update(){
+        ticking=false;
+        var doc=document.documentElement;
+        var atBottom=(window.scrollY+window.innerHeight)>=(doc.scrollHeight-120);
+        bar.classList.toggle('is-hidden',atBottom);
+    }
+    function onScroll(){
+        if(!ticking){
+            ticking=true;
+            window.requestAnimationFrame(update);
+        }
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll,{passive:true});
+    update();
+})();

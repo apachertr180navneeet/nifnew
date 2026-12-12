@@ -147,7 +147,7 @@
 
         <div id="programme-details" class="programme-details">
             <aside class="programme-sidebar">
-                <h3>Our<br>Programmes<br>In Detail</h3>
+                <h3>Our <br>Programmes <br>In Detail</h3>
                 <img src="{{ asset('images/nif-img-09.png') }}" alt="Fashion illustration of a flowing red gown">
             </aside>
             <div class="programme-table-area">

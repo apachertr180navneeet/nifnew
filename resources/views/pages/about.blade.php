@@ -86,7 +86,7 @@
             <img src="{{ asset('images/about-page/mission-vision-session.jpg') }}" alt="NIF Global Ghatkopar design session">
         </div>
         <div class="abp-mv-title">
-            <h2>Our<br>Mission &amp;<br><em>Vision</em></h2>
+            <h2>Our <br>Mission &amp; <br><em>Vision</em></h2>
         </div>
         <div class="abp-mv-items">
             <div class="abp-mv-item">
