@@ -219,6 +219,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
             return response('<pre>'.e(Artisan::output()).'</pre><p><a href="'.route('admin.dashboard').'">&larr; Back to Dashboard</a></p>');
         })->name('migrate');
+
+        Route::get('/seed-blogs', function () {
+            Artisan::call('db:seed', ['--class' => 'BlogSeeder', '--force' => true]);
+
+            return response('<pre>'.e(Artisan::output()).'</pre><p><a href="'.route('admin.blogs.index').'">&larr; Back to Blogs</a></p>');
+        })->name('seed-blogs');
     });
 });
 

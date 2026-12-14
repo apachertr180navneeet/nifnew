@@ -158,5 +158,35 @@ class BlogSeeder extends Seeder
                 ]);
             }
         }
+
+        $dataFiles = glob(__DIR__.'/data/*.json') ?: [];
+        foreach ($dataFiles as $extraFile) {
+            if (! is_file($extraFile)) {
+                continue;
+            }
+            $extra = json_decode((string) file_get_contents($extraFile), true);
+            if (! is_array($extra) || empty($extra['slug'])) {
+                continue;
+            }
+            Blog::updateOrCreate(
+                ['slug' => $extra['slug']],
+                [
+                    'title' => $extra['title'],
+                    'category' => $extra['category'] ?? 'fashion',
+                    'category_label' => $extra['category_label'] ?? 'FASHION DESIGN',
+                    'excerpt' => $extra['excerpt'] ?? '',
+                    'content' => $extra['content'] ?? '',
+                    'image_path' => $extra['image_path'] ?? 'images/why-choose/wu-hero-studio.jpg',
+                    'published_at' => $extra['published_at'] ?? now()->toDateString(),
+                    'is_featured' => false,
+                    'show_on_home' => false,
+                    'sort_order' => 0,
+                    'is_active' => true,
+                    'meta_title' => $extra['meta_title'] ?? $extra['title'],
+                    'meta_description' => $extra['meta_description'] ?? ($extra['excerpt'] ?? ''),
+                    'meta_keywords' => $extra['meta_keywords'] ?? '',
+                ]
+            );
+        }
     }
 }
