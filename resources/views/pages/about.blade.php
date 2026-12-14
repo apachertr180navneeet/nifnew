@@ -45,10 +45,20 @@
             <div class="abp-directors-grid">
                 @foreach($directors as $director)
                     <article class="abp-director-card">
-                        <img src="{{ asset($director->image_path) }}" alt="{{ $director->name }} — {{ $director->role }}">
-                        <h3>{{ $director->name }}</h3>
-                        <span class="abp-role">{{ $director->role }}</span>
-                        <p>{{ $director->bio }}</p>
+                        @if(!empty($director->slug))
+                            <a href="{{ route('directors.show', $director->slug) }}" style="display:block;color:inherit;text-decoration:none;">
+                                <img src="{{ asset($director->image_path) }}" alt="{{ $director->name }} — {{ $director->role }}">
+                                <h3>{{ $director->name }}</h3>
+                                <span class="abp-role">{{ $director->role }}</span>
+                                <p>{{ $director->bio }}</p>
+                                <span style="display:inline-block;margin-top:8px;color:#8b0d29;font-size:.86rem;font-weight:600;">Read More &rarr;</span>
+                            </a>
+                        @else
+                            <img src="{{ asset($director->image_path) }}" alt="{{ $director->name }} — {{ $director->role }}">
+                            <h3>{{ $director->name }}</h3>
+                            <span class="abp-role">{{ $director->role }}</span>
+                            <p>{{ $director->bio }}</p>
+                        @endif
                     </article>
                 @endforeach
             </div>

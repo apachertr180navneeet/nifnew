@@ -25,6 +25,7 @@ use App\Models\ProgrammeSetting;
 use App\Models\ProgrammeSpecialisation;
 use App\Models\SiteSetting;
 use App\Models\WhyUsSetting;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
@@ -212,5 +213,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/blogs/{blog}/edit', [AdminBlogController::class, 'edit'])->name('blogs.edit');
         Route::put('/blogs/{blog}', [AdminBlogController::class, 'update'])->name('blogs.update');
         Route::delete('/blogs/{blog}', [AdminBlogController::class, 'destroy'])->name('blogs.destroy');
+
+        Route::get('/migrate', function () {
+            Artisan::call('migrate', ['--force' => true]);
+
+            return response('<pre>'.e(Artisan::output()).'</pre><p><a href="'.route('admin.dashboard').'">&larr; Back to Dashboard</a></p>');
+        })->name('migrate');
     });
 });
+
+Route::get('/{slug}', [PageController::class, 'directorShow'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('directors.show');

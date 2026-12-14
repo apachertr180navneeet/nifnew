@@ -159,21 +159,35 @@ class AboutController extends Controller
 
     public function storeDirector(Request $request): RedirectResponse
     {
+        $request->merge([
+            'slug' => Str::slug((string) ($request->input('slug') ?: $request->input('name'))),
+        ]);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
+            'slug' => ['required', 'string', 'max:160', Rule::unique('about_directors', 'slug'), Rule::notIn(self::RESERVED_SLUGS)],
             'role' => ['required', 'string', 'max:100'],
             'bio' => ['required', 'string', 'max:1000'],
+            'full_message' => ['nullable', 'string'],
             'image' => ['required', 'image', 'max:4096'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string', 'max:500'],
+            'meta_keywords' => ['nullable', 'string', 'max:500'],
         ]);
 
         AboutDirector::create([
             'name' => $data['name'],
+            'slug' => $data['slug'],
             'role' => $data['role'],
             'bio' => $data['bio'],
+            'full_message' => $data['full_message'] ?? null,
             'image_path' => $this->uploadImage($request->file('image')),
             'sort_order' => $data['sort_order'] ?? (AboutDirector::max('sort_order') + 1),
             'is_active' => $request->boolean('is_active', true),
+            'meta_title' => ($data['meta_title'] ?? null) ?: $data['name'].' – '.$data['role'].' | NIF Global Ghatkopar',
+            'meta_description' => ($data['meta_description'] ?? null) ?: Str::limit($data['bio'], 155, ''),
+            'meta_keywords' => $data['meta_keywords'] ?? '',
         ]);
 
         return redirect()->route('admin.about.edit')->with('status', 'Director added successfully.');
@@ -189,12 +203,21 @@ class AboutController extends Controller
 
     public function updateDirector(Request $request, AboutDirector $director): RedirectResponse
     {
+        $request->merge([
+            'slug' => Str::slug((string) ($request->input('slug') ?: $request->input('name'))),
+        ]);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
+            'slug' => ['required', 'string', 'max:160', Rule::unique('about_directors', 'slug')->ignore($director->id), Rule::notIn(self::RESERVED_SLUGS)],
             'role' => ['required', 'string', 'max:100'],
             'bio' => ['required', 'string', 'max:1000'],
+            'full_message' => ['nullable', 'string'],
             'image' => ['nullable', 'image', 'max:4096'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string', 'max:500'],
+            'meta_keywords' => ['nullable', 'string', 'max:500'],
         ]);
 
         $imagePath = $director->image_path;
@@ -205,11 +228,16 @@ class AboutController extends Controller
 
         $director->update([
             'name' => $data['name'],
+            'slug' => $data['slug'],
             'role' => $data['role'],
             'bio' => $data['bio'],
+            'full_message' => $data['full_message'] ?? $director->full_message,
             'image_path' => $imagePath,
             'sort_order' => $data['sort_order'] ?? $director->sort_order,
             'is_active' => $request->boolean('is_active'),
+            'meta_title' => ($data['meta_title'] ?? null) ?: $data['name'].' – '.$data['role'].' | NIF Global Ghatkopar',
+            'meta_description' => ($data['meta_description'] ?? null) ?: Str::limit($data['bio'], 155, ''),
+            'meta_keywords' => $data['meta_keywords'] ?? '',
         ]);
 
         return redirect()->route('admin.about.edit')->with('status', 'Director updated successfully.');

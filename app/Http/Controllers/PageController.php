@@ -75,6 +75,21 @@ class PageController extends Controller
         return view('pages.about', compact('about', 'directors'));
     }
 
+    public function directorShow(string $slug): View
+    {
+        $director = AboutDirector::where('slug', $slug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $otherDirectors = AboutDirector::where('is_active', true)
+            ->where('id', '!=', $director->id)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return view('pages.director-show', compact('director', 'otherDirectors'));
+    }
+
     public function programmes(): View
     {
         $programmeSetting = ProgrammeSetting::first();
