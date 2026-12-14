@@ -37,13 +37,26 @@ class BlogController extends Controller
         'student' => 'Student Life',
     ];
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $blogs = Blog::orderBy('sort_order')->orderByDesc('published_at')->orderByDesc('id')->get();
+        $search = trim((string) $request->query('q', ''));
+        $blogs = Blog::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', '%'.$search.'%')
+                        ->orWhere('slug', 'like', '%'.$search.'%');
+                });
+            })
+            ->orderBy('sort_order')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get();
+
+        $totalBlogsCount = Blog::count();
         $blogSetting = BlogSetting::first();
         $categories = self::CATEGORIES;
 
-        return view('admin.blogs.index', compact('blogs', 'blogSetting', 'categories'));
+        return view('admin.blogs.index', compact('blogs', 'totalBlogsCount', 'search', 'blogSetting', 'categories'));
     }
 
     public function updateSettings(Request $request): RedirectResponse

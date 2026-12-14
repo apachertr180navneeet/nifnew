@@ -21,7 +21,7 @@
 
 <div class="adm-tabs" id="blogsTabs" role="tablist">
     <button type="button" class="adm-tab-btn {{ $activeTab === 'posts' ? 'is-active' : '' }}" data-tab="posts" role="tab">
-        All Blogs <span class="adm-tab-count">{{ $blogs->count() }}</span>
+        All Blogs <span class="adm-tab-count">{{ $totalBlogsCount ?? $blogs->count() }}</span>
     </button>
     <button type="button" class="adm-tab-btn {{ $activeTab === 'seo' ? 'is-active' : '' }}" data-tab="seo" role="tab">
         Page Content &amp; SEO
@@ -32,7 +32,7 @@
     <div class="adm-panel">
         <div class="adm-panel-head adm-panel-head-row">
             <div>
-                <h3>All Blog Articles ({{ $blogs->count() }})</h3>
+                <h3>All Blog Articles (<span id="blogVisibleCount">{{ $blogs->count() }}</span>)</h3>
                 <p>Blog posts add, edit ya delete karein. Har post ka apna SEO-friendly URL aur CKEditor rich content hota hai.</p>
             </div>
             <div style="display:flex;gap:10px;align-items:center;">
@@ -41,11 +41,27 @@
             </div>
         </div>
 
+        <form method="GET" action="{{ route('admin.blogs.index') }}" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+            <input type="hidden" name="tab" value="posts">
+            <input
+                type="search"
+                id="blogSearchInput"
+                name="q"
+                value="{{ $search ?? '' }}"
+                placeholder="Search by title or slug..."
+                style="flex:1;min-width:220px;max-width:420px;height:42px;padding:0 14px;border:1px solid #dcc5c0;border-radius:10px;font:inherit;background:#fff;"
+            >
+            <button type="submit" class="adm-btn adm-btn-sm">Search</button>
+            @if(!empty($search))
+                <a href="{{ route('admin.blogs.index', ['tab' => 'posts']) }}" class="adm-btn-outline">Reset</a>
+            @endif
+        </form>
+
         @if($blogs->isEmpty())
-            <p class="adm-empty">No blog posts found yet.</p>
+            <p class="adm-empty">No blog posts found{{ !empty($search) ? ' matching "' . e($search) . '"' : '' }}.</p>
         @else
             <div class="adm-table-wrap">
-                <table class="adm-table">
+                <table class="adm-table" id="blogsTable">
                     <thead>
                         <tr>
                             <th>Image</th>
@@ -59,7 +75,7 @@
                     </thead>
                     <tbody>
                         @foreach($blogs as $blog)
-                            <tr>
+                            <tr data-search="{{ strtolower($blog->title . ' ' . $blog->slug) }}">
                                 <td><img src="{{ asset($blog->image_path) }}" alt="{{ $blog->title }}" class="adm-table-thumb"></td>
                                 <td>
                                     <strong>{{ $blog->title }}</strong>
@@ -208,6 +224,23 @@
             activate(btn.dataset.tab);
         });
     });
+
+    var searchInput = document.getElementById('blogSearchInput');
+    var tableRows = document.querySelectorAll('#blogsTable tbody tr[data-search]');
+    var countEl = document.getElementById('blogVisibleCount');
+    if (searchInput && tableRows.length) {
+        searchInput.addEventListener('input', function () {
+            var q = searchInput.value.trim().toLowerCase();
+            var visible = 0;
+            tableRows.forEach(function (row) {
+                var hay = row.getAttribute('data-search') || '';
+                var match = q === '' || hay.indexOf(q) !== -1;
+                row.style.display = match ? '' : 'none';
+                if (match) visible++;
+            });
+            if (countEl) countEl.textContent = visible;
+        });
+    }
 })();
 </script>
 @endsection
