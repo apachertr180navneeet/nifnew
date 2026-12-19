@@ -12,10 +12,12 @@ use App\Http\Controllers\Admin\LandingController as AdminLandingController;
 use App\Http\Controllers\Admin\MentorController as AdminMentorController;
 use App\Http\Controllers\Admin\PartnerController as AdminPartnerController;
 use App\Http\Controllers\Admin\ProgrammeController as AdminProgrammeController;
+use App\Http\Controllers\Admin\SeoManagementController as AdminSeoManagementController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Admin\WhyUsController as AdminWhyUsController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SeoPublicController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Models\AboutContent;
 use App\Models\BlogSetting;
@@ -121,6 +123,10 @@ Route::controller(PageController::class)->group(function () use ($aboutSlug, $pr
 
 Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
 
+Route::get('/sitemap.xml', [SeoPublicController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/sitemap-{page}.xml', [SeoPublicController::class, 'sitemap'])->where('page', '[0-9]+')->name('seo.sitemap.page');
+Route::get('/robots.txt', [SeoPublicController::class, 'robots'])->name('seo.robots');
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AdminAuthController::class, 'login'])->name('login.submit');
@@ -225,6 +231,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
             return response('<pre>'.e(Artisan::output()).'</pre><p><a href="'.route('admin.blogs.index').'">&larr; Back to Blogs</a></p>');
         })->name('seed-blogs');
+
+        Route::prefix('seo')->name('seo.')->group(function () {
+            Route::get('/', [AdminSeoManagementController::class, 'dashboard'])->name('dashboard');
+            Route::get('/sitemap', [AdminSeoManagementController::class, 'sitemap'])->name('sitemap');
+            Route::post('/sitemap/regenerate', [AdminSeoManagementController::class, 'regenerateSitemap'])->name('sitemap.regenerate');
+            Route::get('/robots', [AdminSeoManagementController::class, 'robots'])->name('robots');
+            Route::put('/robots', [AdminSeoManagementController::class, 'updateRobots'])->name('robots.update');
+            Route::post('/robots/restore', [AdminSeoManagementController::class, 'restoreRobots'])->name('robots.restore');
+            Route::post('/robots/restore-version', [AdminSeoManagementController::class, 'restoreRobotsVersion'])->name('robots.restore-version');
+            Route::get('/urls', [AdminSeoManagementController::class, 'urls'])->name('urls');
+            Route::post('/urls', [AdminSeoManagementController::class, 'storeUrl'])->name('urls.store');
+            Route::put('/urls/{seoUrl}', [AdminSeoManagementController::class, 'updateUrl'])->name('urls.update');
+            Route::delete('/urls/{seoUrl}', [AdminSeoManagementController::class, 'destroyUrl'])->name('urls.destroy');
+            Route::get('/settings', [AdminSeoManagementController::class, 'settings'])->name('settings');
+            Route::put('/settings', [AdminSeoManagementController::class, 'updateSettings'])->name('settings.update');
+        });
     });
 });
 

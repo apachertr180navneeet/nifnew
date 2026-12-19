@@ -12,8 +12,11 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('title', 'NIF Global Ghatkopar – Fashion & Interior Design Institute in Mumbai')">
     <meta property="og:description" content="@yield('meta_description', 'NIF Global Ghatkopar – Premier Fashion Design, Interior Design, and Design & Retail Management Institute in Mumbai.')">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:url" content="{{ $seoPageRule?->canonical_url ?: url()->current() }}">
+    <link rel="canonical" href="{{ $seoPageRule?->canonical_url ?: url()->current() }}">
+    @if ($seoPageRule && ! $seoPageRule->is_indexable)
+        <meta name="robots" content="noindex, nofollow">
+    @endif
     @php
         $siteFavicon = $siteSettings['site_favicon'] ?? 'images/favicon.png';
         $siteFaviconFull = public_path($siteFavicon);

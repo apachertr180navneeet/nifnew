@@ -61,6 +61,24 @@
             <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">
                 <span>Site Settings</span>
             </a>
+            <div style="margin:12px 10px 4px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.48);">
+                SEO Management
+            </div>
+            <a href="{{ route('admin.seo.dashboard') }}" class="{{ request()->routeIs('admin.seo.dashboard') ? 'is-active' : '' }}">
+                <span>SEO Dashboard</span>
+            </a>
+            <a href="{{ route('admin.seo.sitemap') }}" class="{{ request()->routeIs('admin.seo.sitemap') ? 'is-active' : '' }}">
+                <span>XML Sitemap Manager</span>
+            </a>
+            <a href="{{ route('admin.seo.robots') }}" class="{{ request()->routeIs('admin.seo.robots*') ? 'is-active' : '' }}">
+                <span>Robots.txt Manager</span>
+            </a>
+            <a href="{{ route('admin.seo.urls') }}" class="{{ request()->routeIs('admin.seo.urls*') ? 'is-active' : '' }}">
+                <span>URL Management</span>
+            </a>
+            <a href="{{ route('admin.seo.settings') }}" class="{{ request()->routeIs('admin.seo.settings*') ? 'is-active' : '' }}">
+                <span>SEO Settings</span>
+            </a>
         </nav>
     </aside>
 

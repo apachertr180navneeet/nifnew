@@ -56,6 +56,12 @@ class DashboardController extends Controller
                 'url' => route('admin.gallery.edit'),
             ],
             [
+                'title' => 'SEO Management (Sitemap & Robots)',
+                'description' => 'WordPress-style dynamic XML Sitemap, Robots.txt editor, URL control aur SEO audit logs manage karein.',
+                'status' => 'Active',
+                'url' => route('admin.seo.dashboard'),
+            ],
+            [
                 'title' => 'Site Settings',
                 'description' => 'Global stats (Students, Placement, Satisfaction) jo multiple pages par show hote hain.',
                 'status' => 'Active',
