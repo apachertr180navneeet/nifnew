@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\LlmsTxtService;
 use App\Services\RobotsTxtService;
 use App\Services\SeoSitemapService;
 use Illuminate\Http\Response;
@@ -21,6 +22,21 @@ class SeoPublicController extends Controller
     public function robots(RobotsTxtService $robotsService): Response
     {
         $content = $robotsService->getContent();
+
+        return response($content, 200, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+            'Cache-Control' => 'no-cache, no-store, must-revalidate',
+        ]);
+    }
+
+    public function llms(LlmsTxtService $llmsService): Response
+    {
+        $setting = $llmsService->getSetting();
+        if (! $setting->is_active) {
+            abort(404);
+        }
+
+        $content = $llmsService->getContent();
 
         return response($content, 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',

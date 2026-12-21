@@ -73,6 +73,9 @@
             <a href="{{ route('admin.seo.robots') }}" class="{{ request()->routeIs('admin.seo.robots*') ? 'is-active' : '' }}">
                 <span>Robots.txt Manager</span>
             </a>
+            <a href="{{ route('admin.seo.llms') }}" class="{{ request()->routeIs('admin.seo.llms*') ? 'is-active' : '' }}">
+                <span>LLMs.txt Manager</span>
+            </a>
             <a href="{{ route('admin.seo.urls') }}" class="{{ request()->routeIs('admin.seo.urls*') ? 'is-active' : '' }}">
                 <span>URL Management</span>
             </a>

@@ -6,6 +6,7 @@ use App\Models\Blog;
 use App\Models\ProgrammeCard;
 use App\Models\SeoUrl;
 use App\Models\User;
+use App\Services\LlmsTxtService;
 use App\Services\RobotsTxtService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -165,6 +166,53 @@ class SeoManagementTest extends TestCase
                 File::put($robotsPath, $originalDiskContent);
             }
             app(RobotsTxtService::class)->getSetting();
+        }
+    }
+
+    public function test_admin_can_manage_and_publish_llms_txt(): void
+    {
+        $admin = $this->adminUser();
+        $llmsPath = public_path('llms.txt');
+        $originalDiskContent = File::exists($llmsPath) ? File::get($llmsPath) : null;
+
+        try {
+            $this->get('/admin/seo/llms')->assertRedirect('/admin/login');
+
+            $this->actingAs($admin)->get('/admin/seo/llms')->assertOk();
+
+            $customLlms = "# NIF Global Ghatkopar\n\n> Custom LLM summary for admissions.\n";
+            $this->actingAs($admin)->put('/admin/seo/llms', [
+                'content' => $customLlms,
+                'is_active' => '1',
+            ])->assertRedirect('/admin/seo/llms');
+
+            $res = $this->get('/llms.txt')
+                ->assertOk()
+                ->assertHeader('Content-Type', 'text/plain; charset=UTF-8');
+
+            $this->assertStringContainsString('Custom LLM summary for admissions.', $res->getContent());
+            $this->assertStringContainsString('Custom LLM summary for admissions.', File::get($llmsPath));
+
+            Cache::flush();
+            $this->assertStringContainsString('Custom LLM summary for admissions.', $this->get('/llms.txt')->assertOk()->getContent());
+
+            // Disable -> 404 and physical file removed
+            $this->actingAs($admin)->put('/admin/seo/llms', [
+                'content' => $customLlms,
+            ])->assertRedirect('/admin/seo/llms');
+            $this->get('/llms.txt')->assertNotFound();
+            $this->assertFalse(File::exists($llmsPath));
+
+            // Restore default -> 200 OK
+            $this->actingAs($admin)->post('/admin/seo/llms/restore')->assertRedirect('/admin/seo/llms');
+            $this->assertStringContainsString('# NIF Global Ghatkopar', $this->get('/llms.txt')->assertOk()->getContent());
+        } finally {
+            if ($originalDiskContent !== null) {
+                File::put($llmsPath, $originalDiskContent);
+            } elseif (File::exists($llmsPath)) {
+                File::delete($llmsPath);
+            }
+            app(LlmsTxtService::class)->getSetting();
         }
     }
 }

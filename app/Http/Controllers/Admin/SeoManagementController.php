@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\SeoActivityLog;
 use App\Models\SeoUrl;
+use App\Services\LlmsTxtService;
 use App\Services\RobotsTxtService;
 use App\Services\SeoSitemapService;
 use Illuminate\Http\RedirectResponse;
@@ -14,7 +15,7 @@ use Illuminate\View\View;
 
 class SeoManagementController extends Controller
 {
-    public function dashboard(SeoSitemapService $sitemapService, RobotsTxtService $robotsService): View
+    public function dashboard(SeoSitemapService $sitemapService, RobotsTxtService $robotsService, LlmsTxtService $llmsService): View
     {
         $settings = $sitemapService->getSettings();
         if (SeoUrl::count() === 0) {
@@ -28,6 +29,7 @@ class SeoManagementController extends Controller
         $excludedUrls = max(0, $totalDiscovered - $sitemapUrls);
 
         $robotsSetting = $robotsService->getSetting();
+        $llmsSetting = $llmsService->getSetting();
         $recentLogs = SeoActivityLog::orderByDesc('id')->limit(12)->get();
 
         return view('admin.seo.dashboard', compact(
@@ -37,6 +39,7 @@ class SeoManagementController extends Controller
             'indexEligible',
             'excludedUrls',
             'robotsSetting',
+            'llmsSetting',
             'recentLogs'
         ));
     }
@@ -133,6 +136,56 @@ class SeoManagementController extends Controller
         return redirect()
             ->route('admin.seo.robots')
             ->with('status', 'Previous robots.txt backup restored.');
+    }
+
+    public function llms(LlmsTxtService $llmsService): View
+    {
+        $llms = $llmsService->getSetting();
+
+        return view('admin.seo.llms', compact('llms'));
+    }
+
+    public function updateLlms(Request $request, LlmsTxtService $llmsService): RedirectResponse
+    {
+        $data = $request->validate([
+            'content' => ['required', 'string', 'max:50000'],
+        ]);
+
+        $llmsService->saveContent(
+            $data['content'],
+            $request->boolean('is_active'),
+            true
+        );
+
+        return redirect()
+            ->route('admin.seo.llms')
+            ->with('status', 'LLMs.txt saved and published to /llms.txt.');
+    }
+
+    public function restoreLlms(LlmsTxtService $llmsService): RedirectResponse
+    {
+        $llmsService->restoreDefault();
+
+        return redirect()
+            ->route('admin.seo.llms')
+            ->with('status', 'LLMs.txt restored to default content.');
+    }
+
+    public function restoreLlmsVersion(Request $request, LlmsTxtService $llmsService): RedirectResponse
+    {
+        $index = (int) $request->input('version_index', -1);
+        $setting = $llmsService->getSetting();
+        $versions = $setting->previous_versions ?? [];
+
+        if (! isset($versions[$index]['content'])) {
+            return redirect()->route('admin.seo.llms')->withErrors(['content' => 'Selected backup version not found.']);
+        }
+
+        $llmsService->saveContent((string) $versions[$index]['content'], $setting->is_active, true);
+
+        return redirect()
+            ->route('admin.seo.llms')
+            ->with('status', 'Previous llms.txt backup restored.');
     }
 
     public function urls(Request $request, SeoSitemapService $sitemapService): View

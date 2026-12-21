@@ -39,6 +39,8 @@
             </form>
             <a href="{{ route('admin.seo.robots') }}" class="adm-btn-outline">Edit Robots.txt</a>
             <a href="{{ route('seo.robots') }}" target="_blank" rel="noopener noreferrer" class="adm-btn-outline">Preview Robots.txt</a>
+            <a href="{{ route('admin.seo.llms') }}" class="adm-btn-outline">Edit LLMs.txt</a>
+            <a href="{{ route('seo.llms') }}" target="_blank" rel="noopener noreferrer" class="adm-btn-outline">Preview LLMs.txt</a>
         </div>
     </div>
 
@@ -67,6 +69,15 @@
                         </span>
                     </td>
                     <td>Last published: {{ $robotsSetting->published_at?->format('d M Y, h:i A') ?? '—' }} (<a href="{{ route('seo.robots') }}" target="_blank" rel="noopener noreferrer">/robots.txt</a>)</td>
+                </tr>
+                <tr>
+                    <td><strong>LLMs.txt Status</strong></td>
+                    <td>
+                        <span class="adm-badge {{ $llmsSetting->is_active ? 'is-live' : '' }}">
+                            {{ $llmsSetting->is_active ? 'Published' : 'Disabled' }}
+                        </span>
+                    </td>
+                    <td>Last published: {{ $llmsSetting->published_at?->format('d M Y, h:i A') ?? '—' }} (<a href="{{ route('seo.llms') }}" target="_blank" rel="noopener noreferrer">/llms.txt</a>)</td>
                 </tr>
                 <tr>
                     <td><strong>SEO Configuration</strong></td>

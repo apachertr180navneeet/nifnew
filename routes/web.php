@@ -126,6 +126,7 @@ Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.
 Route::get('/sitemap.xml', [SeoPublicController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/sitemap-{page}.xml', [SeoPublicController::class, 'sitemap'])->where('page', '[0-9]+')->name('seo.sitemap.page');
 Route::get('/robots.txt', [SeoPublicController::class, 'robots'])->name('seo.robots');
+Route::get('/llms.txt', [SeoPublicController::class, 'llms'])->name('seo.llms');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
@@ -240,6 +241,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('/robots', [AdminSeoManagementController::class, 'updateRobots'])->name('robots.update');
             Route::post('/robots/restore', [AdminSeoManagementController::class, 'restoreRobots'])->name('robots.restore');
             Route::post('/robots/restore-version', [AdminSeoManagementController::class, 'restoreRobotsVersion'])->name('robots.restore-version');
+            Route::get('/llms', [AdminSeoManagementController::class, 'llms'])->name('llms');
+            Route::put('/llms', [AdminSeoManagementController::class, 'updateLlms'])->name('llms.update');
+            Route::post('/llms/restore', [AdminSeoManagementController::class, 'restoreLlms'])->name('llms.restore');
+            Route::post('/llms/restore-version', [AdminSeoManagementController::class, 'restoreLlmsVersion'])->name('llms.restore-version');
             Route::get('/urls', [AdminSeoManagementController::class, 'urls'])->name('urls');
             Route::post('/urls', [AdminSeoManagementController::class, 'storeUrl'])->name('urls.store');
             Route::put('/urls/{seoUrl}', [AdminSeoManagementController::class, 'updateUrl'])->name('urls.update');

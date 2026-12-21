@@ -1,0 +1,17 @@
+# NIF Global Ghatkopar
+
+> Premier Fashion Design, Interior Design, Beauty, and Design & Retail Management Institute in Ghatkopar West, Mumbai, Maharashtra.
+
+## Key Pages
+- [Home](http://localhost:8000/): Overview of programmes, celebrity mentors, placements, and admissions.
+- [About Us](http://localhost:8000/about): Institute journey, leadership, mission, vision, and industry collaborations.
+- [Programmes](http://localhost:8000/programmes): Certificate, Diploma, B.Des, B.Voc, M.Voc, and BBA programmes.
+- [Fashion Design](http://localhost:8000/best-fashion-design-institute-in-mumbai): Fashion Design courses, curriculum, and global runway exposure.
+- [Interior Design](http://localhost:8000/interior-design-institute-in-mumbai): Interior Design courses, studio training, and career scope.
+- [Why Us](http://localhost:8000/why-us): Campus highlights, infrastructure, and placement support.
+- [Gallery](http://localhost:8000/gallery): Student creations, fashion showcases, workshops, and events.
+- [Blogs](http://localhost:8000/blogs): The Design Journal – articles and admission guides.
+- [Contact Us](http://localhost:8000/contact): Campus address, phone numbers, and enquiry form.
+
+## Sitemap
+- [XML Sitemap](http://localhost:8000/sitemap.xml)
