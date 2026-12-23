@@ -116,6 +116,7 @@ Route::controller(PageController::class)->group(function () use ($aboutSlug, $pr
         Route::redirect('/contact', '/'.$contactSlug, 301);
     }
     Route::get('/'.$landingSlug, 'landing')->name('landing');
+    Route::get('/admission-2027', 'landing')->name('admission-2027');
     if ($landingSlug !== 'landing') {
         Route::redirect('/landing', '/'.$landingSlug, 301);
     }

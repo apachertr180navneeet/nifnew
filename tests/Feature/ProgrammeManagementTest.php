@@ -195,4 +195,23 @@ class ProgrammeManagementTest extends TestCase
             'slug' => 'fashion-design-mumbai',
         ]);
     }
+
+    public function test_interior_design_page_renders_seo_aeo_geo_structure_and_admission_link(): void
+    {
+        $response = $this->get('/interior-design-institute-in-mumbai');
+        $response->assertOk();
+
+        $html = $response->getContent();
+        $this->assertStringContainsString('<html lang="en-IN">', $html);
+        $this->assertStringContainsString('<title>Interior Design Institute in Mumbai | Courses in Ghatkopar</title>', $html);
+        $this->assertStringContainsString('<meta name="robots" content="index, follow">', $html);
+        $this->assertStringContainsString('<meta property="og:image"', $html);
+        $this->assertSame(1, substr_count($html, '<h1>'));
+        $this->assertStringContainsString('<caption>Interior design courses at NIF Global Ghatkopar</caption>', $html);
+        $this->assertStringContainsString('<address class="id-address">', $html);
+        $this->assertStringContainsString('<script type="application/ld+json">', $html);
+        $this->assertStringContainsString('"@type":"FAQPage"', str_replace(["\n", ' '], '', $html));
+
+        $this->get('/admission-2027')->assertOk();
+    }
 }

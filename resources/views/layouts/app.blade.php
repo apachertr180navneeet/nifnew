@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="@yield('html_lang', str_replace('_', '-', app()->getLocale()))">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,9 +13,16 @@
     <meta property="og:title" content="@yield('title', 'NIF Global Ghatkopar – Fashion & Interior Design Institute in Mumbai')">
     <meta property="og:description" content="@yield('meta_description', 'NIF Global Ghatkopar – Premier Fashion Design, Interior Design, and Design & Retail Management Institute in Mumbai.')">
     <meta property="og:url" content="{{ $seoPageRule?->canonical_url ?: url()->current() }}">
+    @hasSection('og_image')
+        <meta property="og:image" content="@yield('og_image')">
+    @else
+        <meta property="og:image" content="{{ asset('images/nif-logo.jpg') }}">
+    @endif
     <link rel="canonical" href="{{ $seoPageRule?->canonical_url ?: url()->current() }}">
     @if ($seoPageRule && ! $seoPageRule->is_indexable)
         <meta name="robots" content="noindex, nofollow">
+    @else
+        <meta name="robots" content="@yield('meta_robots', 'index, follow')">
     @endif
     @php
         $siteFavicon = $siteSettings['site_favicon'] ?? 'images/favicon.png';
