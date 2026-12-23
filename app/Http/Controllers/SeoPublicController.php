@@ -26,6 +26,8 @@ class SeoPublicController extends Controller
         return response($content, 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',
             'Cache-Control' => 'no-cache, no-store, must-revalidate',
+            'Pragma' => 'no-cache',
+            'X-LiteSpeed-Cache-Control' => 'no-cache',
         ]);
     }
 
@@ -41,6 +43,8 @@ class SeoPublicController extends Controller
         return response($content, 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',
             'Cache-Control' => 'no-cache, no-store, must-revalidate',
+            'Pragma' => 'no-cache',
+            'X-LiteSpeed-Cache-Control' => 'no-cache',
         ]);
     }
 }
