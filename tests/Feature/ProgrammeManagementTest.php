@@ -208,7 +208,6 @@ class ProgrammeManagementTest extends TestCase
         $this->assertStringContainsString('<meta property="og:image"', $html);
         $this->assertSame(1, substr_count($html, '<h1>'));
         $this->assertStringContainsString('<caption>Interior design courses at NIF Global Ghatkopar</caption>', $html);
-        $this->assertStringContainsString('<address class="id-address">', $html);
         $this->assertStringContainsString('<script type="application/ld+json">', $html);
         $this->assertStringContainsString('"@type":"FAQPage"', str_replace(["\n", ' '], '', $html));
 

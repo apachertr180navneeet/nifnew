@@ -117,7 +117,7 @@
 .id-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 480px;
+    min-width: 0;
     text-align: left;
     font-size: .95rem;
 }
@@ -133,12 +133,20 @@
     padding: 12px 16px;
     border-top: 1px solid #f0e3df;
     color: #361b23;
+    vertical-align: top;
 }
 .id-table thead th {
     background: #3a0615;
     color: #fff;
     font-weight: 600;
     border-top: none;
+}
+.id-table tbody th,
+table.id-table tbody tr th {
+    background: #fdf6f4 !important;
+    color: #2e0914 !important;
+    font-weight: 700;
+    width: 32%;
 }
 .id-list {
     margin: 12px 0 16px;
@@ -420,30 +428,7 @@
     </div>
 </section>
 
-<section class="id-sec" aria-labelledby="campus-location">
-    <div class="wrap">
-        <h2 id="campus-location">Campus and location</h2>
-        <p>
-            Our campus is at Sanghvi Square, Ghatkopar West, Mumbai, about two minutes’ walk from Ghatkopar West Metro and the local train station.
-            For more on studying here, read our <a class="id-link" href="{{ url('/blogs/interior-design-course-in-ghatkopar') }}">guide to interior design courses in Ghatkopar</a>.
-        </p>
-        <div class="id-loc-grid">
-            <address class="id-address">
-                <strong>NIF Global, Ghatkopar</strong><br>
-                {{ $siteSettings['contact_address'] ?? '311, 311A, 312, Sanghvi Square, 3rd floor, M.G. Road, Near Metro Railway Station, Above HDFC Bank, Ghatkopar West, Mumbai, Maharashtra 400086.' }}<br>
-                Phone: <a class="id-link" href="tel:+918433777788">{{ $siteSettings['contact_phone_1'] ?? '+91 8433-7777-88' }}</a><br>
-                Email: <a class="id-link" href="mailto:{{ $siteSettings['contact_email'] ?? 'nifghatkopar6@gmail.com' }}">{{ $siteSettings['contact_email'] ?? 'nifghatkopar6@gmail.com' }}</a>
-            </address>
-            <div class="id-map">
-                <iframe title="NIF Global Ghatkopar Campus Location Map"
-                        loading="lazy"
-                        src="{{ $siteSettings['contact_map_url'] ?? 'https://maps.google.com/maps?q=NIF%20Global%20Ghatkopar%20Mumbai&z=15&output=embed' }}"></iframe>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="id-sec id-sec-alt" aria-labelledby="placement-recognition">
+<section class="id-sec" aria-labelledby="placement-recognition">
     <div class="wrap id-grid-2" style="margin-top:0;">
         <div>
             <h2 id="placement-recognition">Placement support</h2>
@@ -514,8 +499,6 @@
                 </p>
             </article>
         @endforeach
-
-        <p class="id-updated" style="margin-top:18px;">Page last modified: <time datetime="{{ $lastUpdatedIso }}">{{ $lastUpdatedLabel }}</time></p>
     </div>
 </section>
 
